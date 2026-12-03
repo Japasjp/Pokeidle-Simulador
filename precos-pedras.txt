@@ -2,22 +2,22 @@
 # Edite os valores abaixo e, no app, clique em "Voltar ao precos-pedras.txt da pasta" (ou rebuilde).
 # Formato: nome = valor   (aceita 1500, 1.500, 1,5k, 2m). Linhas com # são comentários.
 # Itens exclusivos de Outland (shiny stones/fragmentos) são ignorados por enquanto.
-Ancient = 0
-Cocoon = 0
-Darkness = 0
-Earth = 0
-Enigma = 0
-Feather = 0
-Fire = 0
-Heart = 0
-Ice = 0
-Leaf = 0
-Metal = 0
-Punch = 0
-Rock = 0
-Sun = 0
-Thunder = 0
-Venom = 0
-Water = 0
+Ancient = 97k
+Cocoon = 21k
+Darkness = 91k
+Earth = 41k
+Enigma = 76k
+Feather = 83k
+Fire = 88k
+Heart = 90k
+Ice = 76k
+Leaf = 91k
+Metal = 31,5k
+Punch = 91k
+Rock = 57k
+Sun = 92k
+Thunder = 117k
+Venom = 70k
+Water = 109k
 # Qualidade média dos pokémon capturados (usada no preço de venda ao NPC). Padrão: 1,177 (média da tabela do jogo)
 Qualidade = 1,177
