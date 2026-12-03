@@ -1,0 +1,661 @@
+<title>Laboratório de Hunts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: barra de abas; ao vivo = mapa grande com coluna de sessão; demais abas em blocos */
+:root{--bg:#eef1f7;--panel:#fff;--fg:#172038;--mut:#59647f;--line:#d3d9e8;--acc:#6b3fa8;--accfg:#fff;--good:#1f7a4a;--bad:#b3363f;--f:'Inter',system-ui,sans-serif;--d:'Space Grotesk','Inter',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1324;--panel:#171e35;--fg:#e8ebf6;--mut:#9aa4c2;--line:#2c3657;--acc:#a97be0;--accfg:#140c24;--good:#63d39a;--bad:#ff8088;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1324;--panel:#171e35;--fg:#e8ebf6;--mut:#9aa4c2;--line:#2c3657;--acc:#a97be0;--accfg:#140c24;--good:#63d39a;--bad:#ff8088;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--f);padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 20px var(--d);margin:0}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}.stg label.st{flex-direction:row;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:6px;padding:3px 6px}.stg label.st b{font-size:13px;color:var(--fg);font-weight:600}.stg label.st input{width:64px;padding:2px 4px;font-size:12px}
+section.panel>h2{cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center}section.panel>h2::after{content:'▾';color:var(--mut);font-size:12px}section.panel.min>h2{margin-bottom:0}section.panel.min>h2::after{content:'▸'}section.panel.min>:not(h2){display:none!important}
+h2{font:600 15px var(--d);margin:0 0 8px}
+header,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{justify-content:space-between;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;max-width:100%}
+button{cursor:pointer}button.on,button.pri{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.live{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px}
+@media(max-width:820px){.live{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:10px;overflow:hidden;background:#0b1230}
+canvas{display:block;width:100%;height:min(62vh,560px)}
+.stats{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-variant-numeric:tabular-nums}.stats span:nth-child(odd){color:var(--mut)}.stats span:nth-child(even){text-align:right;font-weight:600}
+.cmp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:12px;align-items:start}#resBox{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}@media(max-width:900px){.cmp{grid-template-columns:minmax(0,1fr)}#resBox{position:static;max-height:none;order:-1}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.log{font-size:12px;color:var(--mut);margin-top:8px;min-height:106px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mut);min-width:0}label input,label select{color:var(--fg);width:100%;box-sizing:border-box}
+label.chk{flex-direction:row;align-items:center;gap:6px}label.chk input{width:auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th button{background:none;border:0;padding:0;font-weight:600}
+td input{width:70px}td input.w{width:130px}
+textarea{width:100%;box-sizing:border-box;font:12px ui-monospace,monospace;min-height:90px}
+.note{color:var(--mut);font-size:13px;margin:6px 0;max-width:75ch}
+.warn{border-left:3px solid var(--acc);padding:6px 10px;margin:0 0 12px}
+.best{color:var(--good);font-weight:700}.bad{color:var(--bad)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;max-width:260px;white-space:normal}.tag{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:11px;font-weight:400}.tag.warn{color:var(--bad);border-color:currentColor}
+.fold{margin-top:10px}.fold>summary{cursor:pointer;font-weight:600;padding:6px 0}.fold[open]>summary{margin-bottom:6px}.hunts th,.hunts td{padding:5px 4px;white-space:normal}.hunts td input[type=number]{width:62px;padding:4px}.hunts td input.w{width:76px}.hunts td input[type=checkbox]{width:auto}
+@media(max-width:520px){.hunts table,.hunts tbody{display:block}.hunts tr{display:grid;grid-template-columns:minmax(0,1fr) 62px 80px 30px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}.hunts th,.hunts td{border:0;padding:3px 2px;text-align:left}}
+</style>
+<header><h1>Laboratório de Hunts <small id="ver" style="font:500 12px var(--f);color:var(--mut)">v__VERSION__</small></h1><nav class="row" id="tabs"></nav></header>
+
+<div id="v-live">
+ <div class="row" style="margin-bottom:8px">
+  <button id="play" class="pri">Pausar</button><span id="speeds" class="row"></span><button id="reset">Reiniciar</button><span id="clock" style="font-variant-numeric:tabular-nums"></span>
+ </div>
+ <div class="live">
+  <div class="col"><div class="stage"><canvas id="cv"></canvas></div><div class="log" id="log"></div></div>
+  <div class="col">
+   <section class="panel"><h2>Sessão</h2><div class="stats" id="stats"></div></section>
+   <section class="panel"><h2>Golpes</h2><div id="cds"></div></section>
+  </div>
+ </div>
+</div>
+
+<div id="v-cmp" hidden class="cmp"><div class="col" id="cmpL">
+ <section class="panel" id="fdBox"><h2>Encontrar a melhor hunt</h2>
+  <p class="note">Marque o que quer otimizar; a busca acha a melhor hunt de cada item marcado, com o seu pokémon e os bônus de Configurar, em até 1 minuto. Todas as hunts passam por uma simulação curta; só as melhores ganham simulações longas.</p>
+  <div class="row"><label>Onde procurar<select id="fdScope"></select></label><label class="chk"><input type="checkbox" id="fdMap">Só hunts com mapa carregado</label></div>
+  <div class="row" role="group" aria-label="O que procurar"><b style="font-size:12px">Procurar o melhor em:</b><label class="chk"><input type="checkbox" data-fdk="xp" checked>XP poké/h</label><label class="chk"><input type="checkbox" data-fdk="gold">Gold/h</label><label class="chk"><input type="checkbox" data-fdk="goldDrop">Gold com drop/h</label><label class="chk"><input type="checkbox" data-fdk="kills">Abates/h</label><label class="chk"><input type="checkbox" data-fdk="profitDrop">Lucro com drop/h</label></div>
+  <div class="row"><button id="fdRun" class="pri">Encontrar a melhor hunt</button><button id="fdStop" hidden>Parar</button></div>
+  </section>
+  <section class="panel"><h2>Analisar hunts escolhidas</h2>
+  <p class="note">Adicione aqui só as hunts que quer analisar. As hunts cadastradas abaixo não entram nesta análise.</p>
+  <div class="row"><input id="hpName" list="dexList" placeholder="Pokémon da hunt" aria-label="Pokémon da hunt"><input id="hpLevel" type="number" min="1" list="lvlList" placeholder="Nível (automático)" aria-label="Nível da hunt"><datalist id="lvlList"></datalist><button id="hpAdd">Adicionar</button></div>
+  <div class="row" style="margin-top:8px"><button id="hpRun" class="pri">Analisar estas hunts</button><button id="hpClear">Limpar lista</button><span id="hpMsg" class="note" role="status"></span></div>
+  <details class="fold" id="hpBox" open><summary id="hpSum">Hunts adicionadas</summary><div class="scroll hunts" id="hpList"></div></details></section>
+ <section class="panel"><h2>Comparar lista de hunts</h2>
+  <p class="note">Marque as hunts e simule com o mesmo pokémon, itens e bônus da aba Configurar. Hunts sem mapa cadastrado usam um mapa genérico e servem só de estimativa.</p>
+  <div class="row" id="hsRegions" role="group" aria-label="Filtrar por região"></div>
+  <p class="note" id="hsNote" role="status"></p>
+  <div class="row"><button id="hsRun" class="pri">Comparar hunts marcadas</button><button id="hsAll">Selecionar todas</button><button id="hsNone">Desmarcar todas</button><span id="hsMsg" class="note" role="status"></span></div>
+  <details class="fold" id="hsBox" open><summary id="hsSum">Lista de hunts</summary>
+  <div class="row" id="hsAddRow"><input id="hsName" list="dexList" placeholder="Pokémon da hunt" aria-label="Pokémon da hunt"><button id="hsAdd">Adicionar à lista</button></div>
+  <div class="scroll hunts" id="hsList" style="margin-top:8px"></div></details></section>
+ <section class="panel"><h2>Cenários</h2>
+  <p class="note">Um cenário é uma foto de toda a configuração atual (pokémon, hunt, itens e bônus). Ajuste na aba Configurar, adicione, mude algo e adicione de novo.</p>
+  <div class="row"><input id="scName" placeholder="Nome do cenário"><button id="scAdd" class="pri">Adicionar configuração atual</button><button id="scPot">Criar um por tipo de poção</button><button id="scPrey">Criar um por bônus do Prey</button></div>
+  <div id="scList" class="col" style="gap:6px;margin-top:10px"></div></section>
+ <section class="panel"><h2>Simular cenários</h2>
+  <div class="row"><label>Horas simuladas<input type="number" id="hours" value="2" min="0.1" step="0.5"></label><label>Repetições<input type="number" id="reps" value="6" min="1"></label><button id="runCmp" class="pri">Simular todos</button></div></section>
+ </div>
+ <section class="panel" id="resBox"><h2>Resultados</h2>
+  <p class="note" id="prog" role="status">Os resultados de qualquer busca ou simulação aparecem aqui.</p>
+  <progress id="fdBar" max="1" value="0" hidden style="width:100%"></progress><p class="note" id="fdMsg" role="status"></p><div id="fdOut"></div>
+  <div id="verdict"></div><div class="scroll" id="res" style="margin-top:10px"></div>
+  <p class="note">O ± é o desvio entre repetições. Se a diferença entre dois cenários for menor que ele, trate como empate. Os primeiros 90 s de cada repetição são descartados. Ex.: 196,27 mi com ± 0,34 mi quer dizer que, repetindo a simulação, o resultado costuma variar cerca de 0,34 mi (0,17%) para cima ou para baixo.</p></section>
+</div>
+
+<div id="v-cfg" hidden class="col">
+ <div class="grid" id="forms"></div>
+ <section class="panel"><h2>Preços das pedras de evolução (gold com drop)</h2>
+  <p class="note">O "gold com drop" soma ao gold: (capturas/h × preço de venda ao NPC da espécie × qualidade média) + (abates/h × chance de cada pedra dos tipos do pokémon × preço da pedra). Chance por pedra: 1ª evolução 0,2% · 2ª 0,35% · 3ª ou sem evolução 0,5% (campo "Estágio" da hunt). Itens de Outland ficam fora.</p>
+  <div id="stoneForm" class="stg"></div>
+  <div class="row" style="margin-top:6px"><button id="stoneSave" class="pri">Salvar preços</button><label>Ou abra o precos-pedras.txt<input type="file" id="stoneFile" accept=".txt"></label><button id="stoneDir">Voltar ao precos-pedras.txt da pasta</button><span id="stoneMsg" class="note"></span></div></section>
+ <section class="panel"><h2>Importar ficha do pokémon</h2><textarea id="ficha" placeholder="Cole aqui a ficha em texto gerada pelo jogo"></textarea>
+  <div class="row" style="margin-top:6px"><button id="fichaBtn" class="pri">Importar ficha</button><span id="fichaMsg" class="note"></span></div></section>
+ <section class="panel"><h2>Salvar ou carregar configuração</h2><textarea id="json"></textarea>
+  <div class="row" style="margin-top:6px"><button id="exp">Mostrar e copiar atual</button><button id="imp">Carregar do texto</button><button id="def">Voltar ao padrão</button><span id="jsonMsg" class="note"></span></div></section>
+</div>
+
+<div id="v-prey" hidden class="col">
+ <div class="grid" id="preyCards"></div>
+ <section class="panel" hidden><h2>Importar do jogo</h2>
+  <p class="note">Cole mensagens "estado" do socket (gravadas desde antes de entrar no jogo): as cartelas do Prey e os abates da Pokédex são preenchidos. A importação na aba Calibrar faz o mesmo.</p>
+  <textarea id="preyText" placeholder='{"t":"estado","estado":{...}}'></textarea>
+  <div class="row" style="margin-top:6px"><button id="preyBtn" class="pri">Importar</button><label>ou o arquivo<input type="file" id="preyFile" accept=".txt,.json,.log"></label></div><p class="note" id="preyMsg"></p></section>
+ <section class="panel"><h2>Bestiário</h2>
+  <label class="chk"><input type="checkbox" id="bestOn">Usar o Bestiário na simulação</label>
+  <div class="row" role="group" aria-label="Como informar o Bestiário"><button data-bm="kills">Por abates de cada espécie</button><button data-bm="pct">% direto por elemento</button></div>
+  <div id="bestPct" hidden><p class="note">Digite o dano a mais de cada elemento, em %. Exemplo: 0,65. Em branco vale zero. Contra um selvagem de dois tipos os valores se somam.</p><div class="fields" id="bestFields"></div><p id="bestPctSum"></p></div>
+  <div id="bestKills"><p class="note">+0,05% aos 25.000 abates de uma espécie, +0,15% aos 50.000 e +0,50% aos 100.000, somados por tipagem. Os abates feitos durante a simulação também contam.</p>
+  <div class="scroll" id="bestTypes"></div>
+  <p class="note">Uma espécie por linha: nome e abates.</p>
+  <textarea id="bestList" placeholder="Buizel 156050"></textarea>
+  <div class="row" style="margin-top:6px"><button id="bestSave" class="pri">Salvar abates</button><span class="note" id="bestMsg"></span></div></div></section>
+</div>
+
+<div id="v-tor" hidden class="cmp"><div class="col">
+ <section class="panel"><h2>Equipe da Torre</h2>
+  <p class="note">Até 5 pokémon, sem cura lá dentro. O primeiro da lista começa; quando ele cai, entra o próximo. Reordene com ▲▼. O Z-Move e o AoE ficam desligados na Torre.</p>
+  <div id="torTeam"></div>
+  <div class="row" style="margin-top:6px"><button id="torAdd">Adicionar o pokémon de Configurar</button><label>Equipe a partir de uma gravação (.txt)<input type="file" id="torRec" accept=".txt"></label></div>
+  <textarea id="torFicha" placeholder="Ou cole aqui a ficha de um pokémon para adicionar à equipe"></textarea>
+  <div class="row" style="margin-top:6px"><button id="torFichaBtn">Adicionar pela ficha</button><button id="torClear">Limpar equipe</button><span id="torMsg" class="note"></span></div></section>
+ <section class="panel"><h2>Subida</h2>
+  <div class="row"><label>Rotação dos chefes<select id="torRot"></select></label><label>Repetições<input type="number" id="torReps" value="40" min="5" max="300"></label><button id="torRun" class="pri">Simular a subida</button></div>
+  <p class="note">As espécies, os chefes e os acompanhantes de cada andar são os da rotação escolhida (dados do jogo). Cada repetição sorteia quem aparece em cada onda, os IVs e o dano.</p></section></div>
+ <section class="panel" id="torResBox"><h2>Resultados da Torre</h2><div id="torOut" class="note">Monte a equipe e clique em "Simular a subida".</div></section></div>
+<div id="v-maps" hidden class="col">
+ <section class="panel"><h2>1. Mapas</h2>
+  <p class="note">Os arquivos da pasta <code>mapas/</code> do projeto já entram no app quando ele é gerado. O envio abaixo serve só para testar um mapa sem gerar de novo.</p>
+  <p class="note">Escolha o collision.json e quantos arquivos de mapa quiser (gerado_..._.json), de uma vez ou aos poucos. O collision.json é um só para todos e fica guardado.</p>
+  <label>Arquivos<input type="file" id="worldFile" accept=".json" multiple></label><p class="note" id="worldMsg"></p><p class="note bad" id="mapMissing"></p><div class="scroll" id="mapList" style="max-height:340px;overflow:auto"></div></section>
+ <section class="panel"><h2>2. Hunts: pokémon, mapa, início e spawns</h2>
+  <p class="note">Um bloco por hunt, com uma linha em branco entre eles. As coordenadas são as do socket (c, r). Obrigatórios: <code>pokemon</code>, <code>inicio</code> e <code>spawns</code> (só os fixos). Opcionais: <code>mapa</code> (nome do arquivo), <code>extras</code> (posições do Prey, com xN vezes vistas), <code>nivel</code> e <code>xp</code> (XP base). Texto depois de <code>#</code> é ignorado.</p>
+  <textarea id="huntDoc" style="min-height:240px" spellcheck="false"></textarea>
+  <div class="row" style="margin-top:6px"><button id="huntSave" class="pri">Salvar hunts</button><label>Ou abra o seu documento<input type="file" id="huntFile" accept=".txt,.md"></label><button id="huntExample">Ver exemplo</button><button id="huntCopy">Copiar documento</button><button id="huntDir">Voltar ao hunts.txt da pasta</button></div>
+  <div class="note" id="huntMsg"></div><div class="scroll" id="huntList"></div></section>
+ <section class="panel"><h2>Bloco gerado por uma gravação</h2><p class="note">Ao importar uma gravação em Calibrar, o bloco da hunt aparece aqui. Confira o início e cole no documento acima.</p>
+  <textarea id="capBlock" spellcheck="false"></textarea></section>
+</div>
+
+<div id="v-cal" hidden class="col">
+ <section class="panel"><h2>Comparar com o jogo</h2>
+  <p class="note">No jogo, use Reset no painel Sessão, cace pelo menos 15 minutos e digite os valores por hora. Depois rode a comparação com a mesma configuração.</p>
+  <div class="fields"><label>Abates/h no jogo<input type="number" id="gk"></label><label>XP/h no jogo<input type="number" id="gx"></label><label>Gold/h no jogo<input type="number" id="gg"></label></div>
+  <div class="row" style="margin-top:8px"><button id="calRun" class="pri">Comparar</button></div><div class="scroll" id="calRes"></div></section>
+ <section class="panel"><h2>Importar XP e mapa do socket</h2>
+  <p class="note">Cole mensagens <code>campo</code> e <code>batalha</code>, uma por linha. Um abate informa o XP base da hunt. Com pelo menos 1 minuto de campo, o simulador também monta o mapa e ajusta onda e passo. Quanto mais minutos, mais completo.</p>
+  <textarea id="campo"></textarea>
+  <label style="margin-top:6px">Nome do mapa (use o mesmo nome em hunts que dividem o mapa)<input id="mapName" placeholder="Em branco: nome que vem na gravação"></label>
+  <div class="row" style="margin-top:6px"><button id="campoBtn" class="pri">Importar mensagens</button><label>Ou escolha o arquivo<input type="file" id="campoFile" accept=".txt,.json,.log"></label><button id="mapDel">Usar mapa padrão</button></div><p class="note" id="campoMsg"></p>
+  <h2 style="margin-top:14px">Como capturar uma hunt (5 minutos)</h2>
+  <p class="note">Fique fora da hunt (no Centro Pokémon), abra o console do navegador (F12), cole o código abaixo e só então entre na hunt. Assim a gravação pega a chegada da primeira onda. O código lê as mensagens recebidas, ignora as que citam chat, token, senha, e-mail ou sessão, anota os endereços dos arquivos que o jogo carregar e baixa campo.txt depois de 5 minutos. O arquivo pode conter dados da sua conta, como saldo e pokémon. Leia o código antes de colar.</p>
+  <textarea id="snip" readonly></textarea><button id="copySnip">Copiar código</button></section>
+ <section class="panel"><h2>O que vem da wiki e o que é estimativa</h2><div class="scroll"><table id="src"></table></div></section>
+ <section class="panel"><h2>Versões</h2><div id="log-ver" class="note"></div></section>
+</div>
+<script>
+const CHANGELOG=__CHANGELOG__;
+const BUNDLE=__BUNDLE__;const NPC={}; // pasta mapas/ e hunts.txt, embutidos pelo build.py
+const DEX=__DEX__;const TORRE=__TORRE__;DEX.forEach(d=>{NPC[d[1]]=d[7]||0;});
+__ENGINE__
+__CONFIG__
+const E=SimEngine();
+const $=id=>document.getElementById(id);
+const grid=k=>k==='g'||k==='raw';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k),(k,v)=>grid(k)&&typeof v==='string'?Array.from(v,Number):v)}catch(e){return null}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v,(k,v)=>grid(k)&&Array.isArray(v)?v.join(''):v));return true}catch(e){return false}}};
+const clone=o=>JSON.parse(JSON.stringify(o,(k,v)=>v===Infinity?null:v));
+function merge(d,s){if(s===undefined)return d;if(Array.isArray(d)||d===null||typeof d!=='object')return s;const o={...d};for(const k in s)o[k]=k in d?merge(d[k],s[k]):s[k];return o;}
+// configurações salvas antes das regras novas de movimento recebem o ritmo novo
+function upgrade(c){if(c&&c.hunt&&!c.prey){const n=Math.min(5,c.hunt.extraSpawns||0);c.prey=[n>0?{species:c.hunt.species||'Buizel',bonus:'spawn',stars:n}:{species:'',bonus:'',stars:1},{species:'',bonus:'',stars:1}];}if(c&&c.hunt&&!c.hunt.stage)c.hunt.stage='mid';if(!c||c.version===defaultConfig().version)return c;const d=defaultConfig();if(!(c.version>=5)){if(c.hunt){for(const k of ['packs','minSpawnDist','aggro','wander','mobStepMs'])c.hunt[k]=d.hunt[k];if(c.hunt.map&&!c.hunt.map.fixed){c.hunt.map=null;c.hunt.mapName='';}}if(c.items){c.items.threshold=d.items.threshold;c.items.reviveType=d.items.reviveType;}c.sim=d.sim;}
+ if(c.hunt)Object.assign(c.hunt,SimEngine().huntDefaults(c.hunt.species||d.hunt.species));c.version=d.version;return c;}
+// versões antigas vinham com Prey de Spawn no Buizel: quem ainda tem esse padrão passa a ficar sem bônus (uma vez só)
+if(!store.get('preyDef18')){const c=store.get('cfg2'),a=c&&c.prey;if(a&&a[0]&&a[0].species==='Buizel'&&a[0].bonus==='spawn'&&a[0].stars===2&&!(a[1]&&a[1].species)){c.prey=defaultConfig().prey;store.set('cfg2',c);}store.set('preyDef18',true);}
+let cfg=merge(defaultConfig(),upgrade(store.get('cfg2'))||undefined),scen=(store.get('scen2')||[]).map(s=>({...s,cfg:upgrade(s.cfg)}));
+let maps=store.get('maps')||{};
+// o mapa padrão agora vem completo: descarta cópias parciais salvas antes
+{const n=E.genMap().name;if(maps[n]&&!maps[n].full){delete maps[n];store.set('maps',maps);}if(cfg.hunt.mapName===n&&cfg.hunt.map&&!cfg.hunt.map.full){cfg.hunt.map=null;cfg.hunt.mapName='';}}
+const fmt=n=>!isFinite(n)?'–':Math.abs(n)>=1e9?(n/1e9).toLocaleString('pt-BR',{maximumFractionDigits:3})+' bi':Math.abs(n)>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':Math.abs(n)>=1e4?(n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' k':Math.round(n).toLocaleString('pt-BR');
+const fmtU=(v,ref)=>{if(!isFinite(v))return'–';const a=Math.abs(ref);const[d,u,x]=a>=1e9?[1e9,' bi',3]:a>=1e6?[1e6,' mi',2]:a>=1e4?[1e3,' k',1]:[1,'',0];return(v/d).toLocaleString('pt-BR',{maximumFractionDigits:Math.max(x,v/d<1&&d>1?2:x)})+u;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dirty(){store.set('cfg2',cfg);restart();}
+// XP base: Buizel e Cranidos de nível 1000 dão o mesmo valor; outras hunts desse nível usam ele
+const XPB=Object.assign({'Buizel|1000':144617,'Cranidos|1000':144617},store.get('xpb')||{});
+/* XP base do pokémon por nível da hunt */
+const XPL={1:8,10:68,20:248,30:548,40:968,50:1508,60:2168,70:2948,80:3848,100:6008,150:13508,200:19342,230:23035,260:26850,290:30776,320:34806,350:38932,380:43147,410:47446,440:51825,470:56278,500:60804,550:68497,600:76368,650:84404,700:92596,850:118030,1000:144617,1250:191142,1500:240068,1750:291083,2000:343959,3000:570980,3500:692317,5000:1081265};
+const xpFor=(n,L)=>XPB[n+'|'+L]||XPL[L]||0;
+for(const c of[cfg,...scen.map(s=>s.cfg)])if(c&&c.hunt&&!(c.hunt.xpBase>0))c.hunt.xpBase=xpFor(c.hunt.species,c.hunt.level);
+const dexBy=n=>DEX.find(d=>d[1].toLowerCase()===String(n).trim().toLowerCase());
+const dexMoves=(d,wild)=>d[6].slice().sort((a,b)=>a[1]-b[1]).map(([name,power,cd,cat,type])=>({name,type,power,cd,cat,...(wild?{}:{on:true})}));
+const dexBase=d=>({hp:d[3][0],atk:d[3][1],def:d[3][2],spa:d[3][3],spd:d[3][4],spe:d[3][5]});
+/* mapa que o jogo usa em cada hunt (tabela do simulador do jogo) */
+const GAME=__GAMEMAPS__;
+const slugOf=n=>String(n).trim().toLowerCase().replace(/^nidoran (fe)?male$/,(x,f)=>f?'nidoranfe':'nidoranma').replace(/♀/,'fe').replace(/♂/,'ma').replace(/['’]/g,'').replace(/^farfetchd$/,'farfetch_d').replace(/^wormadam( (sandy|trash))?$/,(x,a,f)=>'wormadam '+(f||'plant')+' cloak').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').replace(/^nidoran_(fe|ma)$/,'nidoran$1');
+const GSLUG={};for(const k in GAME.hunts)GSLUG[k.replace(/_(kanto|johto|hoenn|sinnoh|unova|kalos|alola|galar|paldea|outland)$/,'')]=k;
+const gameMap=n=>{const s=slugOf(n);return GAME.hunts[s]||GAME.hunts[GSLUG[s]]||'';};
+function setMine(d){Object.assign(cfg.pokemon,{name:d[1],types:[d[2][0],d[2][1]||''],base:dexBase(d),legendary:!!d[5],moves:dexMoves(d),refine:{},z:{type:'',cat:'S'},aoe:false});}
+const hmap=store.get('hmap')||{};
+// hunts cadastradas na aba Mapas: pokémon -> mapa, início e spawns
+let links=store.get('links')||[];
+const linkFor=(n,L)=>{const l=links.filter(h=>h.species.toLowerCase()===n.toLowerCase());return l.find(h=>h.level===L)||l.find(h=>!h.level)||l[0];};
+const sameName=(o,k)=>Object.keys(o).find(x=>E.mapKey(x)===k),decoded={};
+// a pasta mapas/ vale primeiro; depois os mapas carregados neste navegador
+function mapNamed(n){if(!n)return null;const k=E.mapKey(n),b=sameName(BUNDLE.maps,k);
+ if(b){if(!decoded[b]){const m=BUNDLE.maps[b],raw=Array.from(m.g,Number);decoded[b]={name:m.name,box:m.box,ox:0,oy:0,W:m.W,H:m.H,g:E.mainArea(raw,m.W,m.H),raw,spawns:[],extras:[],start:null,fixed:false,full:true};
+  // o mapa que já vinha no app mantém os spawns e o início conhecidos
+  const base=E.genMap(),d=decoded[b];if(k===base.name){d.spawns=base.spawns.filter(([x,y])=>d.g[y*d.W+x]);d.fixed=d.spawns.length>0;d.start=base.start;}}return decoded[b];}
+ const f=sameName(maps,k);return f?maps[f]:(k===E.genMap().name?E.genMap():null);}
+const mapNames=()=>[...new Set([...Object.keys(BUNDLE.maps),...Object.keys(maps).filter(n=>!sameName(BUNDLE.maps,E.mapKey(n)))])].sort();
+/* alcance de agro por hunt: o que você ajustou, senão o do documento de hunts, senão o padrão */
+const AGRO=store.get('agro')||{};
+const aggroFor=(n,L)=>{const h=linkFor(n,L),v=AGRO[n+'|'+L]||(h&&h.aggro)||[E.AGGRO,E.AGGRO];return{aggroX:v[0],aggroY:v[1]};};
+const aggroSource=h=>{const l=linkFor(h.species,h.level);return AGRO[h.species+'|'+h.level]?'Ajustado por você para esta hunt.':l&&l.aggro?'Valor do documento de hunts, tirado das gravações.':`Hunt sem medição: padrão de ${E.AGGRO} casas.`;};
+function applyLink(c,h){const r=E.linkMap(mapNamed(h.map),h);Object.assign(c.hunt,{map:clone(r.map),mapName:r.map.name,waveSize:h.spawns.length});Object.assign(c.hunt,aggroFor(c.hunt.species,c.hunt.level));if(h.xp)c.hunt.xpBase=h.xp;return r;}
+// estágio evolutivo pelo nível de captura da Pokédex (20/40/100 = 1ª/2ª/3ª ou única)
+const stageOf=(v,old)=>!v?(old||'mid'):v<=30?'first':v<=70?'mid':'last';
+function setHunt(d,level,c=cfg){const h=linkFor(d[1],level||d[4]);const L=level||(h&&h.level)||d[4]||c.hunt.level,g=E.goldFor(L);c.hunt.stage=stageOf(d[8]);c.hunt.capLv=d[8]||0;Object.assign(c.hunt,E.huntDefaults(d[1]),{species:d[1],level:L,types:[d[2][0],d[2][1]||''],base:dexBase(d),xpBase:xpFor(d[1],L),goldCurve:g.curve,lootBonus:g.loot,map:mapNamed(hmap[d[1]])?clone(mapNamed(hmap[d[1]])):null,mapName:hmap[d[1]]||'',
+ moves:[{name:'Investida',type:d[2][0],power:30,cat:'P',basic:true},...dexMoves(d,true)]});Object.assign(c.hunt,aggroFor(d[1],L));if(h)applyLink(c,h);}
+for(const c of[cfg,...scen.map(s=>s.cfg)])if(c&&c.hunt)Object.assign(c.hunt,aggroFor(c.hunt.species,c.hunt.level));
+// abas
+const TABS=[['live','Ao vivo'],['cmp','Simulação'],['tor','Torre'],['cfg','Configurar'],['prey','Prey e Bestiário']];
+$('tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('');
+function show(k){for(const[t]of TABS){$('v-'+t).hidden=t!==k;document.querySelector(`[data-t="${t}"]`).classList.toggle('on',t===k);}}
+$('tabs').onclick=e=>{const k=e.target.dataset.t;if(k){if(k==='prey')renderPrey();if(k==='cmp'){renderHunts();if(!fdAbort)fdScopes();}show(k);}};
+// ao vivo
+let sim,speed=1,playing=true,seed=1,cam=null,acc=0,last=0,ui=0,hold=1000;
+function restart(){if(!cfg.pokemon.name||!cfg.hunt.species){sim=null;$('log').textContent='Escolha o seu pokémon e a hunt na aba Configurar para começar.';return;}try{sim=E.create(cfg,seed);cam=null;acc=0;ui=0;hold=1000;}catch(e){$('log').textContent='Configuração inválida: '+e.message;}}
+$('speeds').innerHTML=[1,2,5,10,30,100,500].map(v=>`<button data-s="${v}" class="${v===1?'on':''}">${v}×</button>`).join('');
+$('speeds').onclick=e=>{if(!e.target.dataset.s)return;speed=+e.target.dataset.s;[...$('speeds').children].forEach(b=>b.classList.toggle('on',b===e.target));};
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pausar':'Continuar';};
+$('reset').onclick=()=>{seed++;restart();};
+const cv=$('cv'),cx=cv.getContext('2d');
+const TC={NORMAL:'#b9b9a8',FIRE:'#f08030',WATER:'#4aa3f0',GRASS:'#62c852',ELECTRIC:'#f5d130',ICE:'#8fe0e0',FIGHTING:'#d0453a',POISON:'#b05ac0',GROUND:'#d8b860',FLYING:'#a8a0f0',PSYCHIC:'#f06090',BUG:'#a8b820',ROCK:'#b8a038',GHOST:'#8068a8',DRAGON:'#7848f0',DARK:'#807060',STEEL:'#b8b8d0',FAIRY:'#f0a0c0'};
+function draw(){const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+ cx.setTransform(dpr,0,0,dpr,0,0);const T=w<500?20:28,m=sim.map,t=sim.t;
+ const pos=a=>{const d=a.anim||a.moveEnd-a.moveStart,k=d>0?Math.min(1,Math.max(0,(t-a.moveStart)/d)):1;const x0=a.from%m.W,y0=(a.from/m.W)|0,x1=a.cell%m.W,y1=(a.cell/m.W)|0;return[(x0+(x1-x0)*k+.5)*T,(y0+(y1-y0)*k+.5)*T];};
+ const hp=pos(sim.hero);if(!cam||speed>10)cam=hp.slice();else{cam[0]+=(hp[0]-cam[0])*.15;cam[1]+=(hp[1]-cam[1])*.15;}
+ const ox=Math.round(w/2-cam[0]),oy=Math.round(h/2-cam[1]);cx.fillStyle='#070b1d';cx.fillRect(0,0,w,h);cx.save();cx.translate(ox,oy);
+ for(let y=Math.max(0,Math.floor(-oy/T));y<Math.min(m.H,Math.ceil((h-oy)/T));y++)for(let x=Math.max(0,Math.floor(-ox/T));x<Math.min(m.W,Math.ceil((w-ox)/T));x++){
+  const k=y*m.W+x,n=(x*73856093^y*19349663)>>>0;if(m.g[k]){cx.fillStyle=(x+y)%2?'#16255a':'#182861';cx.fillRect(x*T,y*T,T,T);if(n%17===0){cx.fillStyle='#1f4a52';cx.fillRect(x*T+7,y*T+9,3,T-14);cx.fillRect(x*T+13,y*T+5,3,T-10);}}
+  else{cx.fillStyle=n%3?'#0d1331':'#101739';cx.fillRect(x*T,y*T,T,T);if(m.g[k+m.W]){cx.fillStyle='#2a3566';cx.fillRect(x*T,y*T+T-6,T,6);}}}
+ cx.textAlign='center';cx.font='600 11px Inter,system-ui,sans-serif';
+ {const x=(sim.start%m.W)*T,y=((sim.start/m.W)|0)*T;cx.strokeStyle='#f5d130';cx.lineWidth=2;cx.strokeRect(x+1,y+1,T-2,T-2);cx.fillStyle='#f5d130';
+  cx.fillText(`Início (${sim.start%m.W+(m.ox||0)}, ${((sim.start/m.W)|0)+(m.oy||0)})${sim.startKnown?'':' não confirmado'}`,x+T/2,y+T+13);}
+ for(const c of sim.corpses){const x=(c.cell%m.W+.5)*T,y=(((c.cell/m.W)|0)+.5)*T;cx.globalAlpha=.45;cx.fillStyle='#8a93b8';cx.beginPath();cx.ellipse(x,y+4,T*.35,T*.18,0,0,7);cx.fill();cx.globalAlpha=1;}
+ const unit=(p,col,r,name,frac,bold)=>{cx.fillStyle='#0006';cx.beginPath();cx.ellipse(p[0],p[1]+r*.7,r,r*.4,0,0,7);cx.fill();cx.fillStyle=col;cx.beginPath();cx.arc(p[0],p[1],r,0,7);cx.fill();cx.fillStyle='#0b1020';cx.fillText(name[0],p[0],p[1]+4);
+  cx.fillStyle=bold?'#fff':'#aeb6d6';cx.fillText(name,p[0],p[1]-r-10);cx.fillStyle='#000a';cx.fillRect(p[0]-18,p[1]-r-7,36,4);cx.fillStyle=frac>.5?'#4ee08a':frac>.2?'#f2c14e':'#ff6b6b';cx.fillRect(p[0]-18,p[1]-r-7,36*Math.max(0,frac),4);};
+ for(const o of sim.mobs){unit(pos(o),TC[cfg.hunt.types[0]]||'#ccc',T*.32,cfg.hunt.species+' Nv'+cfg.hunt.level,o.hp/o.maxHp,o.id===sim.hero.target);}
+ if(!sim.M.stopped&&!sim.hero.downUntil)unit(hp,TC[cfg.pokemon.types[0]]||'#ccc',T*.55,cfg.pokemon.name+' Nv'+sim.level,sim.hero.hp/sim.st.maxHp,true);
+ cx.font='700 13px Inter,system-ui,sans-serif';for(const f of sim.fx){const a=(t-f.t)/900;if(a>1||speed>10)continue;if(f.r){const x=(f.cell%m.W-f.r)*T,y=(((f.cell/m.W)|0)-f.r)*T,s=(2*f.r+1)*T;cx.fillStyle=cx.strokeStyle=TC[f.type];cx.globalAlpha=.18*(1-a);cx.fillRect(x,y,s,s);cx.globalAlpha=.8*(1-a);cx.lineWidth=2;cx.strokeRect(x,y,s,s);cx.globalAlpha=1;continue;}cx.globalAlpha=1-a;cx.fillStyle=f.mine?TC[f.type]:'#ff6b6b';cx.fillText('-'+fmt(f.d),(f.cell%m.W+.5)*T+(f.mine?14:-14),(((f.cell/m.W)|0)+.5)*T-a*22);cx.globalAlpha=1;}
+ cx.restore();
+ if(sim.M.stopped||sim.hero.downUntil){cx.fillStyle='#fff';cx.textAlign='center';cx.font='600 16px Inter,system-ui';cx.fillText(sim.M.stopped?'Hunt encerrada: sem revive ou poção':'No Centro Pokémon…',w/2,h/2);}}
+function panels(){const M=sim.M,h=sim.t/3600000,r=v=>h>0?fmt(v/h):'–',cost=M.potionCost+M.reviveCost+M.ballCost,tot=sim.t||1;
+ const s=sim.t/1000|0;$('clock').textContent=`${String(s/3600|0).padStart(2,'0')}:${String((s/60|0)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')} simulados`;
+ const kx=cfg.hunt.xpBase>0,rows=[['XP pokémon /h',kx?r(M.xp):'sem dado'],['XP treinador /h (líquido)',kx?r(M.txp-M.xpLost):'sem dado'],['Gold /h',r(M.gold)],['Bolas arremessadas',fmt(M.balls)],['Capturas esperadas /h',sim.catchChance?(h>0?(M.catches/h).toLocaleString('pt-BR',{maximumFractionDigits:2}):'–'):'sem bola'],['Prey nesta hunt',sim.prey?preyText(sim.prey):'nenhum'],['Bestiário (dano a mais)','+'+pct(sim.bestBonus)],['Lucro /h',r(M.gold-cost)],['Abates /h',r(M.kills)],['Abates',fmt(M.kills)],['Gold total',fmt(M.gold)],['Poções gastas',fmt(E.POTIONS.reduce((n,p)=>n+(M.used[p.id]||0),0))],['Mortes',M.deaths],['XP perdido',fmt(M.xpLost)],['HP',fmt(sim.hero.hp)+' / '+fmt(sim.st.maxHp)],['Tempo andando',Math.round(M.walkMs/tot*100)+'%'],['Tempo em luta',Math.round(M.fightMs/tot*100)+'%'],['Esperando onda',Math.round(M.waitMs/tot*100)+'%']];
+ $('stats').innerHTML=rows.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('');
+ $('log').innerHTML=sim.log.map(l=>`<div>${esc(l.s)}</div>`).join('');
+ const sec=v=>(v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' s',disc=E.speedDiscount(cfg.pokemon.base.spe,cfg.pokemon.iv.spe),row=(n,mid,cd,u,head)=>`<div style="display:grid;grid-template-columns:1fr 70px 56px 34px;gap:6px;align-items:center;font-size:12px${head?';color:var(--mut)':''}"><span>${n}</span>${mid}<span style="text-align:right;font-variant-numeric:tabular-nums">${cd}</span><span style="text-align:right">${u}</span></div>`;
+ $('cds').innerHTML=row('Golpe','<span></span>','Recarga','Usos',true)+sim.moves.map(v=>{const k=Math.min(1,1-Math.max(0,v.ready-sim.t)/v.cd);return row(esc(v.name),`<span style="height:6px;border-radius:3px;background:linear-gradient(90deg,${TC[v.type]} ${k*100}%,var(--line) 0)"></span>`,sec(v.cd),v.uses);}).join('')+`<p class="note" style="margin:6px 0 0">Recargas já com −${(disc*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}% da Speed.</p>`;}
+function frame(now){const dt=Math.min(100,now-last||16);last=now;if(playing&&sim&&!$('v-live').hidden&&(hold-=dt)<0){acc+=dt*speed;const tk=cfg.sim.tickMs;const start=performance.now();while(acc>=tk){sim.tick();acc-=tk;if(performance.now()-start>30){acc=0;break;}}}
+ if(sim&&!$('v-live').hidden){draw();if(now-ui>200){ui=now;panels();}}requestAnimationFrame(frame);}
+// comparação
+function renderScen(){$('scList').innerHTML=scen.length?scen.map((s,i)=>`<div class="row"><strong>${esc(s.name)}</strong><span class="note">${esc(s.cfg.pokemon.name)} × ${esc(s.cfg.hunt.species)} ${s.cfg.hunt.level}</span><button data-l="${i}">Abrir</button><button data-d="${i}">Remover</button></div>`).join(''):'<p class="note">Nenhum cenário ainda. Sem cenários, a simulação usa a configuração atual.</p>';}
+$('scList').onclick=e=>{const d=e.target.dataset;if(d.d!==undefined){scen.splice(+d.d,1);store.set('scen2',scen);renderScen();}if(d.l!==undefined){cfg=merge(defaultConfig(),clone(scen[+d.l].cfg));forms();dirty();show('live');}};
+const autoName=c=>`${c.pokemon.name} × ${c.hunt.species} ${c.hunt.level}`;
+$('scAdd').onclick=()=>{scen.push({name:$('scName').value||autoName(cfg)+' #'+(scen.length+1),cfg:clone(cfg)});$('scName').value='';store.set('scen2',scen);renderScen();};
+// hunts escolhidas para comparar: começam pelas cadastradas na aba Mapas
+let hsel=store.get('hsel')||[];
+function huntRows(){for(const h of links){const d=dexBy(h.species);if(d&&!hsel.some(r=>r.species===d[1]&&r.level===(h.level||d[4])))hsel.push({species:d[1],level:h.level||d[4],on:true});}return hsel;}
+const rowXp=r=>r.xp||(linkFor(r.species,r.level)||{}).xp||xpFor(r.species,r.level);
+const rowMap=r=>{const h=linkFor(r.species,r.level);if(h&&mapNamed(h.map))return h.map;if(h)return 'campo aberto, spawns cadastrados';return mapNamed(hmap[r.species])?hmap[r.species]:'';};
+/* regiões do Mapa do jogo. A região de uma hunt é a geração da espécie; as variantes de nível 150 são da Outland */
+const REGIONS=['Kanto','Outland','Johto','Hoenn','Sinnoh','Unova','Kalos','Alola','Galar','Paldea'];
+const NOHUNT=new Set([5144,5145,5146,8017,8386,8483,8484,8487,8492,8641,8642,8645,8646,8647,8648,8718,8720,8800,8898,8905,9017,9386,9646,9718,9800,9898,11386,12017]); // na Pokédex do jogo, não aparecem em hunt nenhuma
+const GEN=[[151,'Kanto'],[251,'Johto'],[386,'Hoenn'],[493,'Sinnoh'],[649,'Unova'],[721,'Kalos'],[809,'Alola'],[905,'Galar'],[1025,'Paldea']];
+function regionOf(d){const[id,n]=d;if(id>2000&&id<3000)return'Outland';if(/^Alolan /.test(n))return'Alola';if(/^(Galarian|Hisuian) /.test(n))return'Galar';if(/^(Paldean |Ogerpon)/.test(n))return'Paldea';const g=id<=1025?id:id%1000;return GEN.find(x=>g<=x[0])[1];}
+let region='',regRows=[];
+const regionHunts=r=>DEX.filter(d=>d[4]>0&&!NOHUNT.has(d[0])&&regionOf(d)===r).sort((a,b)=>a[4]-b[4]||a[0]-b[0]).map(d=>({species:d[1],level:d[4],on:true}));
+const shownRows=()=>region?regRows:huntRows();
+/* o que falta para a hunt ser fiel: só aparece quando falta algo */
+function gaps(c){const H=c.hunt,m=H.map,l=linkFor(H.species,H.level),g=gameMap(H.species),want=(l&&l.map)||H.mapName||g,out=[];
+ if(!m)return[`sem mapa${want?' ('+want+')':''}`,'sem posição inicial','sem spawns'];
+ if(m.approx)out.push(`sem mapa${want?' ('+want+(g&&E.mapKey(want)!==g?'; o jogo indica '+g:'')+')':''}`);
+ const probs=l&&m.linked?E.linkMap(mapNamed(l.map),l).problems:[];
+ if(!m.start)out.push('sem posição inicial');
+ if(!(m.spawns||[]).length)out.push('sem spawns');else if(probs.some(p=>p.startsWith('spawns')))out.push('parte dos spawns fora do chão');
+ return out;}
+/* Prey e Bestiário que valem para a hunt; o % do bestiário pode subir com os abates da própria simulação */
+function bestPct(c,kills){const B=c.bestiary;if(!B||B.on===false)return 0;const types=c.hunt.types.filter(Boolean);
+ if(B.mode==='pct')return types.reduce((a,t)=>a+Math.max(0,+(B.types||{})[t]||0)/100,0);
+ const sp=B.species||{},me=Object.keys(sp).find(n=>n.toLowerCase()===String(c.hunt.species).toLowerCase()),others=E.bestByType(Object.fromEntries(Object.entries(sp).filter(([n])=>n!==me))),own=E.bestTier((me?sp[me].k:0)+kills);
+ return types.reduce((a,t)=>a+(others[t]||0)+own,0);}
+function buffTags(c,kills){const out=[],p=E.preyFor(c),n=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2}),z=c.pokemon.z;
+ if(z&&z.type)out.push(`Z-Move ${z.type}`);if(c.pokemon.aoe)out.push('Disco AoE');
+ if(p){const v=E.PREY[p.bonus].per*p.stars;out.push(`Prey ${E.PREY[p.bonus].n} ${p.stars}★ (${p.bonus==='spawn'?'+'+v+' por onda':'+'+n(v)+'%'})`);}
+ const a=bestPct(c,0),b=bestPct(c,Math.round(kills||0));if(a>0||b>0)out.push(`Bestiário +${n(a)}%${b-a>1e-9?' → +'+n(b)+'%':''} de dano`);return out;}
+const tags=(c,kills)=>{const g=gaps(c),b=buffTags(c,kills);return(g.length?`<div class="tags">${g.map(t=>`<span class="tag warn">⚠ ${esc(t)}</span>`).join('')}</div>`:'')+(b.length?`<div class="tags">${b.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:'');};
+function huntTable(rows,k,pick){return`<table><tr><th>Hunt</th><th>Nível</th><th>XP base</th><th></th></tr>${rows.map((r,i)=>`<tr><td>${pick?`<label class="chk"><input type="checkbox" data-${k}="${i}" data-hk="on" ${r.on?'checked':''}>${esc(r.species)}</label>`:esc(r.species)}</td><td><input type="number" min="1" data-${k}="${i}" data-hk="level" value="${r.level}" aria-label="Nível"></td><td><input class="w" type="number" min="0" data-${k}="${i}" data-hk="xp" value="${rowXp(r)||''}" placeholder="falta" aria-label="XP base"></td><td>${!(pick&&(region||links.some(h=>h.species.toLowerCase()===r.species.toLowerCase())))?`<button data-${k}r="${i}" aria-label="Remover ${esc(r.species)}">×</button>`:''}</td></tr>`).join('')}</table>`;}
+function editRow(r,d){if(d.hk==='on')return;const v=Math.max(0,Math.round(+d.value||0));if(d.hk==='level'){if(v)r.level=v;delete r.xp;}else{r.xp=v;if(v){XPB[r.species+'|'+r.level]=v;store.set('xpb',XPB);}}}
+function renderHunts(){const rows=shownRows();
+ $('hsRegions').innerHTML=['',...REGIONS].map(r=>`<button data-reg="${r}" class="${r===region?'on':''}" aria-pressed="${r===region}">${r||'Minhas hunts'}</button>`).join('');
+ const noXp=region?rows.filter(r=>!rowXp(r)).length:0;$('hsNote').textContent=region?`${rows.length} hunts de ${region}, todas marcadas ao escolher a região.`+(noXp?` ${noXp} sem XP base (a tabela vai até o nível 5.000): preencha para comparar XP/h.`:''):'';$('hsAddRow').hidden=!!region;
+ $('hsList').innerHTML=rows.length?huntTable(rows,'hs',true):'<p class="note">Adicione os pokémons que quer comparar.</p>';$('hsSum').textContent=`${region?'Hunts de '+region:'Minhas hunts'} (${rows.filter(r=>r.on).length} de ${rows.length} marcadas)`;
+ $('hpList').innerHTML=hpick.length?huntTable(hpick,'hp',false):'<p class="note">Nenhuma hunt adicionada ainda.</p>';$('hpSum').textContent=`Hunts adicionadas (${hpick.length})`;$('hpRun').textContent=hpick.length?`Analisar estas hunts (${hpick.length})`:'Analisar estas hunts';}
+const saveSel=()=>{store.set('hsel',hsel);renderHunts();};
+$('hsRegions').onclick=e=>{const r=e.target.dataset.reg;if(r===undefined)return;region=r;regRows=r?regionHunts(r):[];$('hsMsg').textContent='';if(r)$('hsBox').open=true;renderHunts();};
+$('hsAdd').onclick=()=>{const d=dexBy($('hsName').value);if(!d){$('hsMsg').textContent='Pokémon não encontrado na Pokédex.';return;}const h=linkFor(d[1],d[4]),level=(h&&h.level)||d[4]||1000;if(!hsel.some(r=>r.species===d[1]&&r.level===level))hsel.push({species:d[1],level,on:true});$('hsName').value='';$('hsMsg').textContent='';saveSel();};
+$('hsName').onkeydown=e=>{if(e.key==='Enter')$('hsAdd').click();};
+$('hsList').onchange=e=>{const d=e.target.dataset;if(d.hs===undefined)return;const r=shownRows()[+d.hs];if(d.hk==='on')r.on=e.target.checked;else editRow(r,{hk:d.hk,value:e.target.value});saveSel();};
+$('hsList').onclick=e=>{const i=e.target.dataset.hsr;if(i!==undefined){hsel.splice(+i,1);saveSel();}};
+const markAll=on=>{shownRows().forEach(r=>r.on=on);$('hsMsg').textContent='';saveSel();};
+$('hsAll').onclick=()=>markAll(true);$('hsNone').onclick=()=>markAll(false);
+/* análise própria: só as hunts adicionadas neste campo */
+let hpick=store.get('hpick')||[];
+const savePick=()=>{store.set('hpick',hpick);renderHunts();};
+$('lvlList').innerHTML=Object.keys(XPL).map(l=>`<option value="${l}">`).join('');
+$('hpAdd').onclick=()=>{const say=t=>$('hpMsg').textContent=t,d=dexBy($('hpName').value);if(!d)return say('Pokémon não encontrado na Pokédex.');const typed=Math.round(+$('hpLevel').value||0),h=linkFor(d[1],typed||d[4]),level=typed||(h&&h.level)||d[4];if(!(level>0))return say(`A Pokédex não informa o nível de ${d[1]}. Preencha o nível.`);if(hpick.some(r=>r.species===d[1]&&r.level===level))return say(`${d[1]} ${level} já está na lista.`);hpick.push({species:d[1],level});$('hpName').value=$('hpLevel').value='';say(rowXp({species:d[1],level})?'':`Sem XP base para o nível ${level}: preencha na tabela.`);$('hpBox').open=true;savePick();};
+$('hpName').onkeydown=$('hpLevel').onkeydown=e=>{if(e.key==='Enter')$('hpAdd').click();};
+$('hpList').onchange=e=>{const d=e.target.dataset;if(d.hp===undefined)return;editRow(hpick[+d.hp],{hk:d.hk,value:e.target.value});savePick();};
+$('hpList').onclick=e=>{const i=e.target.dataset.hpr;if(i!==undefined){hpick.splice(+i,1);savePick();}};
+$('hpClear').onclick=()=>{hpick=[];$('hpMsg').textContent='';savePick();};
+for(const id of['hsBox','hpBox']){$(id).open=store.get(id)!==false;$(id).ontoggle=()=>store.set(id,$(id).open);}
+function huntScen(r){const c=clone(cfg),d=dexBy(r.species);if(!(cfg.hunt.species===d[1]&&cfg.hunt.level===r.level))setHunt(d,r.level,c);c.hunt.stage=stageOf(d[8],c.hunt.stage);c.hunt.capLv=d[8]||0;const x=rowXp(r);if(x)c.hunt.xpBase=x;return{name:`${d[1]} ${r.level}`,cfg:c};}
+function runHunts(rows,msg,empty){const list=rows.filter(r=>dexBy(r.species));if(!list.length){$(msg).textContent=empty;return;}$(msg).textContent='';sortKey='xp';runList(list.map(huntScen),true);$('verdict').scrollIntoView({behavior:'smooth',block:'nearest'});}
+$('hsRun').onclick=()=>runHunts(shownRows().filter(r=>r.on),'hsMsg','Marque ao menos uma hunt.');
+$('hpRun').onclick=()=>runHunts(hpick,'hpMsg','Adicione ao menos uma hunt neste campo.');
+$('scPrey').onclick=()=>{const cur=E.preyFor(cfg),stars=cur?cur.stars:2,n=cfg.hunt.species;
+ for(const b of [null,...Object.keys(E.PREY)]){const c=clone(cfg);c.prey=[b?{species:n,bonus:b,stars}:{species:'',bonus:'',stars:1},{species:'',bonus:'',stars:1}];scen.push({name:autoName(c)+(b?` · Prey ${E.PREY[b].n} ${stars}★`:' · sem Prey'),cfg:c});}store.set('scen2',scen);renderScen();};
+$('scPot').onclick=()=>{for(const p of E.POTIONS){const c=clone(cfg);for(const q of E.POTIONS)c.items.potions[q.id].on=q.id===p.id;c.items.autoPotion=true;scen.push({name:autoName(c)+' · '+p.n,cfg:c});}store.set('scen2',scen);renderScen();};
+let PRICES=store.get('prices')||{stones:{},quality:1.177};
+const withP=c=>({...c,hunt:{...c.hunt,npc:NPC[c.hunt.species]||0},prices:PRICES});
+function parseStones(t){const o={stones:{},quality:null};const names=E.STONE_NAMES,num=s=>{s=String(s).trim().toLowerCase().replace(/\s/g,'');let m=1;if(/[km]$/.test(s)){m=s.endsWith('k')?1e3:1e6;s=s.slice(0,-1);}
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');const v=parseFloat(s);return isNaN(v)?null:v*m;};
+ for(const l of t.split(/\r?\n/)){const x=l.replace(/#.*/,'').trim();if(!x)continue;const mm=x.match(/^([^=:]+)[=:]\s*(.+)$/);if(!mm)continue;const k=mm[1].trim().toLowerCase().replace(/^pedra( d[aeo])?\s*/,'').replace(/\s*(stone|pedra)$/,''),v=num(mm[2]);if(v===null)continue;
+  if(/^qualidade|^quality/.test(k)){o.quality=v;continue;}const n=names.find(s=>s.toLowerCase()===k);if(n)o.stones[n]=v;}return o;}
+function applyStones(t){const o=parseStones(t),old=PRICES;PRICES={stones:{...old.stones,...o.stones},quality:o.quality||old.quality||1.177};store.set('prices',PRICES);stoneForm();return Object.keys(o.stones).length;}
+function stoneForm(){$('stoneForm').innerHTML=E.STONE_NAMES.map(n=>`<label class="st"><b>${n}</b><input type="number" min="0" data-st="${n}" value="${PRICES.stones[n]||0}"></label>`).join('')+`<label class="st"><b>Qualidade média</b><input type="number" step="0.001" min="0.8" max="1.8" data-st="quality" value="${PRICES.quality||1.177}"></label>`;}
+function runJobs(jobs,onDone){return new Promise(res=>{let next=0,done=0;const local=()=>{const step=()=>{if(next>=jobs.length)return;const j=jobs[next++];onDone(j,E.evaluate(withP(j.cfg),j.seed,j.hours,90000));if(++done===jobs.length)res();else setTimeout(step,0);};setTimeout(step,20);};
+ let ws=[];try{const src=SimEngine.toString()+';const E=SimEngine();onmessage=e=>{const j=e.data;try{postMessage({i:j.i,r:E.evaluate(j.cfg,j.seed,j.hours,90000)})}catch(x){postMessage({i:j.i,err:x.message})}}';const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+  const n=Math.min(jobs.length,Math.max(1,(navigator.hardwareConcurrency||4)-1));let failed=false;
+  const feed=w=>{if(next>=jobs.length){w.terminate();return;}const i=next++;w.postMessage({...jobs[i],cfg:withP(jobs[i].cfg),i});};
+  for(let k=0;k<n;k++){const w=new Worker(url);ws.push(w);w.onmessage=e=>{if(failed)return;onDone(jobs[e.data.i],e.data.r,e.data.err);if(++done===jobs.length){ws.forEach(x=>x.terminate());res();}else feed(w);};
+   w.onerror=ev=>{ev.preventDefault();if(failed)return;failed=true;ws.forEach(x=>x.terminate());next=done;local();};feed(w);}}catch(e){ws.forEach(x=>x.terminate());next=0;done=0;local();}});}
+const COLS=[['xp','XP poké/h'],['txpNet','XP trein./h'],['gold','Gold/h'],['goldDrop','Gold com drop/h (total)'],['dropSale','↳ venda de pokémon/h'],['dropStone','↳ venda de itens/h'],['profit','Lucro/h'],['profitDrop','Lucro com drop/h'],['kills','Abates/h'],['pots','Poções/h'],['catches','Capturas/h'],['deaths','Mortes/h']];
+let results=[],sortKey='xp',byHunt=false;
+function verdict(rows){if(!byHunt||rows.length<2)return'';return'<p style="margin:10px 0 0">'+[['xp','XP do pokémon'],['profit','lucro'],['gold','gold'],['goldDrop','gold com drop']].map(([k,n])=>{const l=rows.filter(r=>!(r.noXp&&k==='xp')).sort((a,b)=>b[k]-a[k]);if(!l.length)return'';const[a,b]=l,tie=b&&a[k]-b[k]<=Math.max(a.sd[k],b.sd[k]);
+ return`Mais ${n} por hora: <strong class="best">${esc(a.name)}</strong> (${fmt(a[k])})`+(b?tie?`, empate técnico com ${esc(b.name)}`:b[k]>0?`, ${((a[k]/b[k]-1)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}% acima de ${esc(b.name)}`:'':'')+'.';}).filter(Boolean).join('<br>')+(rows.some(r=>r.noXp)?'<br><span class="bad">Hunts sem XP base ficam fora da disputa de XP.</span>':'')+'</p>';}
+function renderRes(){if(!results.length){$('res').innerHTML=$('verdict').innerHTML='';return;}const rows=results.filter(r=>r.runs.length).map(r=>{const o={name:r.name,cfg:r.cfg,hours:r.hours,noXp:r.noXp,sd:{},stopped:r.runs.filter(x=>x.stopped).length,n:r.runs.length};for(const[k]of COLS){const v=r.runs.map(x=>x[k]),m=v.reduce((a,b)=>a+b,0)/v.length;o[k]=m;o.sd[k]=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/Math.max(1,v.length-1));}return o;});
+ const low=['pots','deaths'];rows.sort((a,b)=>low.includes(sortKey)?a[sortKey]-b[sortKey]:b[sortKey]-a[sortKey]);
+ const best={};for(const[k]of COLS)best[k]=(low.includes(k)?Math.min:Math.max)(...rows.filter(r=>!(r.noXp&&(k==='xp'||k==='txpNet'))).map(r=>r[k]));
+ $('verdict').innerHTML=rows.length&&rows.length===results.length&&!$('hsRun').disabled?verdict(rows):'';
+ $('res').innerHTML=`<table><tr><th>Cenário</th>${COLS.map(([k,n])=>`<th><button data-k="${k}">${n}${k===sortKey?' ▾':''}</button></th>`).join('')}</tr>${rows.map(r=>`<tr><td>${esc(r.name)}${r.stopped?` <span class="bad">parou em ${r.stopped}/${r.n}</span>`:''}${tags(r.cfg,r.kills*r.hours)}</td>${COLS.map(([k])=>{const f=k==='deaths'||k==='catches'?v=>v.toFixed(2):fmt;if(r.noXp&&(k==='xp'||k==='txpNet'))return '<td>sem dado</td>';return `<td class="${rows.length>1&&r[k]===best[k]?'best':''}">${f(r[k])}<br><small>± ${k==='deaths'||k==='catches'?f(r.sd[k]):fmtU(r.sd[k],r[k])}</small></td>`}).join('')}</tr>`).join('')}</table>`;}
+$('res').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sortKey=b.dataset.k;renderRes();}};
+async function runList(list,hunts){if(list.some(s=>!s.cfg.pokemon.name||!s.cfg.hunt.species)){$('prog').textContent='Escolha o seu pokémon e a hunt na aba Configurar antes de simular.';return;}byHunt=hunts;const hours=Math.min(48,Math.max(.1,+$('hours').value||1)),reps=Math.min(50,Math.max(1,Math.round(+$('reps').value||1)));
+ results=list.map(s=>({name:s.name,cfg:clone(s.cfg),noXp:!(s.cfg.hunt.xpBase>0),runs:[],hours}));const jobs=[];list.forEach((s,i)=>{for(let r=0;r<reps;r++)jobs.push({idx:i,cfg:s.cfg,seed:1000+r,hours});});
+ let n=0;$('fdRun').disabled=$('runCmp').disabled=$('hsRun').disabled=$('hpRun').disabled=true;$('prog').textContent='Simulando…';const t0=performance.now();
+ await runJobs(jobs,(j,r,err)=>{if(r)results[j.idx].runs.push(r);$('prog').textContent=err?'Erro: '+err:`${++n} de ${jobs.length}`;renderRes();});
+ $('fdRun').disabled=$('runCmp').disabled=$('hsRun').disabled=$('hpRun').disabled=false;renderRes();$('prog').textContent=`${fmt(jobs.length*hours)} h simuladas em ${((performance.now()-t0)/1000).toFixed(1)} s`;}
+$('runCmp').onclick=()=>runList(scen.length?scen:[{name:'Configuração atual',cfg:clone(cfg)}],false);
+// encontrar a melhor hunt: triagem curta de todas, depois simulações longas só nas melhores (funil)
+const FDALL=[['xp','XP poké/h'],['gold','Gold/h'],['goldDrop','Gold com drop/h'],['kills','Abates/h'],['profitDrop','Lucro com drop/h']];let FD=FDALL.slice(0,1);
+const fdSel=()=>{let s=FDALL.filter(([k])=>document.querySelector(`[data-fdk=${k}]`).checked);if(!s.length){document.querySelector('[data-fdk=xp]').checked=true;s=[FDALL[0]];}return s;};let fdRes=null,fdKey='xp',fdAbort=null;
+function fdRows(){const scope=$('fdScope').value,seen=new Set(),out=[];for(const l of links){const d=dexBy(l.species);if(!d)continue;const level=l.level||d[4],k=d[1]+'|'+level;if(seen.has(k)||!(level>0))continue;seen.add(k);
+  if(scope&&regionOf(d)!==scope)continue;if($('fdMap').checked&&!mapNamed(l.map))continue;out.push({species:d[1],level});}return out;}
+function fdScopes(){const v=$('fdScope').value;$('fdScope').innerHTML=[['','Todas as cadastradas'],...REGIONS.map(r=>[r,r])].map(([a,n])=>`<option value="${a}">${n}</option>`).join('');$('fdScope').value=v;
+ $('fdRun').textContent=`Encontrar a melhor hunt (${fdRows().length})`;}
+$('fdScope').onchange=$('fdMap').onchange=fdScopes;
+/* conjunto de workers reaproveitado entre as etapas; sem Worker, roda na própria página */
+function simPool(){let ws=[],url=null;const n=Math.max(1,(navigator.hardwareConcurrency||4)-1);
+ try{const src=SimEngine.toString()+';const E=SimEngine();onmessage=e=>{const j=e.data;try{postMessage({r:E.evaluate(j.cfg,j.seed,j.hours,90000)})}catch(x){postMessage({err:x.message})}}';url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));for(let k=0;k<n;k++)ws.push(new Worker(url));}catch(e){ws.forEach(w=>w.terminate());ws=[];}
+ const kill=()=>{ws.forEach(w=>w.terminate());ws=[];};
+ return{get size(){return ws.length||1;},close:kill,
+  // roda os trabalhos até acabar, até o prazo ou até pedirem para parar
+  run(jobs,deadline,stop,onDone){return new Promise(res=>{let next=0,busy=0,over=false,timer=0;
+   const end=()=>{if(over)return;over=true;clearTimeout(timer);stop.hook=null;if(busy)kill();res();};
+   const more=()=>next<jobs.length&&!stop.on&&performance.now()<deadline;
+   const local=()=>{const step=()=>{if(over)return;if(!more())return end();const j=jobs[next++];try{onDone(j,E.evaluate(withP(j.cfg),j.seed,j.hours,90000));}catch(e){onDone(j,null);}setTimeout(step,0);};setTimeout(step,20);};
+   stop.hook=end;if(!ws.length)return local();timer=setTimeout(end,Math.max(0,deadline-performance.now()));
+   const feed=w=>{if(!more()){if(!busy)end();return;}const j=jobs[next++];busy++;w.onmessage=e=>{if(over)return;busy--;onDone(j,e.data.r||null);feed(w);};
+    w.onerror=ev=>{ev.preventDefault();if(over)return;kill();next=0;busy=0;local();};w.postMessage({cfg:withP(j.cfg),seed:j.seed,hours:j.hours});};
+   ws.slice().forEach(feed);});}};}
+const fdVal=(h,k)=>h.sum[k]/h.h;
+function fdTop(list,n){const set=new Set();for(const[k]of FD)list.filter(h=>h.h>0&&!(k==='xp'&&h.noXp)).sort((a,b)=>fdVal(b,k)-fdVal(a,k)).slice(0,n).forEach(h=>set.add(h));return[...set];}
+async function findBest(){if(!cfg.pokemon.name){$('fdMsg').textContent='Escolha o seu pokémon na aba Configurar antes de procurar.';return;}FD=fdSel();fdKey=FD[0][0];const rows=fdRows();if(!rows.length){$('fdMsg').textContent='Nenhuma hunt cadastrada (com início e spawns) nesse filtro.';return;}
+ const stop=fdAbort={on:false},buttons=['fdRun','runCmp','hsRun','hpRun'],t0=performance.now(),HARD=t0+57000;
+ buttons.forEach(b=>$(b).disabled=true);$('fdStop').hidden=false;$('fdBar').hidden=false;$('fdBar').value=0;$('fdOut').innerHTML='';$('fdMsg').textContent='Preparando as hunts…';
+ await new Promise(r=>setTimeout(r,30));
+ const pool=simPool();let simH=0;
+ try{
+  const all=rows.map(r=>{const s=huntScen(r);return{row:r,name:s.name,cfg:s.cfg,noXp:!(s.cfg.hunt.xpBase>0),sum:{},h:0,runs:[],stopped:0};});
+  const stage=async(label,list,hours,reps,deadline,from,to)=>{const jobs=[];for(let r=0;r<reps;r++)for(const h of list)jobs.push({h,cfg:h.cfg,hours,seed:from*100+r+1});let n=0;
+   await pool.run(jobs,deadline,stop,(j,r)=>{n++;if(r){const h=j.h;for(const k of['xp','gold','goldDrop','kills','profit','profitDrop','deaths'])h.sum[k]=(h.sum[k]||0)+r[k]*j.hours;h.h+=j.hours;h.stopped+=r.stopped?1:0;h.runs.push({...r,w:j.hours,stage:from});simH+=j.hours;}
+    $('fdBar').value=from/3+(n/jobs.length)/3-1/3;$('fdMsg').textContent=`${label}: ${n} de ${jobs.length} · ${Math.round((performance.now()-t0)/1000)} s`;});return n===jobs.length;};
+  // etapa 1: todas, 3 minutos de jogo cada
+  const s1=performance.now(),full1=await stage('Etapa 1 de 3, triagem',all,.05,1,t0+40000,1);
+  // o ritmo desta máquina define o tamanho das próximas etapas (meta: perto de 50 s)
+  const cost=(performance.now()-s1)*pool.size/Math.max(.05,simH),room=Math.max(0,t0+50000-performance.now())*pool.size/cost;
+  let mid=fdTop(all,room>60?40:20);const midH=Math.min(1/3,Math.max(.1,room*.3/Math.max(1,mid.length)));
+  if(!stop.on&&full1)await stage('Etapa 2 de 3, melhores',mid,midH,1,t0+(room>60?45000:48000),2);
+  let fin=fdTop(mid,room>60?12:8);const finH=Math.min(1,Math.max(1/6,room*.7/Math.max(1,fin.length*3)));
+  if(!stop.on&&full1)await stage('Etapa 3 de 3, finalistas',fin,finH,3,HARD,3);
+  fdRes={FD,fin,total:all.length,tested:all.filter(h=>h.h>0).length,secs:(performance.now()-t0)/1000,simH,finH,stopped:stop.on,full1};
+  $('fdMsg').textContent=`${fdRes.tested} de ${fdRes.total} hunts testadas, ${fmt(simH)} h simuladas em ${fdRes.secs.toFixed(0)} s.`+(stop.on?' Busca interrompida: resultado parcial.':!full1?' O aparelho não terminou a triagem a tempo: resultado parcial. Filtre por região para testar tudo.':'');
+  renderFind();
+ }catch(e){$('fdMsg').textContent='Erro na busca: '+e.message;}
+ finally{pool.close();fdAbort=null;buttons.forEach(b=>$(b).disabled=false);$('fdStop').hidden=true;$('fdBar').hidden=true;}}
+function renderFind(){if(!fdRes){$('fdOut').innerHTML='';return;}const FD=fdRes.FD;if(!FD.some(([k])=>k===fdKey))fdKey=FD[0][0];const f=fdRes.fin.filter(h=>h.h>0);
+ const rank=k=>f.filter(h=>!(k==='xp'&&h.noXp)).sort((a,b)=>fdVal(b,k)-fdVal(a,k));
+ // margem: desvio entre as simulações longas da mesma hunt
+ const sd=(h,k)=>{const v=h.runs.filter(r=>r.stage===3).map(r=>r[k]);if(v.length<2)return null;const m=v.reduce((a,b)=>a+b,0)/v.length;return Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(v.length-1));};
+ const win=FD.map(([k,n])=>{const[a,b]=rank(k);if(!a)return'';const tie=b&&fdVal(a,k)-fdVal(b,k)<=Math.max(sd(a,k)||0,sd(b,k)||0);return`Mais ${n.replace('/h','')} por hora: <strong class="best">${esc(a.name)}</strong> (${fmt(fdVal(a,k))})`+(tie?`, empate técnico com ${esc(b.name)}`:'')+'.';}).filter(Boolean).join('<br>');
+ const l=rank(fdKey).slice(0,10);
+ $('fdOut').innerHTML=`<p>${win}</p><div class="row" role="group" aria-label="Ordenar por">${FD.map(([k,n])=>`<button data-fd="${k}" class="${k===fdKey?'on':''}" aria-pressed="${k===fdKey}">Top 10 ${n}</button>`).join('')}</div>
+ <div class="scroll"><table><tr><th>Hunt</th>${FD.map(([k,n])=>`<th>${n}</th>`).join('')}<th>Lucro/h</th><th>Mortes/h</th></tr>${l.map((h,i)=>`<tr><td>${i+1}. ${esc(h.name)}${h.stopped?' <span class="bad">parou</span>':''}${tags(h.cfg,fdVal(h,'kills')*fdRes.finH)}</td>${FD.map(([k])=>k==='xp'&&h.noXp?'<td>sem dado</td>':`<td class="${k===fdKey?'best':''}">${fmt(fdVal(h,k))}${sd(h,k)!==null?`<br><small>± ${fmtU(sd(h,k),fdVal(h,k))}</small>`:''}</td>`).join('')}<td>${fmt(fdVal(h,'profit'))}</td><td>${fdVal(h,'deaths').toFixed(2)}</td></tr>`).join('')}</table></div>
+ <div class="row"><button id="fdDeep">Conferir as 5 primeiras com as horas e repetições abaixo</button></div>`;}
+$('fdRun').onclick=findBest;$('fdStop').onclick=()=>{if(fdAbort){fdAbort.on=true;fdAbort.hook&&fdAbort.hook();}};
+$('fdOut').onclick=e=>{const k=e.target.dataset.fd;if(k){fdKey=k;renderFind();return;}if(e.target.id==='fdDeep'&&!fdAbort){const l=fdRes.fin.filter(h=>h.h>0&&!(fdKey==='xp'&&h.noXp)).sort((a,b)=>fdVal(b,fdKey)-fdVal(a,fdKey)).slice(0,5);runHunts(l.map(h=>h.row),'fdMsg','');sortKey=fdKey;}};
+// formulários
+const get=p=>p.split('.').reduce((o,k)=>o[k],cfg);
+const set=(p,v)=>{const a=p.split('.'),k=a.pop();a.reduce((o,x)=>o[x],cfg)[k]=v;};
+const num=(p,l,k=1)=>`<label>${l}<input id="f-${p}" type="number" step="any" data-p="${p}" data-k="${k}" value="${+(get(p)*k).toFixed(4)}"></label>`;
+const txt=(p,l)=>`<label>${l}<input id="f-${p}" data-p="${p}" data-str="1" value="${esc(get(p))}"></label>`;
+const sel=(p,l,o)=>`<label>${l}<select id="f-${p}" data-p="${p}" data-str="1">${o.map(([v,n])=>`<option value="${v}" ${String(get(p)??'')===v?'selected':''}>${n}</option>`).join('')}</select></label>`;
+const chk=(p,l)=>`<label class="chk"><input id="f-${p}" type="checkbox" data-p="${p}" ${get(p)?'checked':''}>${l}</label>`;
+const types=[['','—'],...E.TYPES.map(t=>[t,t])];
+const card=(t,b,n='')=>`<section class="panel"><h2>${t}</h2>${n?`<p class="note">${n}</p>`:''}${b}</section>`,fl=a=>`<div class="fields">${a.join('')}</div>`;
+const ST=[['hp','HP'],['atk','ATK'],['def','DEF'],['spa','SP.ATK'],['spd','SP.DEF'],['spe','SPD']];
+const moveTable=(p,wild)=>`<div class="scroll"><table><tr>${wild?'':'<th>Usa</th>'}<th>Nome</th><th>Tipo</th><th>Poder</th><th>Classe</th><th>Recarga</th><th></th></tr>${get(p).map((m,i)=>`<tr>${wild?'':`<td><input type="checkbox" data-p="${p}.${i}.on" ${m.on!==false?'checked':''}></td>`}<td><input class="w" data-p="${p}.${i}.name" data-str="1" value="${esc(m.name)}"></td><td><select data-p="${p}.${i}.type" data-str="1">${E.TYPES.map(t=>`<option ${t===m.type?'selected':''}>${t}</option>`).join('')}</select></td><td><input type="number" data-p="${p}.${i}.power" data-k="1" value="${m.power}"></td><td>${m.basic?'Básico':`<select data-p="${p}.${i}.cat" data-str="1"><option value="P" ${m.cat==='P'?'selected':''}>Físico</option><option value="S" ${m.cat==='S'?'selected':''}>Especial</option></select>`}</td><td>${m.basic?'2 s':(m.cd||E.moveCd(m.power)).toFixed(1)+' s'}</td><td><button data-rm="${p}.${i}">×</button></td></tr>`).join('')}</table></div><button data-add="${p}">Adicionar golpe</button>`;
+function forms(){$('forms').innerHTML=[
+ card('Meu pokémon',fl([`<label>Espécie (Pokédex)<input id="spMine" list="dexList" value="${esc(cfg.pokemon.name)}"></label>`,sel('pokemon.types.0','Tipo 1',types),sel('pokemon.types.1','Tipo 2',types),num('pokemon.level','Nível'),num('pokemon.potency','Potência (1 a 5)'),num('pokemon.quality','Qualidade'),num('trainer.level','Nível do treinador')])+fl([chk('pokemon.shiny','Shiny'),chk('pokemon.legendary','Lendário')])+fl([sel('pokemon.z.type','Z-Move',[['','Sem Z-Move'],...types.filter(x=>x[0])]),sel('pokemon.z.cat','Categoria do Z-Move',[['S','Especial (Sp.Atk)'],['P','Físico (Atk)']]),chk('pokemon.aoe','Disco AoE')])+'<p class="note">Z-Move: poder 2800, recarga de 60 s (menos o desconto da Speed), área 3×3 em volta do alvo. Disco AoE: os outros golpes acertam todos até 5 casas do seu pokémon; a Investida continua em um alvo.</p>'),
+ card('Hunt',fl([`<label>Espécie (Pokédex)<input id="spHunt" list="dexList" value="${esc(cfg.hunt.species)}"></label>`,num('hunt.level','Nível'),sel('hunt.types.0','Tipo 1',types),sel('hunt.types.1','Tipo 2',types),...ST.map(([k,n])=>num('hunt.base.'+k,'Base '+n)),num('hunt.xpBase','XP base por abate'),num('hunt.goldCurve','Ouro da curva'),num('hunt.lootBonus','Bônus de loot base'),sel('hunt.stage','Estágio (captura)',[['first','1º de três'],['mid','Meio ou 1º de dois'],['last','Última ou não evolui']])])+'<button id="goldAuto" style="margin-top:8px">Preencher ouro pelo nível</button>',(cfg.hunt.xpBase>0?'':'<strong class="bad">Falta o XP base desta hunt, então o XP aparece como "sem dado". </strong>')+'Escolher a espécie preenche tudo, no menor nível de hunt dela. O XP base não está na Pokédex: é o campo "xp" da mensagem de abate do socket (importe-a em Calibrar), ou o XP do log dividido por (1 + bônus).'),
+ card('Bônus',fl([num('bonus.xpTrainerPct','Bônus XP treinador (%)'),num('bonus.xpPokemonPct','Bônus XP pokémon (%)'),num('bonus.loot','Multiplicador do loot'),num('bonus.bike','Bicicleta (+%)',100),num('bonus.deathLoss','XP perdido ao morrer (%)',100),sel('seasonal','Tipo do dia (2×)',types),chk('bonus.captureBoost','Capture Boost da Loja (2×)')]),'Use o percentual mostrado ao lado de XP no painel Sessão.'),
+ card('Stats',`<div class="scroll"><table><tr><th>Stat</th><th>Base</th><th>IV</th><th>Atual</th></tr>${ST.map(([k,n])=>`<tr><td>${n}</td><td><input type="number" data-p="pokemon.base.${k}" data-k="1" value="${cfg.pokemon.base[k]}"></td><td><input type="number" data-p="pokemon.iv.${k}" data-k="1" value="${cfg.pokemon.iv[k]}"></td><td>${fmt(E.stats(cfg.pokemon)[k])}</td></tr>`).join('')}</table></div><p class="note">HP de combate: ${fmt(E.stats(cfg.pokemon).maxHp)}</p>`),
+ card('Meus golpes',moveTable('pokemon.moves'),'Da Pokédex do jogo. Desmarque os que o seu pokémon não usa.'),
+ card('Golpes do selvagem',moveTable('hunt.moves',true),'Da Pokédex do jogo.'),
+ card('Poções e revives',fl([chk('items.autoPotion','Usar poções'),chk('items.unlimited','Estoque infinito'),chk('items.autoRevive','Usar revive'),chk('items.autoReturn','Voltar à hunt')])+fl([sel('items.ballPrice','Bola em cada abate (custo)',[['0','Nenhuma'],['5','Poke Ball'],['20','Great Ball'],['50','Super Ball'],['130','Ultra Ball']]),num('items.threshold','Poção abaixo de (% HP)',100),sel('items.reviveType','Revive',[['revive','Revive'],['max','Max Revive']]),num('items.reviveQty','Estoque de revive')])+`<div class="scroll"><table><tr><th>Poção</th><th>Preço</th><th>Marcada</th><th>Estoque</th></tr>${E.POTIONS.map(p=>`<tr><td>${p.n}</td><td>${fmt(p.price)}</td><td><input type="checkbox" data-p="items.potions.${p.id}.on" ${cfg.items.potions[p.id].on?'checked':''}></td><td><input type="number" data-p="items.potions.${p.id}.qty" data-k="1" value="${cfg.items.potions[p.id].qty}"></td></tr>`).join('')}</table></div>`,'As marcadas são gastas da mais barata para a mais cara.'),
+].join('')+`<datalist id="dexList">${DEX.map(d=>`<option value="${esc(d[1])}">`).join('')}</datalist>`;}
+$('forms').addEventListener('change',e=>{const d=e.target.dataset,id=e.target.id;if(id==='mapSel'){const n=e.target.value;if(n!=='*'){cfg.hunt.map=n?clone(mapNamed(n)):null;const h=n&&linkFor(cfg.hunt.species,cfg.hunt.level);if(h&&h.map&&E.mapKey(h.map)===E.mapKey(n))applyLink(cfg,h);cfg.hunt.mapName=n;if(n)hmap[cfg.hunt.species]=n;else delete hmap[cfg.hunt.species];store.set('hmap',hmap);dirty();}setTimeout(forms,0);return;}if(id==='spMine'||id==='spHunt'){const x=dexBy(e.target.value);if(x){id==='spMine'?setMine(x):setHunt(x);dirty();}setTimeout(forms,0);return;}if(!d.p)return;let v;if(e.target.type==='checkbox')v=e.target.checked;else if(d.str)v=e.target.value;else{v=parseFloat(e.target.value);if(!isFinite(v)){forms();return;}v/=+d.k||1;
+  const min={'pokemon.level':1,'pokemon.potency':1,'pokemon.quality':.1,'hunt.level':1,'hunt.waveSize':1,'hunt.extraSpawns':0,'hunt.packs':1,'hunt.mapW':24,'hunt.mapH':20,'sim.heroStepMs':50,'hunt.mobStepMs':50,'hunt.aggroX':1,'hunt.aggroY':1,'trainer.level':1};if(d.p in min)v=Math.max(min[d.p],v);
+  if(['pokemon.level','pokemon.potency','trainer.level','hunt.level','hunt.waveSize','hunt.extraSpawns','hunt.packs','hunt.mapW','hunt.mapH','hunt.aggroX','hunt.aggroY'].includes(d.p))v=Math.round(v);if(/^hunt\.aggro[XY]$/.test(d.p))v=Math.min(300,v);if(d.p==='pokemon.potency')v=Math.min(5,v);if(d.p==='hunt.mapW'||d.p==='hunt.mapH')v=Math.min(200,v);if(d.p==='hunt.waveSize')v=Math.min(60,v);if(d.p==='hunt.extraSpawns')v=Math.min(30,v);}
+ if(d.p==='items.ballPrice')v=+v;set(d.p,v);if(/moves\.\d+\.power$/.test(d.p))delete get(d.p.slice(0,-6)).cd;if(d.p==='hunt.level'){const g=E.goldFor(v);Object.assign(cfg.hunt,{goldCurve:g.curve,lootBonus:g.loot,xpBase:xpFor(cfg.hunt.species,v)},aggroFor(cfg.hunt.species,v));}if(/^hunt\.aggro[XY]$/.test(d.p)){AGRO[cfg.hunt.species+'|'+cfg.hunt.level]=[cfg.hunt.aggroX,cfg.hunt.aggroY];store.set('agro',AGRO);}if(d.p==='hunt.xpBase'&&v>0){XPB[cfg.hunt.species+'|'+cfg.hunt.level]=v;store.set('xpb',XPB);}dirty();setTimeout(forms,0);});
+$('forms').addEventListener('click',e=>{const d=e.target.dataset;if(d.add){get(d.add).push({name:'Novo golpe',type:'NORMAL',power:60,cat:'P',on:true});}else if(d.rm){const a=d.rm.split('.'),i=+a.pop();get(a.join('.')).splice(i,1);}else if(e.target.id==='aggroReset'){delete AGRO[cfg.hunt.species+'|'+cfg.hunt.level];store.set('agro',AGRO);Object.assign(cfg.hunt,aggroFor(cfg.hunt.species,cfg.hunt.level));}else if(e.target.id==='goldAuto'){const g=E.goldFor(cfg.hunt.level);cfg.hunt.goldCurve=g.curve;cfg.hunt.lootBonus=g.loot;}else return;dirty();forms();});
+// ficha
+const PT={normal:'NORMAL',fire:'FIRE',water:'WATER',grass:'GRASS',electric:'ELECTRIC',ice:'ICE',fighting:'FIGHTING',poison:'POISON',ground:'GROUND',flying:'FLYING',psychic:'PSYCHIC',bug:'BUG',rock:'ROCK',ghost:'GHOST',dragon:'DRAGON',dark:'DARK',steel:'STEEL',fairy:'FAIRY'};
+function parseFicha(s){const p=clone(cfg.pokemon),g=r=>(s.match(r)||[])[1];const sp=s.match(/Espécie:\s*(.+?)\s*\(#\d+\)\s*[—-]\s*([A-Z /]+)/i),lv=g(/Nível:\s*([\d.,]+)/i),q=g(/Qualidade:\s*([\d]+[.,]\d+)/i),pot=g(/Potência:\s*P(\d)/i);
+ let n=0;const ref={},type=x=>{const u=String(x||'').trim();return E.TYPES.includes(u.toUpperCase())?u.toUpperCase():PT[u.toLowerCase()]||'';};for(const[k,l]of ST){// | Stat | Base | Refino (nas fichas novas) | IV | Atual |
+  const re=new RegExp('^\\s*\\|\\s*'+l.replace('.','\\.')+'\\s*\\|\\s*(\\d+)\\s*\\|(?:\\s*\\+?(\\d+)\\s*\\|(?=\\s*\\d+\\s*\\|\\s*[\\d.,]+\\s*\\|))?\\s*(\\d+)\\s*\\|','mi'),m=s.match(re);if(m){p.base[k]=+m[1];ref[k]=+(m[2]||0);p.iv[k]=+m[3];n++;}}
+ if(!sp||!lv||!q||!pot||n<6)return null;const changed=sp[1]!==p.name;if(changed){p.z={type:'',cat:'S'};p.aoe=false;}p.name=sp[1];p.types=sp[2].split('/').map(type);if(!p.types[1])p.types[1]='';p.level=parseInt(lv.replace(/\D/g,''),10);p.quality=parseFloat(q.replace(',','.'));p.potency=+pot;
+ p.shiny=/Shiny:\s*sim/i.test(s);p.legendary=/(Lendário|Mítico):\s*sim/i.test(s);p.refine=ref;
+ // seção "TMs e Z-Move": quando existe, vale o que a ficha diz (inclusive "não")
+ const z=g(/^[\s*-]*Z-Move:\s*(.+)$/im),aoe=g(/TM AoE:\s*(\S+)/i);
+ if(z!==undefined){const t=type((z.match(/^(?:sim\W*)?Z-Move\s+(\p{L}+)/iu)||[])[1]);p.z={type:t,cat:/Categoria:\s*F[íi]sico/i.test(s)?'P':'S'};}
+ if(aoe!==undefined)p.aoe=!/^n[ãa]o/i.test(aoe);
+ return{p,changed,d:dexBy(sp[1])};}
+$('fichaBtn').onclick=()=>{const r=parseFicha($('ficha').value);if(!r){$('fichaMsg').textContent='Não reconheci a ficha. Cole o texto completo, com a tabela de stats.';return;}if(r.changed&&r.d){r.p.moves=dexMoves(r.d);}cfg.pokemon=r.p;dirty();forms();$('fichaMsg').textContent=`${r.p.name} importado. `+(r.p.z&&r.p.z.type?`Z-Move ${r.p.z.type} (${r.p.z.cat==='P'?'físico':'especial'}). `:'')+(r.p.aoe?'Disco AoE. ':'')+(!r.changed?'Golpes mantidos.':r.d?'Golpes carregados da Pokédex.':'Espécie fora da Pokédex: confira os golpes.');};
+$('exp').onclick=()=>{$('json').value=JSON.stringify(clone(cfg));$('json').select();navigator.clipboard?.writeText($('json').value).then(()=>$('jsonMsg').textContent='Copiado.',()=>$('jsonMsg').textContent='Selecionado: copie com Ctrl+C.');};
+$('imp').onclick=()=>{const old=cfg;try{cfg=merge(defaultConfig(),upgrade(JSON.parse($('json').value)));E.create(cfg,1).run(1000);forms();dirty();$('jsonMsg').textContent='Carregado.';}catch(e){cfg=old;$('jsonMsg').textContent='Texto inválido, nada foi alterado.';}};
+$('def').onclick=()=>{cfg=defaultConfig();forms();dirty();$('jsonMsg').textContent='Padrão restaurado.';};
+// calibrar
+$('calRun').onclick=async()=>{const runs=[];$('calRes').textContent='Simulando…';await runJobs([1,2,3,4].map(s=>({cfg:clone(cfg),seed:s,hours:1})),(j,r)=>r&&runs.push(r));
+ const avg=k=>runs.reduce((a,r)=>a+r[k],0)/runs.length;$('calRes').innerHTML='<table><tr><th>Medida</th><th>Simulador</th><th>Jogo</th><th>Diferença</th></tr>'+[['Abates/h','kills','gk'],['XP/h','xp','gx'],['Gold/h','gold','gg']].map(([n,k,i])=>{const s=avg(k),g=+$(i).value;return `<tr><td>${n}</td><td>${fmt(s)}</td><td>${g?fmt(g):'–'}</td><td>${g?((s/g-1)*100).toFixed(1)+'%':'–'}</td></tr>`}).join('')+'</table>';};
+function readKills(text){const out=[];for(const line of text.split('\n')){const i=line.indexOf('{'),j=line.lastIndexOf('}');if(i<0)continue;try{const m=JSON.parse(line.slice(i,j+1));if(m.t==='batalha')for(const e of m.ev)if(e.k==='morte'&&e.quem==='selvagem'&&e.xp>0)out.push(e);}catch(_){}}return out;}
+// lê da mensagem de estado o pokémon ativo, o bônus de XP e o limiar de poção
+function readState(text){const o={};for(const line of text.split('\n')){if(!line.includes('"estado"'))continue;try{const e=JSON.parse(line).estado;if(!e)continue;
+ if(e.pokemons&&e.activeId){o.pk=e.pokemons.find(p=>p.id===e.activeId);o.trainer=e.level;}if(e.bonusXp)o.bonus=e.bonusXp;if(e.automation)o.auto=e.automation;}catch(_){}}return o;}
+function applyState(o,out){const p=o.pk,d=p&&dexBy(p.nome);
+ if(p&&d&&p.ivs){const same=cfg.pokemon.name===d[1];if(!same)setMine(d);Object.assign(cfg.pokemon,{level:p.level,quality:p.quality,potency:p.potencia,shiny:!!p.shiny,iv:{hp:p.ivs.hp,atk:p.ivs.atk,def:p.ivs.def,spa:p.ivs.spAtk,spd:p.ivs.spDef,spe:p.ivs.speed}});
+  const f=p.refino||{};cfg.pokemon.refine={hp:f.hp||0,atk:f.atk||0,def:f.def||0,spa:f.spAtk||0,spd:f.spDef||0,spe:f.speed||0};out.push(`Pokémon ativo: ${d[1]} nível ${p.level}.`);
+  // tmElemental e tmFisico são o Z-Move e a categoria dele; tmAoe é o disco AoE
+  cfg.pokemon.z={type:p.tmElemental||'',cat:p.tmFisico?'P':'S'};cfg.pokemon.aoe=!!p.tmAoe;if(p.tmElemental||p.tmAoe)out.push([p.tmElemental?`Z-Move ${p.tmElemental} (${p.tmFisico?'físico':'especial'})`:'',p.tmAoe?'disco AoE':''].filter(Boolean).join(' e ')+'.');}
+ if(o.trainer>0)cfg.trainer.level=o.trainer;
+ if(o.bonus&&o.bonus.pk>0){cfg.bonus.xpPokemonPct=+((o.bonus.pk-1)*100).toFixed(3);cfg.bonus.xpTrainerPct=+((o.bonus.tr-1)*100).toFixed(3);out.push(`Bônus de XP: +${cfg.bonus.xpPokemonPct}%.`);}
+ if(o.auto&&o.auto.hpLimiar>0){cfg.items.threshold=o.auto.hpLimiar;out.push(`Poção abaixo de ${Math.round(o.auto.hpLimiar*100)}% do HP.`);}}
+function doImport(text){const r=E.importCampo(text),kills=readKills(text),state=readState(text),prey=readPrey(text);if(!r&&!kills.length&&!prey.cards){$('campoMsg').textContent='Nenhuma mensagem "campo" ou "batalha" válida encontrada.';return;}
+ if(r&&r.tooBig){$('campoMsg').textContent='Mapa grande demais: use mensagens de uma única hunt.';return;}
+ const out=[],b=r&&r.first;
+ if(b){const d=dexBy(b.n);if(d&&(b.n!==cfg.hunt.species||b.nv!==cfg.hunt.level))setHunt(d,b.nv);}
+ applyState(state,out);applyPrey(prey,out);
+ const k=kills.filter(e=>e.nome===cfg.hunt.species).pop();
+ if(k){cfg.hunt.xpBase=k.xp;XPB[cfg.hunt.species+'|'+cfg.hunt.level]=k.xp;store.set('xpb',XPB);out.push(`XP base de ${cfg.hunt.species} ${cfg.hunt.level}: ${fmt(k.xp)}.`);}
+ if(r){out.push(`${r.messages} mensagens de campo (${Math.round(r.seconds)} s), ${r.mobs} selvagens, ${r.fullWaves} ondas completas.`);cfg.hunt.mobStepMs=r.mobStepMs;
+  const name=$('mapName').value.trim()||r.map.name||cfg.hunt.species,old=maps[name];
+  const wave=()=>{if(r.waveSize&&r.fullWaves){cfg.hunt.waveSize=r.waveSize;const n=r.extraSpawns;
+   if(n===null){out.push('Com menos de 3 ondas completas não dá para separar os spawns extras.');return;}out.push(`Onda: ${r.waveSize} pontos fixos + ${n} extras.`);
+   // sem as cartelas na gravação, os extras vistos indicam um Prey de Spawn
+   if(prey.cards)return;const sp=cfg.hunt.species,c=E.preyFor(cfg);
+   if(n>0){const slot=c||cfg.prey.find(x=>!x.species)||cfg.prey[0];Object.assign(slot,{species:sp,bonus:'spawn',stars:Math.min(5,n)});}else if(c&&c.bonus==='spawn')c.species='';}};
+  if(name===E.genMap().name){if(maps[name]&&!maps[name].full){delete maps[name];store.set('maps',maps);}delete hmap[cfg.hunt.species];store.set('hmap',hmap);cfg.hunt.map=E.genMap(cfg.hunt.species).name===name?null:E.genMap();cfg.hunt.mapName='';wave();
+   out.push(`Esta hunt usa o mapa "${name}", que já vem completo no app.`);}
+  else if(old&&old.full){const same=old.box&&r.map.box&&String(old.box)===String(r.map.box);if(same&&r.map.spawns.length){old.spawns=r.map.spawns.filter(([x,y])=>old.g[y*old.W+x]);old.extras=(r.map.extras||[]).filter(([x,y])=>old.g[y*old.W+x]);old.fixed=old.spawns.length>0;if(r.map.start)old.start=r.map.start;}
+   store.set('maps',maps);hmap[cfg.hunt.species]=name;store.set('hmap',hmap);cfg.hunt.map=clone(old);cfg.hunt.mapName=name;wave();
+   out.push(`Mapa completo "${name}" mantido, com ${old.spawns.length} pontos de spawn.`);}
+  else if(r.seconds>=60){let m=r.map;m.name=name;
+   if(old&&old.ox!==undefined){const u=E.mergeMap(old,m);if(u.W*u.H<=90000){m=u;out.push('Captura somada ao mapa já salvo.');}else out.push('A captura não combina com o mapa salvo e o substituiu.');}
+   maps[name]=m;store.set('maps',maps);hmap[cfg.hunt.species]=name;store.set('hmap',hmap);cfg.hunt.map=clone(m);cfg.hunt.mapName=name;if(r.fullWaves)wave();else if(r.waveSize)cfg.hunt.waveSize=r.waveSize;
+   out.push(`Mapa "${name}" salvo: ${m.g.filter(Boolean).length} quadrados conhecidos, ${m.spawns.length} pontos de spawn, ${m.spawns.length?'':'nenhuma onda completa.'}`+(m.fixed?'':' Nenhuma onda nova apareceu na gravação: comece a gravar antes de entrar na hunt.'));}
+  if(r.fullWaves>=2&&r.waveDelayMs>0)cfg.sim.waveDelayMs=Math.round(r.waveDelayMs/250)*250;
+  if(r.seconds<60&&name!==E.genMap().name&&!(old&&old.full))out.push('Menos de 60 s: o mapa não foi substituído.');}
+ if(r&&r.fullWaves&&r.map.spawns.length){const m=r.map,p=a=>`(${a[0]+(m.ox||0)},${a[1]+(m.oy||0)})`;
+  $('capBlock').value=[`pokemon: ${cfg.hunt.species}`,`nivel: ${cfg.hunt.level}`,`mapa: ${$('mapName').value.trim()||m.name||''}`,m.start?`inicio: ${p(m.start)}   # posição no começo da gravação: confira`:'inicio:   # preencha',`spawns: ${m.spawns.map(p).join(' ')}`,
+   ...((m.extras||[]).length?[`extras: ${m.extras.map(e=>p(e)+'x'+e[2]).join(' ')}`]:[]),...(cfg.hunt.xpBase?[`xp: ${cfg.hunt.xpBase}`]:[])].join('\n');
+  out.push('O bloco desta hunt foi gerado na aba Mapas.');}
+ dirty();forms();$('campoMsg').textContent=out.join(' ');}
+// Prey e Bestiário
+const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
+const preyEffect=(b,s)=>b==='spawn'?`+${s} selvagem(ns) por onda`:(b==='defesa'?'−':'+')+Math.round(E.PREY[b].per*s*100)+'% '+({dano:'de dano',defesa:'de dano recebido',captura:'de chance de captura'}[b]);
+const preyText=c=>!E.PREY[c.bonus]?'sem bônus':`${E.PREY[c.bonus].n} ${c.stars}★ (${preyEffect(c.bonus,c.stars)})`;
+const emptyCard=()=>({species:'',bonus:'',stars:1});
+function renderPrey(){while(cfg.prey.length<2)cfg.prey.push(emptyCard());
+ $('preyCards').innerHTML=cfg.prey.slice(0,2).map((c,i)=>{const on=E.preyFor(cfg)===c;return card(`Cartela ${i+1}`,fl([`<label>Pokémon<input list="dexList" data-pc="${i}" data-pk="species" value="${esc(c.species)}" placeholder="nenhum"></label>`,
+  `<label>Bônus<select data-pc="${i}" data-pk="bonus"><option value="" ${c.bonus?'':'selected'}>Nenhum</option>${Object.entries(E.PREY).map(([k,v])=>`<option value="${k}" ${k===c.bonus?'selected':''}>${v.n}</option>`).join('')}</select></label>`,
+  `<label>Estrelas<select data-pc="${i}" data-pk="stars">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===c.stars?'selected':''}>${'★'.repeat(n)}</option>`).join('')}</select></label>`])+
+  `<p class="note ${on?'best':''}">${c.species&&c.bonus?preyEffect(c.bonus,c.stars)+(on?'. Vale na hunt atual.':`. Não vale na hunt atual (${esc(cfg.hunt.species)}).`):c.species?'Sem bônus.':'Cartela vazia.'}</p>`);}).join('');
+ const sp=cfg.bestiary.species||{},by=E.bestByType(sp);$('bestOn').checked=cfg.bestiary.on!==false;
+ const direct=cfg.bestiary.mode==='pct',typed=cfg.bestiary.types||{};$('bestPct').hidden=!direct;$('bestKills').hidden=direct;document.querySelectorAll('[data-bm]').forEach(b=>b.classList.toggle('on',(b.dataset.bm==='pct')===direct));
+ $('bestFields').innerHTML=E.TYPES.map(t=>`<label>${t} (%)<input type="text" inputmode="decimal" data-bt="${t}" value="${typed[t]?String(typed[t]).replace('.',','):''}" placeholder="0"></label>`).join('');
+ const sum=()=>cfg.hunt.types.filter(Boolean).reduce((a,t)=>a+(+(cfg.bestiary.types||{})[t]||0)/100,0);$('bestPctSum').innerHTML=`Contra <strong>${esc(cfg.hunt.species)}</strong>: <strong>+${pct(cfg.bestiary.on!==false?sum():0)}</strong> de dano.`;
+ const mine=cfg.hunt.types.filter(Boolean),total=mine.reduce((a,t)=>a+(by[t]||0),0),name=Object.keys(sp).find(n=>n.toLowerCase()===cfg.hunt.species.toLowerCase()),k=name?sp[name].k:0,next=E.BEST_STEPS.find(s=>k<s[0]);
+ $('bestTypes').innerHTML=`<p>Contra <strong>${esc(cfg.hunt.species)}</strong>: <strong>+${pct(cfg.bestiary.on!==false?total:0)}</strong> de dano. Você tem ${fmt(k)} abates dessa espécie`+(next?`; faltam ${fmt(next[0]-k)} para o degrau de +${pct(next[1])}.`:', o degrau máximo.')+`</p><table><tr><th>Tipagem</th><th>Dano a mais</th></tr>${E.TYPES.filter(t=>by[t]).sort((a,b)=>by[b]-by[a]).map(t=>`<tr><td>${t}</td><td>+${pct(by[t])}</td></tr>`).join('')||'<tr><td colspan="2">Nenhuma espécie com 25.000 abates ou mais.</td></tr>'}</table>`;
+ $('bestList').value=Object.entries(sp).sort((a,b)=>b[1].k-a[1].k).map(([n,s])=>`${n} ${s.k}`).join('\n');}
+$('preyCards').onchange=e=>{const d=e.target.dataset;if(d.pc===undefined)return;const c=cfg.prey[+d.pc],o=cfg.prey[1-d.pc];let v=e.target.value,msg='';
+ if(d.pk==='species'){const x=dexBy(v);if(v.trim()&&!x)msg='Pokémon não encontrado na Pokédex.';v=x?x[1]:'';if(v&&o&&o.species===v){msg='As duas cartelas nunca têm a mesma espécie.';v='';}}
+ c[d.pk]=d.pk==='stars'?+v:v;dirty();renderPrey();$('preyMsg').textContent=msg;};
+document.querySelectorAll('[data-bm]').forEach(b=>b.onclick=()=>{cfg.bestiary.mode=b.dataset.bm;dirty();renderPrey();});
+$('bestFields').onchange=e=>{const t=e.target.dataset.bt;if(!t)return;const v=Math.min(100,Math.max(0,parseFloat(e.target.value.replace('%','').replace(',','.'))||0));cfg.bestiary.types={...cfg.bestiary.types,[t]:v};if(!v)delete cfg.bestiary.types[t];e.target.value=v?String(v).replace('.',','):'';dirty();
+ $('bestPctSum').innerHTML=`Contra <strong>${esc(cfg.hunt.species)}</strong>: <strong>+${pct(cfg.bestiary.on!==false?cfg.hunt.types.filter(Boolean).reduce((a,x)=>a+(+cfg.bestiary.types[x]||0)/100,0):0)}</strong> de dano.`;};
+$('bestOn').onchange=e=>{cfg.bestiary.on=e.target.checked;dirty();renderPrey();};
+$('bestSave').onclick=()=>{const o={},bad=[];for(const line of $('bestList').value.split('\n')){if(!line.trim())continue;const m=line.trim().match(/^(.+?)[\s:=;]+([\d.,]+)$/),d=m&&dexBy(m[1]);if(!d){bad.push(line.trim());continue;}o[d[1]]={k:+m[2].replace(/\D/g,''),t:d[2].slice(0,2)};}
+ cfg.bestiary.species=o;dirty();renderPrey();$('bestMsg').textContent=`${Object.keys(o).length} espécie(s) salva(s).`+(bad.length?` Não entendi: ${bad.slice(0,4).join('; ')}`:'');};
+// cartelas e abates que vêm na mensagem de estado
+function readPrey(text){let cards=null;const kills={};for(const line of text.split('\n')){if(!line.includes('"estado"'))continue;try{const e=JSON.parse(line.slice(line.indexOf('{'),line.lastIndexOf('}')+1)).estado;if(!e)continue;
+ const p=e.prey||e.automation&&e.automation.prey;if(p&&p.cartelas)cards=p.cartelas;for(const key of['pokedex','dexMud'])if(e[key])for(const id in e[key]){const k=e[key][id]&&e[key][id].k;if(k>=0)kills[id]=k;}}catch(_){}}return{cards,kills};}
+function applyPrey(r,out){const byId=id=>DEX.find(d=>d[0]===+id),ids=Object.keys(r.kills).filter(i=>r.kills[i]>0);
+ if(ids.length){const sp={...cfg.bestiary.species};let n=0,skip=0;for(const id of ids){const d=byId(id);if(!d){skip++;continue;}if(d[0]>=2001&&d[0]<3000)continue;sp[d[1]]={k:r.kills[id],t:d[2].slice(0,2)};n++;}cfg.bestiary.species=sp;out.push(`Bestiário: abates de ${n} espécie(s).`+(skip?` ${skip} fora da Pokédex do app foram ignoradas.`:''));}
+ if(r.cards){const B=[[/^dan|atk/i,'dano'],[/^def/i,'defesa'],[/^cap/i,'captura'],[/^spawn/i,'spawn']];
+  cfg.prey=[0,1].map(i=>{const c=r.cards[i],d=c&&c.pk&&byId(c.pk),b=c&&B.find(x=>x[0].test(c.bonus||''));if(c&&c.pk&&(!d||!b))out.push(`Cartela ${i+1} do Prey não reconhecida: preencha à mão.`);return d&&b&&c.est>0?{species:d[1],bonus:b[1],stars:Math.min(5,c.est)}:emptyCard();});
+  out.push('Prey: '+(cfg.prey.filter(c=>c.species).map(c=>`${c.species}, ${preyText(c)}`).join('; ')||'nenhuma cartela completa')+'.');}
+ return ids.length>0||!!r.cards;}
+function importPrey(text){const out=[];if(!applyPrey(readPrey(text),out)){$('preyMsg').textContent='Não achei cartelas nem abates nessas mensagens.';return;}dirty();forms();renderPrey();$('preyMsg').textContent=out.join(' ');}
+$('preyBtn').onclick=()=>importPrey($('preyText').value);
+$('preyFile').onchange=async e=>{const f=e.target.files[0];if(f)importPrey(await f.text());e.target.value='';};
+// aba Mapas
+let linkText=store.get('linkText')||'';
+function renderMaps(){const names=mapNames(),inDir=n=>!!sameName(BUNDLE.maps,E.mapKey(n));
+ const missing=[...new Set(links.filter(h=>h.map&&!mapNamed(h.map)).map(h=>E.mapKey(h.map)))];
+ $('mapMissing').textContent=missing.length?`Mapas citados nas hunts que faltam (${missing.length}): ${missing.join(', ')}`:'';
+ $('mapList').innerHTML=names.length?`<table><tr><th>Mapa</th><th>Tamanho</th><th>Quadrados livres</th><th>Origem</th></tr>${names.map(n=>`<tr><td>${esc(n)}</td><td>${mapNamed(n).W}×${mapNamed(n).H}</td><td>${fmt((mapNamed(n).raw||mapNamed(n).g).reduce((a,b)=>a+b,0))}</td><td>${inDir(n)?'pasta mapas/':`<button data-md="${esc(n)}">Remover</button>`}</td></tr>`).join('')}</table>`:'<p class="note">Nenhum mapa carregado. O gerado_pedra_11 já vem no app.</p>';
+ $('huntList').innerHTML=links.length?`<table><tr><th>Pokémon</th><th>Mapa</th><th>Spawns</th><th>Situação</th><th></th></tr>${links.map((h,i)=>{const d=dexBy(h.species),m=mapNamed(h.map),p=E.linkMap(m,h).problems;
+  const st=!d?'Pokémon não está na Pokédex':!m?(h.map?`Falta o arquivo do mapa ${h.map}: campo aberto`:'Sem mapa: campo aberto'):p.length?p.join('; '):'Pronta';
+  return `<tr><td>${esc(h.species)}${h.level?' '+h.level:''}</td><td>${esc(h.map||'–')}</td><td>${h.spawns.length}</td><td style="white-space:normal;text-align:left" class="${st==='Pronta'?'best':'bad'}">${esc(st)}${d&&h.map&&gameMap(h.species)&&E.mapKey(h.map)!==gameMap(h.species)?`<div class="bad">O jogo (${GAME.versaoDoJogo}) indica o mapa ${esc(gameMap(h.species))}: confira início e spawns.</div>`:''}</td><td>${d?`<button data-use="${i}">Simular</button>`:''}</td></tr>`;}).join('')}</table>`:'';}
+function saveHunts(){const r=E.parseHunts($('huntDoc').value);linkText=$('huntDoc').value;links=r.hunts;
+ const ok=[store.set('links',links),store.set('linkText',linkText)].every(Boolean);
+ const h=links.length&&linkFor(cfg.hunt.species,cfg.hunt.level);if(h){setHunt(dexBy(cfg.hunt.species),h.level||undefined);dirty();forms();}
+ $('huntMsg').innerHTML=[`${links.length} hunt(s) salva(s).`,...r.errors,...(ok?[]:['Não coube no armazenamento do navegador: guarde o documento em um arquivo.'])].map(x=>`<div>${esc(x)}</div>`).join('');renderMaps();}
+$('huntSave').onclick=saveHunts;
+stoneForm();
+$('stoneForm').oninput=e=>{const k=e.target.dataset.st;if(!k)return;const v=+e.target.value||0;if(k==='quality')PRICES.quality=v;else PRICES.stones[k]=v;};
+$('stoneSave').onclick=()=>{store.set('prices',PRICES);$('stoneMsg').textContent='Preços salvos.';};
+$('stoneFile').onchange=async e=>{const f=e.target.files[0];if(f){const n=applyStones(await f.text());$('stoneMsg').textContent=`${n} preços lidos do arquivo.`;}e.target.value='';};
+$('stoneDir').onclick=()=>{PRICES={stones:{},quality:1.177};const n=applyStones(BUNDLE.stones||'');$('stoneMsg').textContent=`${n} preços lidos do precos-pedras.txt da pasta.`;};
+$('huntFile').onchange=async e=>{const f=e.target.files[0];if(f){$('huntDoc').value=await f.text();saveHunts();}e.target.value='';};
+$('huntCopy').onclick=()=>{$('huntDoc').select();navigator.clipboard?.writeText($('huntDoc').value).then(()=>$('huntMsg').textContent='Documento copiado.',()=>$('huntMsg').textContent='Selecionado: copie com Ctrl+C.');};
+$('huntExample').onclick=()=>{const b=E.genMap('Buizel'),c=E.genMap(),p=a=>`(${a[0]},${a[1]})`;
+ const ex=`# Buizel: sua análise de 15 ondas. Escreva o nome do arquivo em "mapa" quando tiver
+pokemon: Buizel
+mapa:
+inicio: ${p(b.start)}
+spawns: ${b.spawns.map(p).join(' ')}
+extras: ${b.extras.map(e=>p(e)+'x'+e[2]).join(' ')}
+
+# Cranidos: tirado das gravações
+pokemon: Cranidos
+mapa: ${c.name}
+inicio: ${p(c.start)}
+spawns: ${c.spawns.map(p).join(' ')}
+`;$('huntDoc').value=($('huntDoc').value.trim()?$('huntDoc').value.trim()+'\n\n':'')+ex;$('huntMsg').textContent='Exemplo inserido. Ajuste e clique em Salvar hunts.';};
+$('mapList').onclick=e=>{const n=e.target.dataset.md;if(n===undefined)return;delete maps[n];store.set('maps',maps);for(const k in hmap)if(hmap[k]===n)delete hmap[k];store.set('hmap',hmap);renderMaps();forms();};
+$('huntList').onclick=e=>{const i=e.target.dataset.use;if(i===undefined)return;const h=links[+i];setHunt(dexBy(h.species),h.level||undefined);applyLink(cfg,h);dirty();forms();show('live');};
+$('huntDoc').value=linkText;
+$('huntDir').onclick=()=>{$('huntDoc').value=BUNDLE.hunts;saveHunts();};
+// quando a pasta muda, o hunts.txt dela passa a valer; o texto anterior fica guardado em linkTextBackup
+function loadBundle(){const seen=store.get('bundleId');if(seen===BUNDLE.id)return;if(BUNDLE.stones&&BUNDLE.stones.trim()&&store.get('stonesTxt')!==BUNDLE.stones){store.set('stonesTxt',BUNDLE.stones);applyStones(BUNDLE.stones);}store.set('bundleId',BUNDLE.id);
+ // primeira vez com um documento já salvo à mão: ele é mantido
+ if(!seen&&linkText.trim())return;if(!BUNDLE.hunts.trim())return;
+ if(linkText.trim()&&linkText!==BUNDLE.hunts)store.set('linkTextBackup',linkText);
+ linkText=BUNDLE.hunts;links=E.parseHunts(linkText).hunts;store.set('links',links);store.set('linkText',linkText);$('huntDoc').value=linkText;
+ const h=linkFor(cfg.hunt.species,cfg.hunt.level),d=h&&dexBy(h.species);if(d){setHunt(d,h.level||undefined);store.set('cfg2',cfg);}}
+$('worldFile').onchange=async e=>{const say=s=>$('worldMsg').textContent=s;let blocking=store.get('blocking');const worlds=[];
+ for(const f of e.target.files){try{const j=JSON.parse(await f.text());if(Array.isArray(j.blocking)){blocking=j.blocking;store.set('blocking',blocking);}else if(Array.isArray(j.tiles))worlds.push([f.name,j]);}catch(_){say(f.name+' não é um JSON válido.');return;}}
+ e.target.value='';if(!worlds.length){say(blocking?'collision.json guardado. Agora escolha o arquivo do mapa.':'Nenhum arquivo de mapa reconhecido.');return;}if(!blocking){say('Falta o collision.json: escolha os dois juntos.');return;}
+ const out=[];for(const[file,w]of worlds){const name=file.replace(/\.json$/i,'').replace(/( \(\d+\))$/,'').replace(/-[0-9a-f]{6,}$/,'');
+  const ref=maps[name]||(name===E.genMap().name?E.genMap():null),r=E.importWorld(w,blocking,ref);if(!r){out.push(`${file}: não consegui ler o mapa.`);continue;}
+  r.map.name=name;maps[name]=r.map;store.set('maps',maps);
+  if(cfg.hunt.mapName===name||(!cfg.hunt.map&&name===E.genMap().name)){cfg.hunt.map=clone(r.map);cfg.hunt.mapName=name;hmap[cfg.hunt.species]=name;store.set('hmap',hmap);}
+  out.push(`Mapa "${name}": ${r.map.W}×${r.map.H}, ${fmt((r.map.raw||r.map.g).reduce((a,b)=>a+b,0))} quadrados livres.`+(r.match===null?'':` ${Math.round(r.match*100)}% dos quadrados já conhecidos aparecem como livres.`+(r.match<.95?' O alinhamento parece errado: me envie os arquivos.':'')));
+  }
+ if(!store.set('maps',maps))out.push('Atenção: os mapas não couberam no armazenamento do navegador e somem ao fechar a página.');
+ const h=linkFor(cfg.hunt.species,cfg.hunt.level);if(h){applyLink(cfg,h);}dirty();forms();renderMaps();say(out.join(' '));};
+$('campoBtn').onclick=()=>doImport($('campo').value);
+$('campoFile').onchange=async e=>{const f=e.target.files[0];if(f)doImport(await f.text());};
+$('mapDel').onclick=()=>{cfg.hunt.map=null;cfg.hunt.mapName='';delete hmap[cfg.hunt.species];store.set('hmap',hmap);dirty();forms();$('campoMsg').textContent='Mapa padrão ativo.';};
+$('snip').value=`(()=>{const out=[],files=new Set();const note=l=>l.forEach(e=>{const n=e.name.split('?')[0];if(/gerado|mapa|maps|hunt|area|tile|json/i.test(n))files.add(n);});
+note(performance.getEntriesByType('resource'));const po=new PerformanceObserver(l=>note(l.getEntries()));po.observe({type:'resource'});
+const d=Object.getOwnPropertyDescriptor(MessageEvent.prototype,'data');
+Object.defineProperty(MessageEvent.prototype,'data',{...d,get(){const v=d.get.call(this);
+if(typeof v==='string'&&v.includes('"t":')&&!v.includes('"market"')&&!/chat|token|senha|password|email|session/i.test(v)&&v!==out[out.length-1])out.push(v);return v;}});
+console.log('Gravando por 5 minutos. Entre na hunt agora.');
+setTimeout(()=>{Object.defineProperty(MessageEvent.prototype,'data',d);po.disconnect();
+out.push(JSON.stringify({arquivos:[...files]}));
+console.log(out.length+' mensagens');const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([out.join('\\n')]));a.download='campo.txt';a.click();},300000);})();`;
+$('copySnip').onclick=()=>{$('snip').select();navigator.clipboard?.writeText($('snip').value).catch(()=>{});};
+$('src').innerHTML='<tr><th>Item</th><th style="text-align:left">Origem</th></tr>'+[["Golpes, recargas, classes e stats-base", "Pokédex exportada do jogo"], ["Fórmulas de stats e dano", "Wiki; os golpes gravados ficam dentro da faixa prevista"], ["XP por abate", "144.617 de base no nível 1000 (Buizel e Cranidos), vezes o seu bônus"], ["Ouro", "Curva da wiki; 2.710 por abate confere no nível 1000"], ["Custo de bolas", "Ultra Ball (130) em cada abate"], ["Ciclo, passos e direções", "Gravação: 250 ms de ciclo, 750 ms por quadrado do selvagem, 500 ms do seu pokémon, sem diagonal"], ["Revide", "Gravação: só o selvagem atacado revida, a cada 1,4 s em média"], ["Ondas", "Cranidos (gravação): 9 pontos fixos, 2,75 s após a última morte. Buizel (sua análise de 15 ondas): 12 fixos e 2 extras do Prey"], ["Mapa do Buizel", "corsola.json do jogo; início (67,11) e spawns observados em 15 ondas"], ["Mapa padrão", "gerado_pedra_11 completo (arquivo do jogo e collision.json); 100% dos quadrados andados em duas gravações são livres"], ["Mapas das outras hunts", "Desconhecidos até você importar"], ["XP ao desmaiar", "Não se perde quando o revive levanta o pokémon; 10% do nível quando o time cai (wiki)"], ["Bicicleta", "Fração do passo pela wiki; não conferida em jogo"], ["Intervalo entre poções e volta do Centro", "Estimativa"], ["Ouro entre os níveis da tabela da wiki", "Interpolado"], ["Fora desta versão", "Captura, drops, shiny, troca de equipe, Z-Move"]].map(([a,b])=>`<tr><td style="white-space:normal">${a}</td><td style="text-align:left;white-space:normal">${b}</td></tr>`).join('');
+$('log-ver').innerHTML=CHANGELOG.map(v=>`<h3 style="font:600 13px var(--d);margin:10px 0 4px">v${esc(v.v)} · ${esc(v.d)}</h3><ul style="margin:0;padding-left:18px">${v.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+// painéis minimizáveis (clique no título); o estado vale também para os cartões de Configurar, que são redesenhados
+const MIN=store.get('minimizados')||{};
+function applyMin(){document.querySelectorAll('section.panel').forEach(s=>{const h=s.querySelector(':scope>h2');if(h)s.classList.toggle('min',!!MIN[h.textContent]);});}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('section.panel>h2');if(!h)return;MIN[h.textContent]=!MIN[h.textContent];if(!MIN[h.textContent])delete MIN[h.textContent];store.set('minimizados',MIN);applyMin();});
+const _forms=forms;forms=function(){_forms();applyMin();};
+// ---------- Torre Eterna ----------
+let TEAM=store.get('torTeam')||[];
+const torSave=()=>store.set('torTeam',TEAM);
+const torRotNow=()=>{const anchor=Date.UTC(2026,11,1,21,0,0);return((Math.floor((Date.now()-anchor)/864e5)%6)+6)%6+1;};
+$('torRot').innerHTML=TORRE.rot.map((r,i)=>`<option value="${i+1}">${i+1} · ${r.n}</option>`).join('');$('torRot').value=store.get('torRot')||torRotNow();
+$('torRot').onchange=()=>store.set('torRot',$('torRot').value);
+function torRender(){$('torTeam').innerHTML=TEAM.length?TEAM.map((q,i)=>`<div class="row" style="justify-content:space-between;border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-bottom:4px"><span><b>${i+1}. ${q.name}</b> · Nv ${fmt(q.level)} · HP ${fmt(E.stats(q).maxHp)}</span><span><button data-u="${i}" title="Subir">▲</button><button data-d="${i}" title="Descer">▼</button><button data-x="${i}" title="Remover">✕</button></span></div>`).join(''):'<p class="note">Nenhum pokémon ainda.</p>';}
+$('torTeam').onclick=e=>{const d=e.target.dataset;let i;if(d.u!==undefined){i=+d.u;if(i>0)[TEAM[i-1],TEAM[i]]=[TEAM[i],TEAM[i-1]];}else if(d.d!==undefined){i=+d.d;if(i<TEAM.length-1)[TEAM[i+1],TEAM[i]]=[TEAM[i],TEAM[i+1]];}else if(d.x!==undefined)TEAM.splice(+d.x,1);else return;torSave();torRender();};
+function torAdd(q){if(TEAM.length>=5){$('torMsg').textContent='A equipe já tem 5 pokémon. Remova um antes.';return false;}TEAM.push(clone(q));torSave();torRender();return true;}
+$('torAdd').onclick=()=>{if(!cfg.pokemon.name){$('torMsg').textContent='Escolha o seu pokémon na aba Configurar primeiro.';return;}if(torAdd(cfg.pokemon))$('torMsg').textContent=cfg.pokemon.name+' adicionado.';};
+$('torClear').onclick=()=>{TEAM=[];torSave();torRender();$('torMsg').textContent='';};
+$('torFichaBtn').onclick=()=>{const r=parseFicha($('torFicha').value);if(!r){$('torMsg').textContent='Não reconheci a ficha.';return;}if(r.changed&&r.d)r.p.moves=dexMoves(r.d);if(torAdd(r.p))$('torMsg').textContent=r.p.name+' adicionado pela ficha.';};
+$('torRec').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const txt=await f.text();let st=null,fb=null;
+ for(const l of txt.split('\n')){if(!l.includes('"pokemons"'))continue;let o;try{o=JSON.parse(l);}catch(x){continue;}const s=o.t==='estado'&&o.estado;if(!s||!s.pokemons)continue;if(s.pokemons.some(q=>q.slot!=null)){fb=fb||s;if(s.torre){st=s;break;}}}
+ st=st||fb;if(!st){$('torMsg').textContent='Não achei a equipe nessa gravação.';return;}
+ const team=st.pokemons.filter(q=>q.slot!=null).sort((a,b)=>a.slot-b.slot),act=team.find(q=>q.id===st.activeId),ord=act?[act,...team.filter(q=>q!==act)]:team,out=[],miss=[];
+ for(const q of ord){const d=DEX.find(x=>x[0]===q.speciesId)||dexBy(q.nome);if(!d){miss.push(q.nome);continue;}const v=q.ivs||{},r=q.refino||{};
+  out.push({name:q.nome,types:q.tipos,level:q.level,potency:q.potencia,quality:q.quality,shiny:!!q.shiny,legendary:!!d[5],base:{hp:d[3][0],atk:d[3][1],def:d[3][2],spa:d[3][3],spd:d[3][4],spe:d[3][5]},iv:{hp:v.hp,atk:v.atk,def:v.def,spa:v.spAtk,spd:v.spDef,spe:v.speed},refine:{hp:r.hp||0,atk:r.atk||0,def:r.def||0,spa:r.spAtk||0,spd:r.spDef||0,spe:r.speed||0},moves:dexMoves(d),z:{type:'',cat:'S'},aoe:false});}
+ TEAM=out.slice(0,5);torSave();torRender();$('torMsg').textContent=`Equipe importada (${TEAM.length}), com o pokémon ativo na frente.`+(miss.length?' Fora da Pokédex: '+miss.join(', ')+'.':'');};
+function torRun(){if(!TEAM.length){$('torOut').textContent='Adicione ao menos um pokémon à equipe.';return;}
+ const n=Math.max(5,Math.min(300,+$('torReps').value||40)),rot=+$('torRot').value,c=clone(cfg);c.tower={team:TEAM,rotation:rot};const res=[];let i=0;$('torRun').disabled=true;$('torOut').textContent='Simulando…';
+ const step=()=>{const t0=performance.now();while(i<n&&performance.now()-t0<60){res.push(E.tower(c,1000+i,DEX,TORRE));i++;}if(i<n){$('torOut').textContent=`Simulando… ${i}/${n}`;setTimeout(step,0);}else{$('torRun').disabled=false;torShow(res,rot);}};setTimeout(step,0);}
+$('torRun').onclick=torRun;
+function torShow(res,rot){const n=res.length,cl=res.map(r=>r.cleared).sort((a,b)=>a-b),q=p=>cl[Math.min(n-1,Math.floor(p*n))],xpb=1+(cfg.bonus.xpPokemonPct||0)/100;
+ const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[a.length>>1]:0;},tm=s=>{s=Math.round(s);return s>=3600?`${Math.floor(s/3600)}h${String(Math.floor(s%3600/60)).padStart(2,'0')}`:`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
+ const stalls=res.filter(r=>r.stall).length,roster={name:TORRE.rot[rot-1].n};
+ const tgt=E.TOWER_COST.map(([t,cost])=>{const ok=res.filter(r=>r.cleared>=t);return{t,cost,p:ok.length/n,time:med(ok.map(r=>r.floors.slice(0,t).reduce((a,f)=>a+f.time,0))),xp:med(ok.map(r=>r.floors.slice(0,t).reduce((a,f)=>a+f.xp,0)))*xpb};});
+ const maxF=Math.min(100,q(.95)+2),rows=[];for(let f=1;f<=maxF;f++){const reach=res.filter(r=>r.floors.length>=f),ok=res.filter(r=>r.cleared>=f);rows.push({f,level:E.TOWER_LV[f-1],boss:f%10===0,p:ok.length/n,reach:reach.length/n,dmg:reach.length?reach.reduce((a,r)=>a+r.floors[f-1].dmg,0)/reach.length:0,alive:reach.length?reach.reduce((a,r)=>a+r.floors[f-1].alive,0)/reach.length:0,time:med(reach.map(r=>r.floors[f-1].time))});}
+ const worst=rows.filter(r=>r.reach>0.02).sort((a,b)=>(b.reach-b.p)-(a.reach-a.p))[0];
+ const pc=v=>(v*100).toFixed(v>0&&v<.1?1:0)+'%';
+ $('torOut').innerHTML=`<div style="font-size:16px;margin-bottom:6px">Limpa até o <b>andar ${q(.5)}</b> na maioria das vezes <span class="note">(${n} subidas · rotação ${rot}: ${roster.name})</span></div>
+ <p class="note">Pior 10%: andar ${q(.1)} · melhor 10%: andar ${q(.9)} · extremos ${cl[0]}–${cl[n-1]}. Quem não vence o andar-alvo cai no seguinte (o do ranking é o andar em que entrou: limpo + 1).${worst?` Onde mais derruba: andar ${worst.f}${worst.boss?' (chefe)':''}, com ${pc(worst.reach-worst.p)} das subidas.`:''}${stalls?` Em ${stalls} subida(s) a equipe travou contra um selvagem imune.`:''}</p>
+ <div class="scroll"><table><thead><tr><th>Andar-alvo</th><th>Chance de vencer</th><th>Boss Token</th><th>Tempo (mediana)</th><th>XP (mediana, com seus bônus)</th></tr></thead><tbody>${tgt.map(x=>`<tr><td>${x.t===100?'Torre inteira (100)':'Andar '+x.t}</td><td><b>${pc(x.p)}</b></td><td>${x.cost}</td><td>${x.p?tm(x.time):'–'}</td><td>${x.p?fmt(x.xp):'–'}</td></tr>`).join('')}</tbody></table></div>
+ <h3 style="font-size:13px;margin:12px 0 4px">Andar a andar</h3><div class="scroll" style="max-height:340px"><table><thead><tr><th>Andar</th><th>Nível</th><th>Limpa</th><th>Chega</th><th>Dano sofrido</th><th>Vivos ao fim</th><th>Tempo</th></tr></thead><tbody>${rows.map(r=>`<tr${r.boss?' style="font-weight:600"':''}><td>${r.f}${r.boss?' 👑':''}</td><td>${fmt(r.level)}</td><td>${pc(r.p)}</td><td>${pc(r.reach)}</td><td>${fmt(r.dmg)}</td><td>${r.alive.toFixed(1)}</td><td>${tm(r.time)}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin-top:8px">Limites do modelo: os níveis dos seus pokémon não sobem durante a subida (o XP fica sem efeito), o selvagem que revida é o que você está atacando, e quem aparece em cada andar vem da rotação escolhida. Calibrado com 3 subidas até o andar 10 e 11.</p>`;}
+torRender();
+loadBundle();forms();renderScen();renderMaps();restart();show('live');requestAnimationFrame(frame);
+</script>

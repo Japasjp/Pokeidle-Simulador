@@ -1,0 +1,3524 @@
+# Documento de hunts do Laboratório de Hunts v15
+# Os arquivos de mapa ficam na pasta mapas/. Depois de editar, rode o atualizar (ou envie ao GitHub).
+# Um bloco por hunt, separados por uma linha em branco. Texto depois de # é ignorado.
+# Os extras por onda vêm do Prey, configurado no app (aba Prey e Bestiário).
+# Coordenadas: as mesmas do socket do jogo (c, r), escritas como (c,r).
+#
+# Obrigatórios
+#   pokemon  nome em inglês, como na Pokédex
+#   inicio   onde o seu pokémon começa
+#   spawns   só os pontos fixos; pode continuar em várias linhas
+# Opcionais
+#   mapa     nome do arquivo do mapa, ex.: gerado_pedra_11 (sem ele: campo aberto)
+#   extras   posições vistas dos spawns do Prey, com xN = quantas vezes apareceu
+#   nivel    nível da hunt (padrão: o da Pokédex)
+#   xp       XP base por abate (padrão: a tabela por nível)
+#   agro     alcance em casas, horizontal x vertical (ex.: 22x21; um número só vale para os dois).
+#            Sem ele, 34. Use valores diferentes só quando uma gravação mostrar os dois.
+
+# Buizel: análise de 15 ondas
+pokemon: Buizel
+mapa: corsola
+inicio: (67,11)
+spawns: (28,10) (28,12) (30,12) (30,14)
+        (38,34) (40,34) (40,36) (42,34)
+        (77,39) (77,41) (79,39) (79,41)
+extras: (30,16)x8 (76,37)x7 (36,34)x5 (75,38)x5 (44,34)x3 (42,32)x1 (38,36)x1
+
+# Cranidos: das gravações. As duas começaram em posições diferentes, (29,9) e (15,20): confira o início.
+pokemon: Cranidos
+mapa: gerado_pedra_11
+agro: 42
+inicio: (29,9)
+spawns: (0,6) (43,32) (43,34) (45,33) (52,6) (54,6) (56,6) (2,4) (0,4)
+
+
+###########################################################################################################################
+#KANTO
+###########################################################################################################################
+
+# Bellsprout:
+pokemon: bellsprout
+mapa:gerado_planta_10-a86c5292
+inicio: (17,11)
+spawns: (57,33) (55,31) (43,4) (3,28) (57,31) (47,6) (2,30) (45,4)
+       (0,30) (47,4) (4,30) (56,29)
+
+# Caterpie:
+pokemon: caterpie
+mapa: heracross
+inicio: (33,32)
+spawns: (71,26) (56,42) (55,40) (19,0) (2,36) (73,26) (57,40) (53,41)
+       (71,28) (21,0) (17,0) (19,2) (0,35) (72,24) (1,39) (0,37)
+
+# Geodude:
+pokemon: geodude
+mapa: graveler
+inicio: (28,8)
+spawns: (11,10) (55,11) (9,10) (39,24) (55,9) (39,26) (41,26) (9,8)
+       (55,13)
+
+# Magikarp:
+pokemon: magikarp
+mapa: gerado_agua_21-f428e88d
+inicio: (47,21)
+spawns: (59,2) (20,1) (24,1) (8,27) (22,1) (55,2) (57,2) (8,29)
+       (10,27)
+
+# Oddish:
+pokemon: oddish
+mapa: gerado_planta_21-09c782f1
+inicio: (23,22)
+spawns: (36,0) (55,21) (8,2) (8,0) (38,0) (53,21) (6,1) (38,2)
+       (55,19)
+
+# Paras:
+pokemon: paras
+mapa: beedrill
+inicio: (25,14)
+spawns: (40,21) (52,4) (43,28) (45,28) (4,8) (51,2) (2,9) (45,26)
+       (7,32) (41,23) (38,21) (5,32) (2,11) (6,30) (49,2)
+
+# Pidgey:
+pokemon: pidgey
+mapa: kangaskhan
+inicio: (61,34)
+spawns: (23,34) (25,32) (43,4) (68,15) (68,11) (41,2) (68,13) (23,30)
+       (43,2) (23,32) (45,2) (66,13)
+
+# Poliwag:
+pokemon: poliwag
+mapa: feraligatr
+inicio: (43,32)
+spawns: (15,0) (50,2) (52,2) (77,42) (51,4) (52,0) (75,42) (18,2)
+       (79,42) (19,0) (17,0) (78,40)
+
+# Rattata:
+pokemon: rattata
+mapa: wigglytuff
+inicio: (18,21)
+spawns: (35,23) (50,20) (50,22) (36,0) (6,14) (4,13) (38,0) (35,2)
+       (4,15) (48,22) (33,22) (35,21)
+
+# Weedle:
+pokemon: weedle
+mapa: electrike
+inicio: (20,11)
+spawns: (58,23) (34,35) (32,35) (0,35) (34,33) (2,35) (60,21) (58,21)
+       (4,35)
+
+# Abra:
+pokemon: abra
+mapa: gerado_psiquico_01-f76e33d3
+inicio: (16,14)
+spawns: (1,30) (42,4) (38,4) (34,28) (3,32) (1,32) (36,28) (40,4)
+       (36,26)
+
+# Diglett:
+pokemon: diglett
+mapa: gerado_terra_02-880588ed
+inicio: (25,21)
+spawns: (55,8) (7,0) (41,2) (7,2) (39,2) (55,10) (57,10) (9,0)
+       (43,2)
+
+# Doduo:
+pokemon: doduo
+mapa: gerado_normal_07-05b28a7b
+inicio: (37,11)
+spawns: (26,32) (58,30) (26,34) (56,30) (0,2) (58,28) (0,0) (24,34)
+       (3,29) (1,31) (2,0) (3,31)
+
+# Ekans:
+pokemon: ekans
+mapa: zubat
+inicio: (26,9)
+spawns: (3,0) (13,21) (1,0) (47,0) (11,21) (30,31) (50,19) (46,19)
+       (1,2) (43,0) (32,31) (34,31) (45,0) (12,19) (48,19)
+
+# Exeggcute:
+pokemon: exeggcute
+mapa: gerado_planta_01-2c641ca4
+inicio: (40,10)
+spawns: (2,24) (58,24) (58,28) (56,25) (2,26) (58,26) (9,0) (5,0)
+       (5,2) (4,26) (7,0) (3,28)
+
+# Goldeen:
+pokemon: goldeen
+mapa: gerado_agua_27-639a57ff
+inicio: (21,9)
+spawns: (9,21) (39,3) (1,3) (5,3) (37,3) (11,21) (13,21) (41,3)
+       (3,3)
+
+# Grimer:
+pokemon: grimer
+mapa: gerado_veneno_01-09f4d3eb
+inicio: (36,21)
+spawns: (3,24) (1,0) (1,24) (59,7) (3,2) (59,5) (57,5) (3,26)
+       (1,2) (1,26) (3,0) (55,5)
+
+# Horsea:
+pokemon: horsea
+mapa: gerado_agua_06-6427c052
+inicio: (37,21)
+spawns: (21,2) (5,26) (19,2) (9,26) (52,3) (21,4) (52,1) (7,26)
+       (54,1)
+
+# Kakuna:
+pokemon: kakuna
+mapa: shuckle
+inicio: (10,20)
+spawns: (35,0) (33,0) (63,10) (65,37) (62,7) (65,35) (35,2) (61,9)
+       (63,35)
+
+# Koffing:
+pokemon: koffing
+mapa: gerado_veneno_10-6dc673f9
+inicio: (36,20)
+spawns: (19,33) (56,2) (8,8) (57,29) (56,27) (10,6) (10,8) (56,4)
+       (17,34) (57,0) (55,29) (17,32)
+
+# Krabby:
+pokemon: krabby
+mapa: gerado_agua_11-1f4de11f
+inicio: (15,18)
+spawns: (30,6) (32,28) (28,6) (2,32) (4,32) (34,28) (3,30) (30,4)
+       (34,26)
+
+# Magnemite:
+pokemon: magnemite
+mapa: pikachu
+inicio: (21,10)
+spawns: (52,2) (0,33) (38,29) (2,30) (51,0) (53,0) (55,1) (0,31)
+       (38,31) (0,29) (38,33) (40,32)
+
+# Mankey:
+pokemon: mankey
+mapa: gerado_lutador_07-7a62d885
+inicio: (22,13)
+spawns: (39,30) (8,2) (38,28) (6,2) (47,2) (36,28) (3,26) (41,30)
+       (1,26) (43,2) (6,4) (38,26) (37,30) (45,2) (1,24)
+
+# Metapod:
+pokemon: metapod
+mapa: gerado_inseto_12-c74fb6c4
+inicio: (10,10)
+spawns: (3,29) (26,29) (24,30) (1,31) (38,6) (36,6) (38,4) (24,28)
+       (3,31)
+
+# Nidoran Female:
+pokemon: nidoran female
+mapa: gerado_veneno_02-975fbd9c
+inicio: (28,19)
+spawns: (6,34) (49,4) (6,32) (52,33) (6,3) (51,2) (4,5) (6,30)
+       (54,33) (4,3) (53,5) (52,31) (4,34) (2,3) (50,33) (51,4)
+
+# Nidoran Male:
+pokemon: nidoran male
+mapa: muk
+inicio: (39,22)
+spawns: (35,0) (37,2) (37,0) (16,22) (17,24) (17,26) (62,27) (15,24)
+       (39,0) (13,24) (33,0) (62,29) (58,29) (56,29) (60,29)
+
+# Shellder:
+pokemon: shellder
+mapa: gerado_agua_13-638f4f63
+inicio: (16,13)
+spawns: (0,2) (0,4) (39,34) (46,3) (46,1) (48,1) (2,2) (2,23)
+       (37,32) (37,34) (0,22) (1,25)
+
+# Slowpoke:
+pokemon: slowpoke
+mapa: wooper
+inicio: (60,27)
+spawns: (15,27) (48,0) (74,4) (33,18) (17,27) (46,0) (50,0) (32,16)
+       (72,6) (31,18) (17,29) (74,6)
+
+# Spearow:
+pokemon: spearow
+mapa: snorlax
+inicio: (21,20)
+spawns: (8,0) (47,17) (44,19) (1,30) (8,2) (45,17) (2,32) (33,35)
+       (35,33) (10,2) (35,35) (3,30)
+
+# Tentacool:
+pokemon: tentacool
+mapa: spoink
+inicio: (26,16)
+spawns: (1,29) (64,0) (3,29) (54,31) (5,29) (55,29) (62,0) (64,2)
+       (53,29) (55,27) (4,27) (60,0)
+
+# Voltorb:
+pokemon: voltorb
+mapa: gerado_eletrico_02-7226fa1f
+inicio: (40,25)
+spawns: (42,1) (7,3) (44,2) (9,5) (5,34) (44,0) (3,32) (3,34)
+       (9,3)
+
+# Zubat:
+pokemon: zubat
+mapa: gerado_veneno_12-fef55b96
+inicio: (44,9)
+spawns: (29,32) (29,34) (2,22) (4,22) (31,34) (2,20) (2,1) (0,0)
+       (0,2)
+
+# Bulbasaur:
+pokemon: bulbasaur
+mapa: gerado_planta_27-8cd7c982
+inicio: (33,19)
+spawns: (56,26) (56,28) (50,4) (50,2) (54,26) (0,20) (14,2) (48,2)
+       (2,20) (0,18) (18,2) (16,2)
+
+# Charmander:
+pokemon: charmander
+mapa: rapidash
+inicio: (34,15)
+spawns: (3,16) (11,0) (11,4) (3,14) (11,2) (20,28) (16,28) (18,26)
+       (18,28) (5,14) (13,2) (1,14)
+
+# Cubone:
+pokemon: cubone
+mapa: gerado_terra_04-d7eab9fa
+inicio: (28,15)
+spawns: (49,0) (5,8) (47,0) (45,0) (12,31) (5,6) (3,6) (5,4)
+       (10,31) (14,31) (45,2) (12,29)
+
+# Gastly:
+pokemon: gastly
+mapa: gerado_fantasma_14-55a683b8
+inicio: (48,23)
+spawns: (58,5) (4,26) (6,24) (20,4) (56,5) (54,5) (22,4) (24,4)
+       (6,26)
+
+# Kabuto:
+pokemon: kabuto
+mapa: onix
+inicio: (42,11)
+spawns: (52,33) (56,33) (20,3) (21,21) (18,23) (20,23) (52,18) (50,20)
+       (54,33) (52,20) (18,3) (20,5)
+
+# Machop:
+pokemon: machop
+mapa: gerado_lutador_15-3de08e51
+inicio: (35,9)
+spawns: (57,26) (57,28) (2,5) (2,3) (55,26) (13,18) (2,1) (9,16)
+       (11,16) (4,2) (59,26) (13,16)
+
+# Meowth:
+pokemon: meowth
+mapa: gerado_normal_11-c2c70c3f
+inicio: (33,13)
+spawns: (8,4) (57,22) (21,34) (6,2) (19,32) (19,34) (56,24) (58,24)
+       (59,9) (59,7) (8,2) (57,7)
+
+# Omanyte:
+pokemon: omanyte
+mapa: gerado_pedra_01-b2e15ee4
+inicio: (30,14)
+spawns: (55,0) (56,2) (4,3) (47,32) (59,27) (57,27) (57,0) (3,29)
+       (3,31) (4,5) (5,29) (47,34) (59,25) (45,33) (6,3)
+
+# Pidgeotto:
+pokemon: pidgeotto
+mapa: gerado_normal_29-f8c7a16a
+inicio: (32,17)
+spawns: (12,33) (57,30) (52,2) (8,33) (55,30) (54,13) (57,28) (56,11)
+       (50,0) (52,0) (10,33) (7,4) (56,13) (7,6) (9,4)
+
+# Ponyta:
+pokemon: ponyta
+mapa: arcanine
+inicio: (15,15)
+spawns: (0,10) (0,6) (47,35) (0,8) (39,15) (45,35) (27,33) (27,35)
+       (25,35) (39,17) (40,13) (43,35)
+
+# Porygon:
+pokemon: porygon
+mapa: gerado_normal_10-709f9c55
+inicio: (15,10)
+spawns: (0,31) (2,31) (45,1) (31,29) (33,29) (33,27) (47,3) (45,3)
+       (0,29)
+
+# Psyduck:
+pokemon: psyduck
+mapa: golduck
+inicio: (46,10)
+spawns: (32,34) (0,32) (0,11) (0,34) (34,32) (0,13) (2,12) (2,32)
+       (34,34)
+
+# Sandshrew:
+pokemon: sandshrew
+mapa: gerado_terra_10-5fd30c37
+inicio: (27,17)
+spawns: (51,29) (48,0) (32,34) (51,31) (11,32) (9,30) (30,34) (32,32)
+       (9,32) (6,4) (6,2) (46,0) (50,0) (49,31) (8,2)
+
+# Seel:
+pokemon: seel
+mapa: starmie
+inicio: (21,10)
+spawns: (34,0) (36,2) (53,22) (36,0) (51,22) (3,0) (4,2) (5,0)
+       (49,22) (40,39) (36,39) (38,39)
+
+# Squirtle:
+pokemon: squirtle
+mapa: gerado_agua_25-5285e12e
+inicio: (23,20)
+spawns: (54,21) (3,32) (5,2) (58,21) (40,1) (38,1) (7,2) (42,1)
+       (5,32) (5,4) (4,30) (56,21)
+
+# Staryu:
+pokemon: staryu
+mapa: gerado_agua_02-e9576389
+inicio: (38,9)
+spawns: (11,4) (58,25) (54,23) (13,18) (11,18) (58,23) (13,16) (11,2)
+       (13,4) (56,23) (9,2) (15,18)
+
+# Venonat:
+pokemon: venonat
+mapa: gerado_inseto_11-acb89d60
+inicio: (33,18)
+spawns: (54,30) (9,2) (9,29) (7,27) (55,5) (13,3) (5,29) (11,3)
+       (53,3) (7,29) (55,3) (53,28) (13,5) (55,25) (57,3) (55,27)
+
+# Vulpix:
+pokemon: vulpix
+mapa: gerado_fogo_02-32182b08
+inicio: (35,18)
+spawns: (20,21) (51,2) (22,23) (53,2) (22,21) (24,22) (55,2) (51,4)
+       (18,3) (17,1) (16,3) (18,5)
+
+# Beedrill:
+pokemon: beedrill
+mapa: scizor
+inicio: (57,24)
+spawns: (62,1) (29,32) (44,16) (26,17) (28,17) (43,14) (27,31) (36,1)
+       (24,17) (27,33) (45,14) (64,2) (64,0) (34,1) (38,1)
+
+# Butterfree:
+pokemon: butterfree
+mapa: gerado_inseto_05-89ae13c0
+inicio: (24,14)
+spawns: (38,2) (40,2) (12,26) (5,5) (5,3) (14,26) (40,0) (3,5)
+       (14,28)
+
+# Dratini:
+pokemon: dratini
+mapa: gerado_dragao_03-18c930c1
+inicio: (15,20)
+spawns: (5,2) (41,3) (43,4) (46,32) (41,5) (7,0) (48,32) (5,0)
+       (46,30)
+
+# Drowzee:
+pokemon: drowzee
+mapa: gerado_psiquico_07-6d35cefd
+inicio: (35,13)
+spawns: (5,16) (3,16) (3,2) (5,14) (4,4) (6,4) (3,14) (7,14)
+       (7,2) (5,2)
+
+# Gloom:
+pokemon: gloom
+mapa: gerado_planta_13-4d8abec9
+inicio: (40,24)
+spawns: (23,2) (21,2) (3,20) (3,22) (56,6) (23,4) (54,5) (5,22)
+       (56,4)
+
+# Growlithe:
+pokemon: growlithe
+mapa: gerado_fogo_11-fe75226d
+inicio: (37,24)
+spawns: (2,34) (57,5) (58,0) (58,2) (56,3) (16,3) (3,32) (12,1)
+       (16,1) (3,30) (5,32) (14,1)
+
+# Nidorina:
+pokemon: nidorina
+mapa: gerado_veneno_06-c7fb10ec
+inicio: (38,18)
+spawns: (22,2) (53,2) (24,0) (16,28) (16,26) (51,2) (14,28) (52,4)
+       (22,0)
+
+# Nidorino:
+pokemon: nidorino
+mapa: gerado_veneno_08-67dfa74c
+inicio: (10,8)
+spawns: (44,0) (44,2) (56,27) (26,32) (26,30) (24,32) (58,25) (46,1)
+       (58,27)
+
+# Poliwhirl:
+pokemon: poliwhirl
+mapa: corphish
+inicio: (18,14)
+spawns: (2,0) (0,28) (46,0) (48,0) (42,28) (0,2) (50,0) (2,26)
+       (40,28) (38,28) (0,0) (2,28)
+
+# Primeape:
+pokemon: primeape
+mapa: gerado_lutador_12-095b450c
+inicio: (9,10)
+spawns: (56,1) (52,2) (54,2) (56,3) (5,26) (5,28) (3,28) (3,26)
+       (1,26) (58,2)
+
+# Raticate:
+pokemon: raticate
+mapa: gerado_normal_14-cd1af239
+inicio: (30,17)
+spawns: (57,20) (48,1) (57,18) (46,3) (11,30) (9,30) (13,30) (59,20)
+       (13,4) (46,1) (9,4) (11,4)
+
+# Rhyhorn:
+pokemon: rhyhorn
+mapa: gerado_terra_09-ed193c81
+inicio: (29,23)
+spawns: (55,17) (4,3) (57,15) (57,19) (36,3) (4,5) (38,2) (40,2)
+       (38,4) (57,17) (6,3) (8,3)
+
+# Weepinbell:
+pokemon: weepinbell
+mapa: treecko
+inicio: (25,16)
+spawns: (5,28) (7,28) (47,1) (49,28) (0,14) (2,12) (45,2) (51,28)
+       (51,26) (0,12) (6,26) (45,0)
+
+# Arbok:
+pokemon: arbok
+mapa: koffing
+inicio: (26,19)
+spawns: (42,11) (42,7) (6,23) (16,31) (42,9) (19,32) (2,23) (4,23)
+       (17,33)
+
+# Charmeleon:
+pokemon: charmeleon
+mapa: gerado_fogo_15-25d4ad08
+inicio: (37,18)
+spawns: (59,29) (59,31) (8,3) (57,31) (56,3) (6,3) (16,25) (16,23)
+       (56,5) (54,4) (8,1) (18,24)
+
+# Clefairy:
+pokemon: clefairy
+mapa: gerado_fada_12-cd4931f1
+inicio: (37,18)
+spawns: (53,2) (21,33) (12,6) (57,33) (14,8) (56,31) (55,3) (54,31)
+       (55,1) (14,6) (19,31) (19,33)
+
+# Dugtrio:
+pokemon: dugtrio
+mapa: gerado_terra_12-0440c3c3
+inicio: (47,22)
+spawns: (55,2) (9,2) (7,4) (7,2) (53,0) (20,30) (22,30) (20,28)
+       (55,0)
+
+# Eevee:
+pokemon: eevee
+mapa: gerado_normal_23-89d6cecb
+inicio: (13,11)
+spawns: (56,2) (15,27) (13,27) (56,4) (41,23) (11,27) (54,2) (39,24)
+       (39,22)
+
+# Electrode:
+pokemon: electrode
+mapa: gerado_eletrico_09-537bb541
+inicio: (38,19)
+spawns: (4,18) (54,2) (17,3) (2,20) (54,0) (4,20) (56,0) (19,5)
+       (19,3)
+
+# Golbat:
+pokemon: golbat
+mapa: gerado_veneno_05-ae710dd1
+inicio: (36,17)
+spawns: (19,32) (11,5) (51,0) (9,5) (49,1) (59,21) (57,23) (13,5)
+       (51,2) (17,31) (59,23) (17,33)
+
+# Graveler:
+pokemon: graveler
+mapa: hard_golem
+inicio: (53,8)
+spawns: (1,3) (50,32) (52,32) (50,30) (1,1) (48,31) (3,1) (3,3)
+       (50,34) (5,2)
+
+# Ivysaur:
+pokemon: ivysaur
+mapa: gerado_planta_09-d3b67e2d
+inicio: (29,24)
+spawns: (36,2) (6,31) (6,33) (38,0) (54,3) (3,5) (3,7) (52,4)
+       (54,27) (4,32) (54,29) (36,0) (54,5) (56,28) (5,6)
+
+# Jigglypuff:
+pokemon: jigglypuff
+mapa: enigmatic_girafarig
+inicio: (11,18)
+spawns: (2,0) (35,33) (39,0) (6,0) (41,0) (4,0) (43,0) (33,35)
+       (35,35)
+
+# Machoke:
+pokemon: machoke
+mapa: machop
+inicio: (28,9)
+spawns: (16,29) (14,29) (16,2) (49,0) (18,0) (50,2) (16,0) (16,27)
+       (51,0)
+
+# Wartortle:
+pokemon: wartortle
+mapa: kingler
+inicio: (25,24)
+spawns: (11,0) (13,0) (43,4) (43,6) (41,6) (54,29) (15,0) (52,31)
+       (54,31)
+
+# Ditto:
+pokemon: ditto
+mapa: lickitung
+inicio: (40,27)
+spawns: (0,31) (60,1) (62,3) (0,29) (2,33) (0,33) (20,2) (58,3)
+       (21,0) (19,0) (23,1) (60,3)
+
+# Farfetchd:
+pokemon: farfetchd
+mapa: gerado_normal_27-64c60511
+inicio: (13,10)
+spawns: (22,32) (54,1) (35,30) (33,30) (56,1) (37,30) (24,34) (22,34)
+       (54,3)
+
+# Fearow:
+pokemon: fearow
+mapa: gerado_normal_04-6a0a356e
+inicio: (27,23)
+spawns: (8,3) (6,3) (9,32) (0,30) (58,28) (2,30) (6,5) (0,28)
+       (46,2) (48,2) (58,30) (9,30) (47,4) (7,29) (56,30)
+
+# Haunter:
+pokemon: haunter
+mapa: banette
+inicio: (6,24)
+spawns: (0,0) (0,2) (39,21) (41,23) (4,0) (2,0) (0,4) (39,23)
+       (2,2) (43,23) (41,21) (41,25)
+
+# Kadabra:
+pokemon: kadabra
+mapa: drowzee
+inicio: (45,26)
+spawns: (9,2) (18,23) (18,27) (11,0) (18,25) (16,27) (7,0) (16,25)
+       (5,0) (9,0)
+
+# Marowak:
+pokemon: marowak
+mapa: cubone
+inicio: (16,31)
+spawns: (0,15) (63,40) (2,15) (2,13) (47,4) (46,6) (0,13) (47,2)
+       (65,38) (65,36) (65,40) (45,4)
+
+# Parasect:
+pokemon: parasect
+mapa: butterfree
+inicio: (25,8)
+spawns: (11,20) (47,11) (49,28) (19,29) (51,27) (47,9) (20,31) (49,26)
+       (45,11) (11,18) (21,29) (9,20)
+
+# Persian:
+pokemon: persian
+mapa: teddiursa
+inicio: (12,17)
+spawns: (18,40) (44,3) (16,39) (39,38) (37,38) (44,1) (25,7) (27,7)
+       (39,40) (15,37) (26,5) (42,1)
+
+# Seadra:
+pokemon: seadra
+mapa: gerado_agua_30-3846a97f
+inicio: (20,17)
+spawns: (1,27) (33,5) (3,5) (5,3) (5,5) (3,25) (35,3) (35,5)
+       (3,27)
+
+# Seaking:
+pokemon: seaking
+mapa: gerado_agua_01-54489f9d
+inicio: (15,19)
+spawns: (44,30) (3,6) (44,28) (40,2) (3,4) (38,2) (38,4) (5,5)
+       (42,30)
+
+# Tangela:
+pokemon: tangela
+mapa: gerado_planta_22-2e24dea4
+inicio: (11,11)
+spawns: (56,27) (58,29) (41,2) (58,27) (21,33) (21,31) (23,33) (0,29)
+       (2,29) (0,27) (43,2) (43,4)
+
+# Chansey:
+pokemon: chansey
+mapa: igglybuff
+inicio: (28,7)
+spawns: (58,0) (44,30) (60,0) (60,2) (62,0) (56,0) (40,30) (45,32)
+       (46,30) (42,30)
+
+# Cloyster:
+pokemon: cloyster
+mapa: gerado_agua_03-e0462263
+inicio: (25,20)
+spawns: (4,5) (55,26) (54,3) (2,8) (56,4) (2,6) (2,4) (55,28)
+       (56,0) (57,26) (57,28) (56,2)
+
+# Dewgong:
+pokemon: dewgong
+mapa: gerado_agua_05-51e47d83
+inicio: (32,21)
+spawns: (56,32) (57,1) (1,9) (2,11) (23,1) (25,3) (55,1) (2,7)
+       (57,34) (0,7) (2,13) (59,0) (4,12) (25,1) (55,34)
+
+# Dodrio:
+pokemon: dodrio
+mapa: gerado_normal_06-2f387635
+inicio: (19,17)
+spawns: (57,5) (5,32) (7,34) (42,34) (40,34) (0,10) (0,8) (5,34)
+       (55,5) (2,10) (53,5) (42,32)
+
+# Hitmonchan:
+pokemon: hitmonchan
+mapa: gerado_lutador_02-735335f8
+inicio: (22,18)
+spawns: (10,0) (3,27) (38,2) (50,18) (50,20) (5,29) (34,2) (10,2)
+       (12,0) (3,29) (36,2) (50,16)
+
+# Hitmonlee:
+pokemon: hitmonlee
+mapa: gerado_lutador_01-43bb6084
+inicio: (42,24)
+spawns: (9,21) (7,23) (51,0) (9,23) (53,2) (23,5) (53,0) (25,4)
+       (23,3)
+
+# Hypno:
+pokemon: hypno
+mapa: gerado_psiquico_03-25874509
+inicio: (38,21)
+spawns: (55,5) (2,22) (4,20) (57,5) (24,2) (57,7) (24,0) (2,20)
+       (22,0)
+
+# Kingler:
+pokemon: kingler
+mapa: gerado_agua_31-3624f3e0
+inicio: (20,13)
+spawns: (5,31) (3,31) (58,6) (57,8) (1,31) (2,29) (52,24) (50,23)
+       (56,6) (58,4) (54,22) (52,22)
+
+# Lickitung:
+pokemon: lickitung
+mapa: gerado_normal_03-8cf5afcf
+inicio: (32,14)
+spawns: (59,17) (44,0) (46,2) (15,29) (15,27) (59,19) (15,1) (44,2)
+       (57,19) (13,1) (13,29) (13,3)
+
+# Onix:
+pokemon: onix
+mapa: gerado_pedra_12-d950bdd7
+inicio: (31,15)
+spawns: (46,1) (11,26) (48,1) (17,2) (15,2) (15,26) (15,4) (46,3)
+       (13,26)
+
+# Pikachu:
+pokemon: pikachu
+mapa: gerado_eletrico_07-bd598121
+inicio: (35,11)
+spawns: (1,25) (2,27) (13,14) (11,16) (56,34) (11,14) (13,1) (0,27)
+       (56,32) (11,0) (54,34) (11,2)
+
+# Sandslash:
+pokemon: sandslash
+mapa: gerado_terra_06-9f42b352
+inicio: (31,14)
+spawns: (13,30) (52,3) (54,3) (13,32) (2,7) (54,5) (2,9) (11,32)
+       (51,28) (4,9) (53,28) (55,28)
+
+# Slowbro:
+pokemon: slowbro
+mapa: poliwag
+inicio: (28,17)
+spawns: (42,27) (44,25) (33,0) (31,0) (8,20) (8,1) (10,3) (44,27)
+       (10,1) (9,22) (10,20) (33,2)
+
+# Tauros:
+pokemon: tauros
+mapa: gerado_normal_05-89be9138
+inicio: (34,12)
+spawns: (3,2) (50,25) (52,23) (7,2) (50,27) (52,25) (48,26) (7,4)
+       (9,3) (5,2)
+
+# Venomoth:
+pokemon: venomoth
+mapa: gerado_inseto_06-0d7933ff
+inicio: (21,20)
+spawns: (7,4) (7,2) (50,17) (9,2) (37,2) (48,19) (35,2) (50,19)
+       (33,3)
+
+# Victreebel:
+pokemon: victreebel
+mapa: gerado_planta_15-87a5240a
+inicio: (18,15)
+spawns: (4,29) (37,34) (39,34) (53,3) (6,31) (51,3) (51,5) (39,32)
+       (4,31)
+
+# Weezing:
+pokemon: weezing
+mapa: grimer
+inicio: (20,19)
+spawns: (35,22) (10,5) (34,24) (43,6) (45,6) (10,3) (12,2) (41,6)
+       (36,24)
+
+# Rapidash:
+pokemon: rapidash
+mapa: gerado_fogo_06-c3d663b3
+inicio: (13,19)
+spawns: (42,0) (1,5) (2,3) (34,31) (35,33) (0,3) (40,2) (42,2)
+       (34,29)
+
+# Vileplume:
+pokemon: vileplume
+mapa: gerado_planta_31-4f356577
+inicio: (35,16)
+spawns: (5,8) (7,10) (54,30) (17,32) (56,28) (7,8) (17,34) (15,32)
+       (56,30)
+
+# Blastoise:
+pokemon: blastoise
+mapa: gerado_agua_08-eae751f3
+inicio: (18,12)
+spawns: (35,0) (35,32) (42,4) (2,25) (46,4) (36,34) (35,2) (33,0)
+       (3,27) (34,34) (1,27) (44,4)
+
+# Charizard:
+pokemon: charizard
+mapa: cyndaquil
+inicio: (58,12)
+spawns: (32,36) (66,38) (66,42) (4,10) (6,8) (66,40) (64,42) (34,36)
+       (4,8) (6,6) (36,38) (68,42) (36,36) (4,6) (34,38)
+
+# Clefable:
+pokemon: clefable
+mapa: gerado_fada_11-95cf4ee3
+inicio: (13,20)
+spawns: (4,3) (43,29) (35,1) (2,3) (35,3) (33,1) (45,29) (45,31)
+       (0,2)
+
+# Dragonair:
+pokemon: dragonair
+mapa: gerado_dragao_05-0a065053
+inicio: (39,22)
+spawns: (20,3) (4,25) (54,5) (18,3) (16,3) (52,3) (0,25) (54,3)
+       (2,25)
+
+# Flareon:
+pokemon: flareon
+mapa: gerado_fogo_19-e38d6d8b
+inicio: (19,15)
+spawns: (38,27) (5,30) (7,0) (36,27) (3,32) (35,3) (3,30) (7,2)
+       (39,2) (9,0) (37,2) (40,27)
+
+# Golduck:
+pokemon: golduck
+mapa: gerado_agua_28-61646812
+inicio: (20,22)
+spawns: (0,29) (35,9) (41,29) (0,27) (37,9) (14,4) (14,2) (2,29)
+       (12,3) (43,29) (39,29) (37,7)
+
+# Golem:
+pokemon: golem
+mapa: dusclops
+inicio: (51,28)
+spawns: (72,0) (0,28) (4,28) (2,28) (27,5) (70,0) (25,3) (25,1)
+       (72,2) (2,26) (27,3) (74,0)
+
+# Jolteon:
+pokemon: jolteon
+mapa: gerado_eletrico_12-c366bd34
+inicio: (44,11)
+spawns: (5,25) (41,32) (1,25) (2,3) (0,2) (3,25) (41,34) (39,33)
+       (0,4)
+
+# Kabutops:
+pokemon: kabutops
+mapa: golem
+inicio: (31,17)
+spawns: (46,0) (51,33) (48,0) (44,0) (49,33) (51,31) (2,0) (17,0)
+       (0,0) (4,0) (15,0) (13,0)
+
+# Kangaskhan:
+pokemon: kangaskhan
+mapa: gerado_normal_19-577db493
+inicio: (39,17)
+spawns: (23,28) (53,4) (16,31) (13,2) (15,0) (15,2) (18,31) (55,6)
+       (55,4) (19,28) (21,28) (14,31)
+
+# Machamp:
+pokemon: machamp
+mapa: machoke
+inicio: (44,20)
+spawns: (25,20) (27,20) (19,5) (41,0) (25,18) (39,0) (19,3) (21,5)
+       (43,0)
+
+# Magneton:
+pokemon: magneton
+mapa: gerado_eletrico_04-3adbc6d3
+inicio: (40,16)
+spawns: (22,33) (55,34) (57,34) (59,34) (24,33) (23,31) (14,6) (10,6)
+       (12,6)
+
+# Mr. Mime:
+pokemon: mr. mime
+mapa: gerado_psiquico_12-f0482546
+inicio: (31,23)
+spawns: (51,2) (18,4) (18,2) (51,0) (49,0) (2,19) (16,2) (0,19)
+       (1,17)
+
+# Muk:
+pokemon: muk
+mapa: gerado_veneno_07-02a64014
+inicio: (37,11)
+spawns: (18,30) (58,3) (57,27) (16,30) (9,3) (57,25) (18,28) (59,27)
+       (9,1) (57,5) (56,3) (7,1)
+
+# Nidoking:
+pokemon: nidoking
+mapa: gerado_veneno_04-4aa7ef46
+inicio: (27,12)
+spawns: (49,0) (49,2) (47,2) (57,22) (4,29) (2,0) (37,32) (37,34)
+       (39,33) (2,29) (4,1) (59,22) (2,2) (58,20) (2,31)
+
+# Nidoqueen:
+pokemon: nidoqueen
+mapa: gerado_veneno_03-97f650ca
+inicio: (40,14)
+spawns: (21,32) (58,32) (56,34) (10,5) (58,34) (8,5) (10,7) (23,30)
+       (23,32)
+
+# Omastar:
+pokemon: omastar
+mapa: gerado_pedra_02-3224d822
+inicio: (29,12)
+spawns: (44,1) (46,1) (13,2) (11,2) (46,21) (46,23) (11,4) (44,21)
+       (46,3)
+
+# Pidgeot:
+pokemon: pidgeot
+mapa: furret
+inicio: (8,14)
+spawns: (63,21) (33,30) (0,38) (64,17) (2,36) (33,34) (31,32) (0,34)
+       (64,19) (33,32) (0,36) (62,18)
+
+# Poliwrath:
+pokemon: poliwrath
+mapa: gerado_agua_14-37ed3b76
+inicio: (42,23)
+spawns: (9,33) (7,33) (20,2) (58,5) (58,3) (18,4) (56,3) (18,2)
+       (5,32) (56,5) (16,2) (7,31)
+
+# Raichu:
+pokemon: raichu
+mapa: gerado_eletrico_06-d3d579eb
+inicio: (47,12)
+spawns: (57,30) (26,1) (25,20) (59,32) (28,1) (25,18) (28,3) (23,20)
+       (59,30)
+
+# Starmie:
+pokemon: starmie
+mapa: gerado_agua_10-54778f87
+inicio: (10,24)
+spawns: (48,26) (46,26) (3,3) (48,24) (32,1) (1,3) (34,0) (34,2)
+       (1,5)
+
+# Tentacruel:
+pokemon: tentacruel
+mapa: gerado_agua_04-851b66bb
+inicio: (48,22)
+spawns: (52,2) (54,2) (25,3) (52,0) (27,3) (15,29) (17,31) (29,3)
+       (17,29)
+
+# Vaporeon:
+pokemon: vaporeon
+mapa: gerado_agua_12-c51f23c0
+inicio: (25,23)
+spawns: (55,29) (37,1) (11,33) (3,4) (37,3) (5,2) (55,31) (3,17)
+       (13,31) (11,31) (3,2) (53,31) (39,2) (1,18) (1,16)
+
+# Venusaur:
+pokemon: venusaur
+mapa: gerado_planta_06-46005cff
+inicio: (31,23)
+spawns: (50,34) (4,17) (54,11) (23,0) (6,17) (52,11) (21,0) (48,34)
+       (4,15) (48,32) (52,9) (19,0)
+
+# Wigglytuff:
+pokemon: wigglytuff
+mapa: zangoose
+inicio: (16,16)
+spawns: (41,0) (18,42) (38,33) (40,2) (36,34) (18,40) (36,32) (16,42)
+       (39,0)
+
+# Aerodactyl:
+pokemon: aerodactyl
+mapa: geodude
+inicio: (20,22)
+spawns: (47,25) (12,0) (14,0) (47,29) (10,0) (47,27) (49,27) (5,2)
+       (3,2) (5,0) (3,0) (8,0)
+
+# Alakazam:
+pokemon: alakazam
+mapa: gerado_psiquico_02-0bd3185e
+inicio: (9,22)
+spawns: (43,4) (2,2) (43,2) (2,0) (45,2) (42,34) (44,34) (44,32)
+       (4,0)
+
+# Arcanine:
+pokemon: arcanine
+mapa: charmander
+inicio: (19,13)
+spawns: (0,24) (39,19) (37,20) (1,11) (1,9) (0,22) (0,26) (1,7)
+       (41,20) (3,9) (2,26) (39,21)
+
+# Dragonite:
+pokemon: dragonite
+mapa: gerado_dragao_02-bd014f8f
+inicio: (36,20)
+spawns: (2,23) (52,0) (2,25) (50,0) (16,4) (15,2) (17,2) (52,2)
+       (4,25)
+
+# Electabuzz:
+pokemon: electabuzz
+mapa: gerado_eletrico_05-abba3997
+inicio: (27,21)
+spawns: (58,33) (58,12) (56,31) (0,10) (0,30) (46,1) (0,8) (44,1)
+       (58,31) (48,1) (58,14) (2,8) (56,13) (0,32) (2,31)
+
+# Exeggutor:
+pokemon: exeggutor
+mapa: gerado_planta_20-4b4b14f8
+inicio: (26,26)
+spawns: (9,3) (38,0) (59,22) (59,20) (57,20) (11,3) (7,3) (40,0)
+       (40,2)
+
+# Gengar:
+pokemon: gengar
+mapa: gerado_fantasma_03-3f66042d
+inicio: (50,24)
+spawns: (22,2) (24,2) (17,33) (24,4) (17,31) (15,33) (29,31) (29,29)
+       (29,33)
+
+# Gyarados:
+pokemon: gyarados
+mapa: squirtle
+inicio: (20,18)
+spawns: (0,31) (0,0) (0,2) (40,32) (47,3) (42,32) (0,29) (2,31)
+       (51,3) (49,3) (2,0) (42,30)
+
+# Jynx:
+pokemon: jynx
+mapa: gerado_gelo_04-20533345
+inicio: (14,18)
+spawns: (54,3) (25,2) (29,3) (45,28) (53,1) (46,30) (44,30) (55,1)
+       (27,2)
+
+# Lapras:
+pokemon: lapras
+mapa: gyarados
+inicio: (34,31)
+spawns: (29,4) (28,6) (27,4) (57,26) (13,20) (55,26) (13,18) (59,25)
+       (15,19)
+
+# Magmar:
+pokemon: magmar
+mapa: gerado_fogo_18-065ab977
+inicio: (46,17)
+spawns: (59,30) (59,32) (32,5) (18,19) (30,3) (20,17) (20,19) (57,32)
+       (32,3)
+
+# Ninetales:
+pokemon: ninetales
+mapa: vulpix
+inicio: (35,14)
+spawns: (36,27) (17,0) (6,11) (8,9) (6,9) (37,25) (15,0) (13,0)
+       (38,27)
+
+# Pinsir:
+pokemon: pinsir
+mapa: gerado_inseto_18-c7cc3f69
+inicio: (38,15)
+spawns: (58,30) (14,23) (54,4) (58,3) (11,26) (56,4) (11,28) (12,1)
+       (9,28) (58,32) (14,1) (56,31) (12,3) (12,24) (12,22)
+
+# Rhydon:
+pokemon: rhydon
+mapa: gerado_terra_07-1e91390e
+inicio: (41,22)
+spawns: (4,26) (6,26) (20,4) (53,0) (55,2) (55,0) (18,4) (16,4)
+       (4,28)
+
+# Scyther:
+pokemon: scyther
+mapa: gerado_inseto_08-ff2c7875
+inicio: (25,17)
+spawns: (44,6) (9,2) (33,27) (35,27) (47,7) (5,2) (32,24) (42,6)
+       (7,3) (7,1) (34,25) (46,5)
+
+# Snorlax:
+pokemon: snorlax
+mapa: gerado_normal_12-82a9a746
+inicio: (49,13)
+spawns: (47,29) (59,28) (51,29) (26,0) (24,2) (26,2) (59,26) (49,29)
+       (57,28)
+
+##########################################################################
+# JOHTO
+#########################################################################
+
+
+# Hoppip:
+pokemon: hoppip
+mapa: vileplume
+inicio: (14,19)
+spawns: (43,27) (3,0) (41,26) (31,0) (1,0) (33,0) (0,2) (33,2)
+       (43,25)
+
+# Sunkern:
+pokemon: sunkern
+mapa: exeggutor
+inicio: (21,30)
+spawns: (61,37) (63,35) (63,39) (59,39) (2,4) (2,2) (61,39) (63,37)
+       (4,2) (2,0) (4,4) (6,2)
+
+# Togepi:
+pokemon: togepi
+mapa: gerado_fada_10-17755a88
+inicio: (27,25)
+spawns: (48,33) (57,17) (54,2) (2,4) (50,2) (0,31) (2,31) (55,15)
+       (57,15) (47,31) (2,2) (1,29) (4,3) (52,2) (46,33)
+
+# Chinchou:
+pokemon: chinchou
+mapa: cloyster
+inicio: (60,21)
+spawns: (43,38) (29,29) (43,36) (34,0) (45,39) (27,29) (34,2) (29,31)
+       (32,2)
+
+# Ledyba:
+pokemon: ledyba
+mapa: gerado_inseto_16-644c969b
+inicio: (44,23)
+spawns: (55,5) (5,28) (9,30) (7,28) (19,1) (22,4) (56,3) (20,3)
+       (9,28) (54,3) (18,3) (53,5)
+
+# Pineco:
+pokemon: pineco
+mapa: gerado_inseto_10-f85487ce
+inicio: (24,15)
+spawns: (3,26) (46,7) (46,3) (41,7) (5,26) (43,32) (41,30) (39,5)
+       (3,4) (3,24) (5,4) (41,32) (1,4) (46,5) (39,7)
+
+# Remoraid:
+pokemon: remoraid
+mapa: gerado_agua_15-fa6761a3
+inicio: (18,18)
+spawns: (54,18) (37,1) (35,1) (52,18) (39,1) (2,4) (2,6) (4,4)
+       (54,16)
+
+# Sentret:
+pokemon: sentret
+mapa: gerado_normal_20-be6a61cd
+inicio: (22,13)
+spawns: (6,29) (5,27) (53,2) (56,21) (55,1) (56,25) (54,23) (56,23)
+       (7,27) (3,28) (53,0) (53,4)
+
+# Slugma:
+pokemon: slugma
+mapa: growlithe
+inicio: (42,29)
+spawns: (0,30) (0,28) (20,0) (54,23) (16,0) (18,0) (54,25) (56,22)
+       (2,28) (11,13) (12,15) (13,13)
+
+# Spinarak:
+pokemon: spinarak
+mapa: forretress
+inicio: (54,32)
+spawns: (76,12) (36,18) (78,10) (74,0) (78,0) (76,0) (14,8) (14,6)
+       (78,12) (38,16) (38,18) (12,7)
+
+# Swinub:
+pokemon: swinub
+mapa: gerado_gelo_10-93ca4038
+inicio: (34,20)
+spawns: (56,30) (2,24) (54,2) (15,3) (56,2) (2,22) (11,3) (0,24)
+       (54,30) (13,3) (52,2) (55,28)
+
+# Unown:
+pokemon: unown
+mapa: gerado_psiquico_01-f76e33d3
+inicio: (16,14)
+spawns: (1,32) (42,4) (40,4) (34,28) (36,28) (38,4) (1,30) (36,26)
+       (3,32)
+
+# Chikorita:
+pokemon: chikorita
+mapa: gerado_planta_29-0db0b17d
+inicio: (17,14)
+spawns: (38,29) (59,13) (4,34) (40,29) (59,11) (39,27) (57,11) (6,34)
+       (4,32)
+
+# Cleffa:
+pokemon: cleffa
+mapa: gerado_fada_09-413816c4
+inicio: (13,11)
+spawns: (1,28) (42,1) (56,32) (1,32) (1,30) (58,32) (3,29) (44,0)
+       (44,2) (46,0) (54,32) (55,30)
+
+# Cyndaquil:
+pokemon: cyndaquil
+mapa: gerado_fogo_13-ebb7e89e
+inicio: (30,16)
+spawns: (2,1) (12,30) (56,1) (11,34) (12,32) (5,32) (56,3) (55,32)
+       (4,3) (7,32) (57,32) (2,3) (6,30) (59,32) (58,1)
+
+# Hoothoot:
+pokemon: hoothoot
+mapa: dodrio
+inicio: (45,10)
+spawns: (53,27) (14,24) (24,0) (16,24) (55,26) (36,35) (2,3) (53,25)
+       (34,35) (22,0) (23,2) (16,22) (0,3) (36,33) (1,1)
+
+# Houndour:
+pokemon: houndour
+mapa: gerado_sombrio_15-b6092032
+inicio: (21,15)
+spawns: (4,24) (45,17) (35,1) (47,15) (33,2) (2,22) (47,17) (35,3)
+       (2,24)
+
+# Igglybuff:
+pokemon: igglybuff
+mapa: gerado_normal_02-d0fee253
+inicio: (14,23)
+spawns: (56,28) (44,4) (44,6) (24,0) (42,4) (58,26) (58,28) (23,2)
+       (22,0)
+
+# Mareep:
+pokemon: mareep
+mapa: gerado_eletrico_10-73167076
+inicio: (13,10)
+spawns: (1,2) (3,0) (48,2) (1,0) (29,23) (31,23) (27,23) (50,2)
+       (46,2)
+
+# Marill:
+pokemon: marill
+mapa: gerado_agua_07-f600de6c
+inicio: (34,23)
+spawns: (48,1) (19,2) (46,3) (19,4) (10,27) (17,4) (46,1) (10,25)
+       (8,25)
+
+# Phanpy:
+pokemon: phanpy
+mapa: gerado_terra_03-c1f3761d
+inicio: (16,12)
+spawns: (56,3) (56,5) (41,32) (39,32) (5,30) (41,30) (54,3) (3,30)
+       (3,28)
+
+# Pichu:
+pokemon: pichu
+mapa: pikachu
+inicio: (21,10)
+spawns: (0,29) (2,30) (40,32) (38,31) (52,2) (0,31) (51,0) (55,1)
+       (0,33) (38,33) (53,0) (38,29)
+
+# Totodile:
+pokemon: totodile
+mapa: gerado_agua_22-6cac62a1
+inicio: (19,20)
+spawns: (0,6) (48,32) (55,2) (57,3) (59,1) (48,30) (46,32) (50,31)
+       (57,1) (2,6) (4,6) (0,8)
+
+# Wooper:
+pokemon: wooper
+mapa: gerado_agua_18-9cba177e
+inicio: (37,18)
+spawns: (7,1) (10,34) (55,5) (14,33) (56,3) (9,2) (11,0) (57,1)
+       (12,34) (9,0) (12,32) (54,3)
+
+# Dunsparce:
+pokemon: dunsparce
+mapa: gerado_normal_22-f67f53ab
+inicio: (27,14)
+spawns: (57,0) (6,34) (57,30) (55,30) (3,4) (57,28) (46,14) (59,0)
+       (44,14) (6,32) (55,0) (1,4) (8,34) (46,12) (1,6)
+
+# Elekid:
+pokemon: elekid
+mapa: gerado_eletrico_17-f0b3cd8f
+inicio: (32,12)
+spawns: (10,1) (16,29) (55,3) (18,27) (12,3) (51,2) (53,4) (14,2)
+       (16,27) (53,2) (12,1) (14,27)
+
+# Larvitar:
+pokemon: larvitar
+mapa: gerado_pedra_09-8467b0d8
+inicio: (25,18)
+spawns: (4,4) (48,32) (9,33) (4,6) (54,8) (52,7) (6,4) (7,33)
+       (54,6) (7,31) (48,30) (46,31)
+
+# Magby:
+pokemon: magby
+mapa: gerado_fogo_07-f83db8a0
+inicio: (12,22)
+spawns: (40,0) (59,32) (57,31) (59,30) (35,5) (40,2) (42,0) (35,1)
+       (35,3)
+
+# Natu:
+pokemon: natu
+mapa: gerado_psiquico_13-d699272e
+inicio: (37,8)
+spawns: (3,29) (58,29) (56,29) (58,27) (4,4) (2,31) (2,4) (1,27)
+       (4,6) (1,29) (58,25) (2,6)
+
+# Skiploom:
+pokemon: skiploom
+mapa: sunflora
+inicio: (10,15)
+spawns: (27,8) (26,10) (41,24) (43,24) (41,26) (0,0) (0,2) (2,0)
+       (27,6)
+
+# Smeargle:
+pokemon: smeargle
+mapa: gerado_normal_15-60c217bb
+inicio: (48,24)
+spawns: (34,1) (13,20) (52,7) (34,3) (54,5) (15,20) (32,1) (52,5)
+       (15,18)
+
+# Smoochum:
+pokemon: smoochum
+mapa: gerado_gelo_09-76881769
+inicio: (32,14)
+spawns: (46,31) (46,29) (15,2) (15,0) (44,30) (54,2) (14,25) (14,27)
+       (12,26) (52,3) (52,5) (17,0)
+
+# Snubbull:
+pokemon: snubbull
+mapa: cleffa
+inicio: (23,26)
+spawns: (19,15) (44,9) (19,17) (46,9) (21,14) (40,28) (40,26) (46,7)
+       (42,26)
+
+# Sunflora:
+pokemon: sunflora
+mapa: gerado_planta_02-5657571b
+inicio: (33,12)
+spawns: (19,24) (14,1) (47,1) (16,3) (16,1) (49,0) (19,26) (21,26)
+       (49,2)
+
+# Teddiursa:
+pokemon: teddiursa
+mapa: gerado_normal_08-aa84571c
+inicio: (16,17)
+spawns: (3,5) (48,3) (46,3) (1,3) (46,5) (38,32) (38,34) (36,34)
+       (1,5)
+
+# Tyrogue:
+pokemon: tyrogue
+mapa: gerado_lutador_05-a021b368
+inicio: (39,16)
+spawns: (15,34) (59,7) (28,0) (24,0) (58,9) (50,28) (17,32) (10,2)
+       (12,4) (48,29) (26,0) (57,7) (50,30) (12,2) (17,34)
+
+# Aipom:
+pokemon: aipom
+mapa: gerado_normal_01-035055b0
+inicio: (30,19)
+spawns: (53,23) (15,5) (42,0) (51,25) (15,3) (7,25) (53,25) (13,5)
+       (5,25) (40,2) (40,0) (7,23)
+
+# Ariados:
+pokemon: ariados
+mapa: gerado_inseto_07-57acfb1b
+inicio: (47,18)
+spawns: (24,33) (53,0) (53,2) (51,1) (14,4) (16,6) (16,4) (26,32)
+       (22,33)
+
+# Bayleef:
+pokemon: bayleef
+mapa: gerado_planta_03-29e77685
+inicio: (27,15)
+spawns: (0,29) (46,25) (54,3) (38,2) (8,4) (8,2) (0,31) (45,29)
+       (56,1) (2,29) (10,2) (54,1) (38,0) (40,0) (45,27)
+
+# Croconaw:
+pokemon: croconaw
+mapa: azumarill
+inicio: (43,17)
+spawns: (23,2) (41,34) (41,36) (57,42) (4,16) (56,40) (25,0) (2,16)
+       (23,0) (2,18) (43,35) (55,42)
+
+# Delibird:
+pokemon: delibird
+mapa: jynx
+inicio: (29,10)
+spawns: (49,16) (31,30) (51,16) (12,25) (5,16) (10,25) (3,16) (3,18)
+       (14,25) (51,14) (33,30) (29,30)
+
+# Flaaffy:
+pokemon: flaaffy
+mapa: pichu
+inicio: (23,18)
+spawns: (53,29) (10,0) (10,2) (12,0) (43,2) (51,29) (43,4) (53,31)
+       (41,4)
+
+# Furret:
+pokemon: furret
+mapa: gerado_normal_17-bfb50c81
+inicio: (30,13)
+spawns: (52,2) (54,3) (50,2) (14,30) (9,1) (5,1) (14,32) (9,3)
+       (52,4) (7,1) (12,30) (16,30)
+
+# Gligar:
+pokemon: gligar
+mapa: gerado_terra_11-b971101f
+inicio: (14,21)
+spawns: (47,25) (49,25) (49,23) (34,2) (6,3) (32,2) (4,5) (36,2)
+       (4,3)
+
+# Ledian:
+pokemon: ledian
+mapa: kakuna
+inicio: (23,16)
+spawns: (38,9) (7,4) (2,23) (4,25) (4,23) (40,7) (38,7) (34,25)
+       (32,26) (9,2) (9,4) (34,27)
+
+# Porygon2:
+pokemon: porygon2
+mapa: girafarig
+inicio: (57,31)
+spawns: (77,42) (33,22) (31,22) (79,40) (55,0) (79,42) (35,22) (57,0)
+       (72,15) (74,15) (74,13) (53,0)
+
+# Quilava:
+pokemon: quilava
+mapa: gerado_fogo_12-13835efb
+inicio: (11,9)
+spawns: (41,2) (21,34) (43,3) (55,32) (55,30) (43,1) (22,30) (53,32)
+       (22,32)
+
+# Shuckle:
+pokemon: shuckle
+mapa: chikorita
+inicio: (67,21)
+spawns: (64,0) (48,9) (51,28) (76,36) (78,34) (50,7) (49,28) (66,0)
+       (50,9) (48,26) (78,36) (64,2)
+
+# Bellossom:
+pokemon: bellossom
+mapa: gerado_planta_01-2c641ca4
+inicio: (40,10)
+spawns: (58,28) (5,2) (2,26) (5,0) (2,24) (58,26) (56,25) (58,24)
+       (7,0) (3,28) (4,26) (9,0)
+
+# Corsola:
+pokemon: corsola
+mapa: gerado_agua_01-54489f9d
+inicio: (15,19)
+spawns: (44,30) (38,2) (5,5) (3,6) (44,28) (3,4) (42,30) (38,4)
+       (40,2)
+
+# Jumpluff:
+pokemon: jumpluff
+mapa: gerado_planta_11-dfa0f93a
+inicio: (10,21)
+spawns: (4,0) (34,0) (4,2) (32,0) (46,28) (44,30) (46,30) (34,2)
+       (6,0)
+
+# Murkrow:
+pokemon: murkrow
+mapa: gerado_sombrio_04-d3f9fb3b
+inicio: (18,12)
+spawns: (43,34) (57,7) (5,34) (3,32) (41,34) (55,5) (41,32) (3,34)
+       (57,5)
+
+# Qwilfish:
+pokemon: qwilfish
+mapa: psyduck
+inicio: (9,20)
+spawns: (0,0) (25,0) (2,0) (23,0) (40,25) (38,25) (42,25) (0,2)
+       (21,0)
+
+# Sneasel:
+pokemon: sneasel
+mapa: gerado_sombrio_06-dc8e6040
+inicio: (26,13)
+spawns: (52,0) (54,34) (54,0) (56,2) (58,34) (56,32) (9,34) (56,0)
+       (11,34) (13,33) (11,32) (56,34)
+
+# Stantler:
+pokemon: stantler
+mapa: pidgeotto
+inicio: (40,10)
+spawns: (23,3) (21,4) (21,2) (4,4) (2,2) (4,2) (49,28) (47,28)
+       (51,27)
+
+# Yanma:
+pokemon: yanma
+mapa: butterfree
+inicio: (25,8)
+spawns: (45,11) (49,26) (11,18) (19,29) (20,31) (47,11) (21,29) (47,9)
+       (9,20) (11,20) (49,28) (51,27)
+
+# Azumarill:
+pokemon: azumarill
+mapa: kingdra
+inicio: (109,14)
+spawns: (115,39) (117,37) (79,37) (81,36) (63,10) (117,39) (119,39) (65,10)
+       (81,38) (81,40) (61,10) (63,8)
+
+# Hitmontop:
+pokemon: hitmontop
+mapa: gerado_lutador_17-0ea41081
+inicio: (30,14)
+spawns: (51,4) (9,20) (15,2) (11,2) (7,22) (49,6) (44,27) (46,27)
+       (13,2) (46,25) (49,4) (9,22)
+
+# Noctowl:
+pokemon: noctowl
+mapa: gerado_normal_28-fd52eddf
+inicio: (19,14)
+spawns: (44,0) (2,0) (40,27) (42,25) (46,0) (2,2) (44,2) (42,27)
+       (4,2)
+
+# Pupitar:
+pokemon: pupitar
+mapa: gerado_pedra_05-fb35a0b2
+inicio: (19,19)
+spawns: (54,25) (0,3) (56,25) (1,5) (56,27) (48,3) (46,1) (46,3)
+       (2,3)
+
+# Quagsire:
+pokemon: quagsire
+mapa: gerado_agua_04-851b66bb
+inicio: (48,22)
+spawns: (52,0) (29,3) (25,3) (17,31) (54,2) (15,29) (17,29) (27,3)
+       (52,2)
+
+# Slowking:
+pokemon: slowking
+mapa: gerado_agua_19-03cb4e49
+inicio: (18,23)
+spawns: (45,1) (5,2) (3,2) (37,33) (47,3) (40,34) (3,4) (45,3)
+       (39,32)
+
+# Sudowoodo:
+pokemon: sudowoodo
+mapa: gerado_pedra_15-cf900946
+inicio: (37,17)
+spawns: (12,30) (9,5) (56,32) (14,31) (9,3) (12,32) (7,3) (57,1)
+       (56,34) (54,34) (59,3) (59,1)
+
+# Octillery:
+pokemon: octillery
+mapa: gerado_agua_09-a6b6387f
+inicio: (19,21)
+spawns: (46,32) (4,3) (3,5) (46,34) (2,2) (44,32) (6,3) (47,1)
+       (49,1) (48,34) (49,3) (51,2)
+
+# Politoed:
+pokemon: politoed
+mapa: gerado_agua_17-bee977e9
+inicio: (44,11)
+spawns: (46,30) (9,3) (44,32) (7,3) (19,32) (46,32) (7,5) (21,30)
+       (21,32)
+
+# Ampharos:
+pokemon: ampharos
+mapa: gerado_eletrico_11-fa094190
+inicio: (45,21)
+spawns: (5,2) (59,4) (7,0) (12,34) (10,34) (59,6) (59,2) (11,32)
+       (57,3) (3,0) (5,0) (8,34)
+
+# Blissey:
+pokemon: blissey
+mapa: gerado_normal_16-97717634
+inicio: (28,25)
+spawns: (45,5) (57,27) (12,2) (43,4) (45,3) (12,4) (59,27) (59,25)
+       (10,2)
+
+# Crobat:
+pokemon: crobat
+mapa: gerado_veneno_03-97f650ca
+inicio: (40,14)
+spawns: (10,5) (58,32) (56,34) (10,7) (23,30) (23,32) (8,5) (58,34)
+       (21,32)
+
+# Donphan:
+pokemon: donphan
+mapa: gerado_terra_08-d49021e1
+inicio: (34,12)
+spawns: (16,2) (52,8) (54,8) (52,6) (22,28) (24,28) (18,2) (26,28)
+       (20,2)
+
+# Espeon:
+pokemon: espeon
+mapa: gerado_psiquico_05-d3becbe5
+inicio: (24,20)
+spawns: (59,24) (5,0) (42,1) (3,32) (9,0) (5,32) (3,30) (57,22)
+       (40,1) (42,3) (7,0) (59,22)
+
+# Feraligatr:
+pokemon: feraligatr
+mapa: gerado_agua_29-875ff8de
+inicio: (20,13)
+spawns: (46,8) (38,0) (44,8) (0,22) (2,24) (36,0) (44,10) (40,0)
+       (0,24)
+
+# Forretress:
+pokemon: forretress
+mapa: gerado_inseto_17-38c5171c
+inicio: (42,19)
+spawns: (17,28) (57,4) (21,3) (59,4) (19,3) (55,4) (16,30) (18,30)
+       (21,1)
+
+# Girafarig:
+pokemon: girafarig
+mapa: noctowl
+inicio: (8,35)
+spawns: (1,0) (47,41) (0,13) (3,1) (30,49) (0,2) (48,37) (28,49)
+       (29,47) (2,14) (47,39) (1,16)
+
+# Granbull:
+pokemon: granbull
+mapa: gerado_fada_02-74f0d75f
+inicio: (20,25)
+spawns: (2,4) (57,31) (4,4) (4,2) (2,2) (52,3) (59,33) (51,1)
+       (50,3) (55,33) (57,33) (49,1)
+
+# Houndoom:
+pokemon: houndoom
+mapa: gerado_sombrio_09-b4064071
+inicio: (32,12)
+spawns: (9,2) (13,30) (46,31) (44,31) (9,0) (49,4) (51,4) (15,30)
+       (15,28) (11,0) (46,29) (51,6)
+
+# Lanturn:
+pokemon: lanturn
+mapa: gerado_agua_03-e0462263
+inicio: (25,20)
+spawns: (56,0) (2,6) (56,4) (57,28) (55,26) (2,4) (57,26) (2,8)
+       (4,5) (56,2) (54,3) (55,28)
+
+# Meganium:
+pokemon: meganium
+mapa: bellsprout
+inicio: (22,24)
+spawns: (28,0) (52,14) (2,0) (54,15) (4,0) (30,0) (54,13) (30,2)
+       (0,0)
+
+# Miltank:
+pokemon: miltank
+mapa: aipom
+inicio: (11,8)
+spawns: (54,2) (0,28) (36,25) (0,24) (52,0) (54,0) (0,26) (56,0)
+       (37,21) (0,30) (37,23) (38,25)
+
+# Piloswine:
+pokemon: piloswine
+mapa: gerado_gelo_07-f3a614e2
+inicio: (29,21)
+spawns: (14,4) (43,3) (14,2) (0,20) (2,22) (16,2) (47,3) (45,3)
+       (0,22)
+
+# Togetic:
+pokemon: togetic
+mapa: ancient_granbull
+inicio: (74,11)
+spawns: (56,0) (54,0) (45,34) (32,5) (69,34) (58,0) (43,34) (70,36)
+       (30,5) (68,36) (41,34) (34,5)
+
+# Typhlosion:
+pokemon: typhlosion
+mapa: gerado_fogo_08-f9e3bf9e
+inicio: (21,20)
+spawns: (49,2) (2,3) (0,0) (5,2) (51,2) (1,32) (49,4) (56,31)
+       (55,29) (0,2) (54,31) (6,0) (3,32) (2,30) (4,0)
+
+# Umbreon:
+pokemon: umbreon
+mapa: gerado_sombrio_02-31c8021b
+inicio: (38,23)
+spawns: (53,4) (57,4) (2,19) (55,4) (6,19) (23,2) (25,0) (23,0)
+       (4,19)
+
+# Xatu:
+pokemon: xatu
+mapa: gerado_psiquico_09-4cf01505
+inicio: (32,24)
+spawns: (3,29) (48,2) (1,31) (16,0) (46,1) (48,0) (3,31) (16,2)
+       (18,0)
+
+# Heracross:
+pokemon: heracross
+mapa: gerado_inseto_02-cc9935df
+inicio: (39,21)
+spawns: (54,2) (56,3) (5,21) (59,31) (5,19) (3,20) (22,0) (58,29)
+       (20,0) (56,1) (57,31) (22,2)
+
+# Kingdra:
+pokemon: kingdra
+mapa: gerado_agua_20-00637c4d
+inicio: (42,22)
+spawns: (41,0) (8,26) (20,2) (22,2) (43,0) (22,4) (41,2) (6,28)
+       (8,28)
+
+# Magcargo:
+pokemon: magcargo
+mapa: gerado_fogo_03-ef3a79a8
+inicio: (14,11)
+spawns: (3,34) (39,32) (39,30) (54,2) (2,32) (54,4) (41,34) (5,34)
+       (1,34) (56,2) (52,2) (39,34)
+
+# Mantine:
+pokemon: mantine
+mapa: totodile
+inicio: (47,21)
+spawns: (74,34) (32,42) (68,0) (12,28) (70,0) (32,40) (27,10) (10,28)
+       (30,42) (25,8) (76,32) (10,30) (25,10) (70,2) (76,34)
+
+# Misdreavus:
+pokemon: misdreavus
+mapa: gerado_fantasma_07-f2b84f94
+inicio: (19,10)
+spawns: (37,27) (50,4) (8,33) (35,29) (52,4) (50,6) (6,32) (6,34)
+       (37,29)
+
+# Scizor:
+pokemon: scizor
+mapa: gerado_inseto_01-8e33855d
+inicio: (22,23)
+spawns: (6,3) (10,5) (8,4) (5,5) (56,30) (12,5) (46,4) (56,32)
+       (54,31) (48,4) (4,3) (46,2)
+
+# Skarmory:
+pokemon: skarmory
+mapa: gerado_aco_02-29f59eda
+inicio: (29,10)
+spawns: (9,0) (9,2) (9,22) (46,19) (50,19) (49,2) (49,0) (47,0)
+       (48,19) (11,22) (11,1) (11,20)
+
+
+# Steelix:
+pokemon: steelix
+mapa: gerado_aco_01-1c0e999e
+inicio: (37,25)
+spawns: (20,1) (50,2) (52,3) (4,21) (22,3) (52,1) (2,21) (2,19)
+       (22,1)
+
+# Ursaring:
+pokemon: ursaring
+mapa: gerado_normal_18-5e0086a0
+inicio: (21,14)
+spawns: (49,32) (4,28) (36,28) (36,32) (36,30) (44,2) (48,2) (2,28)
+       (2,26) (46,2) (49,30) (51,30)
+
+# Wobbuffet:
+pokemon: wobbuffet
+mapa: gerado_psiquico_04-b1e74358
+inicio: (41,16)
+spawns: (18,34) (16,4) (20,34) (55,31) (53,33) (55,33) (20,32) (16,2)
+       (14,2)
+
+# Tyranitar:
+pokemon: tyranitar
+mapa: geodude
+inicio: (20,22)
+spawns: (47,27) (3,2) (14,0) (12,0) (47,29) (49,27) (3,0) (47,25)
+       (8,0) (5,0) (5,2) (10,0)
+
+
+###################################################################################
+# OUTLAND
+###################################################################################
+# Ancient Dragonair:
+pokemon: ancient dragonair
+mapa: ancient_dragonair
+inicio: (55,34)
+spawns: (33,3) (71,4) (32,5) (71,6) (34,5) (36,5) (14,43) (14,45)
+       (12,44) (69,5) (12,48) (73,4) (12,46) (71,8) (32,7)
+
+# Ancient Dragonite:
+pokemon: ancient dragonite
+mapa: ancient_dragonair
+inicio: (55,34)
+spawns: (12,44) (14,43) (71,4) (14,45) (36,5) (34,5) (12,46) (73,4)
+       (71,8) (71,6) (32,7) (69,5) (33,3) (12,48) (32,5)
+
+# Ancient Granbull:
+pokemon: ancient granbull
+mapa: ancient_granbull
+inicio: (74,11)
+spawns: (34,5) (45,34) (32,5) (41,34) (69,34) (30,5) (43,34) (70,36)
+       (56,0) (54,0) (68,36) (58,0)
+
+# Ancient Hypno:
+pokemon: ancient hypno
+mapa: ancient_hypno
+inicio: (32,9)
+spawns: (60,18) (3,5) (61,16) (26,36) (59,16) (27,38) (1,8) (25,38)
+       (1,6) (26,40) (59,14) (1,4)
+
+# Ancient Marowak:
+pokemon: ancient marowak
+mapa: ancient_marowak
+inicio: (48,33)
+spawns: (46,2) (17,8) (2,37) (73,2) (44,3) (73,0) (17,10) (6,37)
+       (4,37) (19,8) (71,1) (46,4)
+
+# Ancient Meganium:
+pokemon: ancient meganium
+mapa: ancient_meganium
+inicio: (32,9)
+spawns: (2,12) (61,6) (0,11) (63,6) (0,9) (65,6) (55,22) (2,10)
+       (61,8) (57,24) (57,22) (59,22) (59,7) (0,13) (59,20)
+
+# Ancient Pinsir:
+pokemon: ancient pinsir
+mapa: ancient_pinsir
+inicio: (46,39)
+spawns: (44,4) (64,22) (18,24) (62,22) (66,22) (18,22) (42,6) (16,24)
+       (44,6)
+
+# Ancient Pupitar:
+pokemon: ancient pupitar
+mapa: ancient_pupitar
+inicio: (8,20)
+spawns: (43,33) (45,33) (38,2) (38,4) (38,0) (13,40) (14,42) (12,42)
+       (16,42) (41,33) (40,2) (43,35)
+
+# Ancient Xatu:
+pokemon: ancient xatu
+mapa: ancient_xatu
+inicio: (63,19)
+spawns: (71,39) (37,35) (35,35) (55,2) (55,0) (71,37) (33,35) (57,0)
+       (69,39)
+
+# Banshee Misdreavus:
+pokemon: banshee misdreavus
+mapa: banshee_misdreavus
+inicio: (44,34)
+spawns: (11,37) (57,5) (15,36) (53,5) (3,13) (12,33) (4,9) (13,36)
+       (55,5) (5,11) (7,11) (3,11) (11,35) (59,6) (57,7)
+
+# Banshee Mismagius:
+pokemon: banshee mismagius
+mapa: banshee_misdreavus
+inicio: (44,34)
+spawns: (12,33) (7,11) (11,35) (57,5) (53,5) (4,9) (11,37) (55,5)
+       (3,13) (5,11) (15,36) (13,36) (3,11) (59,6) (57,7)
+
+# Brave Aerodactyl:
+pokemon: brave aerodactyl
+mapa: taekwondo_hitmontop
+inicio: (61,28)
+spawns: (79,29) (79,31) (48,13) (33,3) (35,1) (35,3) (50,13) (77,31)
+       (50,11)
+
+# Brave Alakazam:
+pokemon: brave alakazam
+mapa: brave_alakazam
+inicio: (32,9)
+spawns: (1,6) (61,16) (1,8) (60,18) (25,38) (26,36) (59,14) (26,40)
+       (59,16) (3,5) (1,4) (27,38)
+
+# Brave Arcanine:
+pokemon: brave arcanine
+mapa: brave_arcanine
+inicio: (56,33)
+spawns: (67,1) (67,3) (21,33) (23,35) (71,2) (19,33) (69,1) (17,33)
+       (19,35) (21,35) (69,5) (69,3)
+
+# Brave Blastoise:
+pokemon: brave blastoise
+mapa: brave_blastoise
+inicio: (51,10)
+spawns: (73,2) (71,0) (37,26) (75,1) (29,0) (73,0) (35,24) (31,0)
+       (33,26) (35,26) (29,2) (27,1)
+
+# Brave Charizard:
+pokemon: brave charizard
+mapa: brave_charizard
+inicio: (42,25)
+spawns: (2,31) (69,4) (18,3) (1,29) (20,3) (16,2) (0,31) (67,6)
+       (67,4) (18,1) (67,2) (0,33)
+
+# Brave Clefable:
+pokemon: brave clefable
+mapa: brave_clefable
+inicio: (37,38)
+spawns: (46,7) (23,30) (23,28) (5,30) (46,5) (5,28) (23,32) (3,30)
+       (44,7)
+
+# Brave Mantine:
+pokemon: brave mantine
+mapa: brave_mantine
+inicio: (26,9)
+spawns: (2,34) (47,15) (19,29) (50,26) (20,27) (21,29) (49,14) (52,26)
+       (49,16) (61,0) (0,35) (0,33) (60,2) (59,0) (50,28)
+
+# Brave Nidoking:
+pokemon: brave nidoking
+mapa: brave_nidoking
+inicio: (56,9)
+spawns: (26,42) (8,0) (34,15) (28,40) (10,0) (6,0) (34,17) (28,42)
+       (32,15)
+
+# Brave Nidoqueen:
+pokemon: brave nidoqueen
+mapa: brave_nidoqueen
+inicio: (56,9)
+spawns: (8,0) (32,15) (28,42) (26,42) (6,0) (10,0) (34,17) (28,40)
+       (34,15)
+
+# Brave Noctowl:
+pokemon: brave noctowl
+mapa: brave_noctowl
+inicio: (68,32)
+spawns: (21,38) (79,4) (77,2) (21,36) (79,2) (45,0) (22,34) (43,0)
+       (42,2) (23,37) (41,0) (79,0)
+
+# Brave Steelix:
+pokemon: brave steelix
+mapa: brave_steelix
+inicio: (54,19)
+spawns: (63,47) (25,12) (86,31) (23,12) (61,45) (84,33) (61,47) (25,38)
+       (41,2) (86,33) (41,0) (27,38) (29,38) (23,14) (39,0)
+
+# Brave Tyranitar:
+pokemon: brave tyranitar
+mapa: ancient_pupitar
+inicio: (8,20)
+spawns: (43,35) (38,0) (38,4) (14,42) (43,33) (41,33) (16,42) (38,2)
+       (40,2) (13,40) (12,42) (45,33)
+
+# Brave Venusaur:
+pokemon: brave venusaur
+mapa: brave_venusaur
+inicio: (55,10)
+spawns: (9,13) (79,31) (7,13) (11,13) (77,33) (77,31) (79,33) (75,33)
+       (79,35) (13,14) (9,15) (11,15)
+
+# Brute Rhydon:
+pokemon: brute rhydon
+mapa: brute_rhydon
+inicio: (32,28)
+spawns: (11,17) (54,38) (11,15) (52,40) (11,13) (44,4) (17,47) (46,4)
+       (15,45) (17,45) (9,15) (42,4) (44,6) (52,38) (50,38) (19,45)
+
+# Charged Raichu:
+pokemon: charged raichu
+mapa: charged_raichu
+inicio: (41,17)
+spawns: (27,0) (25,0) (2,23) (0,23) (72,7) (23,0) (72,5) (2,25)
+       (70,5) (72,3) (0,25) (23,2)
+
+# Dark Crobat:
+pokemon: dark crobat
+mapa: dark_crobat
+inicio: (12,14)
+spawns: (42,24) (22,31) (27,0) (44,24) (29,0) (25,0) (46,24) (22,29)
+       (22,33)
+
+# Enigmatic Girafarig:
+pokemon: enigmatic girafarig
+mapa: enigmatic_girafarig
+inicio: (11,18)
+spawns: (43,0) (35,35) (35,33) (39,0) (41,0) (4,0) (2,0) (6,0)
+       (33,35)
+
+# Enraged Typhlosion:
+pokemon: enraged typhlosion
+mapa: enraged_typhlosion
+inicio: (38,22)
+spawns: (47,0) (18,0) (12,26) (16,0) (47,2) (11,24) (14,0) (11,22)
+       (49,0)
+
+# Evil Cloyster:
+pokemon: evil cloyster
+mapa: evil_cloyster
+inicio: (16,33)
+spawns: (55,36) (1,0) (37,4) (3,0) (57,34) (33,46) (33,44) (37,6)
+       (1,2) (55,34) (31,45) (35,6)
+
+# Freezing Aurorus:
+pokemon: freezing aurorus
+mapa: heavy_piloswine
+inicio: (16,33)
+spawns: (33,46) (57,34) (33,44) (37,4) (35,6) (3,0) (1,2) (55,36)
+       (55,34) (1,0) (37,6) (31,45)
+
+# Freezing Dewgong:
+pokemon: freezing dewgong
+mapa: freezing_dewgong
+inicio: (16,33)
+spawns: (35,6) (37,4) (1,2) (55,34) (33,46) (55,36) (31,45) (57,34)
+       (1,0) (33,44) (37,6) (3,0)
+
+# Furious Ampharos:
+pokemon: furious ampharos
+mapa: furious_ampharos
+inicio: (41,17)
+spawns: (23,2) (2,23) (23,0) (0,25) (72,7) (27,0) (72,5) (70,5)
+       (2,25) (25,0) (0,23) (72,3)
+
+# Furious Gyarados:
+pokemon: furious gyarados
+mapa: furious_gyarados
+inicio: (26,9)
+spawns: (60,2) (59,0) (0,33) (52,26) (47,15) (20,27) (49,16) (49,14)
+       (19,29) (2,34) (61,0) (0,35) (50,28) (21,29) (50,26)
+
+# Furious Magmar:
+pokemon: furious magmar
+mapa: furious_magmar
+inicio: (56,15)
+spawns: (37,38) (28,23) (30,23) (60,0) (30,21) (39,38) (58,2) (38,36)
+       (58,0)
+
+# Furious Pidgeot:
+pokemon: furious pidgeot
+mapa: furious_pidgeot
+inicio: (68,32)
+spawns: (42,2) (43,0) (22,34) (21,36) (79,4) (77,2) (79,0) (45,0)
+       (79,2) (21,38) (23,37) (41,0)
+
+# Furious Sandslash:
+pokemon: furious sandslash
+mapa: furious_sandslash
+inicio: (35,23)
+spawns: (59,15) (18,1) (22,0) (0,24) (2,26) (0,26) (0,28) (57,17)
+       (20,2) (20,0) (57,15) (58,13)
+
+# Furious Scizor:
+pokemon: furious scizor
+mapa: furious_scyther
+inicio: (34,27)
+spawns: (53,33) (63,16) (0,35) (25,4) (53,35) (44,2) (0,33) (55,35)
+       (23,4) (65,14) (2,35) (45,0) (65,16) (43,0) (23,6)
+
+# Furious Scyther:
+pokemon: furious scyther
+mapa: furious_scyther
+inicio: (34,27)
+spawns: (53,33) (44,2) (0,33) (55,35) (53,35) (65,14) (63,16) (43,0)
+       (2,35) (23,4) (23,6) (65,16) (0,35) (45,0) (25,4)
+
+# Furious Skarmory:
+pokemon: furious skarmory
+mapa: furious_skarmory
+inicio: (68,32)
+spawns: (79,2) (45,0) (79,4) (43,0) (79,0) (21,38) (22,34) (41,0)
+       (42,2) (21,36) (23,37) (77,2)
+
+# Furious Whimsicott:
+pokemon: furious whimsicott
+mapa: brave_clefable
+inicio: (37,38)
+spawns: (44,7) (5,30) (46,7) (23,28) (3,30) (23,32) (46,5) (5,28)
+       (23,30)
+
+# Furious Wigglytuff:
+pokemon: furious wigglytuff
+mapa: furious_wigglytuff
+inicio: (37,38)
+spawns: (44,7) (23,32) (23,30) (5,30) (23,28) (5,28) (3,30) (46,5)
+       (46,7)
+
+# Hard Golem:
+pokemon: hard golem
+mapa: hard_golem
+inicio: (53,8)
+spawns: (52,32) (50,32) (1,1) (48,31) (3,1) (5,2) (3,3) (50,34)
+       (1,3) (50,30)
+
+# Heavy Piloswine:
+pokemon: heavy piloswine
+mapa: heavy_piloswine
+inicio: (16,33)
+spawns: (55,36) (31,45) (55,34) (35,6) (1,0) (3,0) (57,34) (1,2)
+       (37,4) (37,6) (33,44) (33,46)
+
+# Magma Magcargo:
+pokemon: magma magcargo
+mapa: furious_magmar
+inicio: (56,15)
+spawns: (30,23) (39,38) (30,21) (60,0) (58,2) (28,23) (38,36) (58,0)
+       (37,38)
+
+# Magnetic Electabuzz:
+pokemon: magnetic electabuzz
+mapa: magnetic_electabuzz
+inicio: (41,17)
+spawns: (0,25) (72,5) (72,7) (23,2) (2,23) (72,3) (23,0) (2,25)
+       (27,0) (70,5) (0,23) (25,0)
+
+# Milch-Miltank:
+pokemon: milch-miltank
+mapa: milch_miltank
+inicio: (21,14)
+spawns: (42,32) (43,0) (44,32) (41,0) (63,13) (43,2) (65,15) (44,30)
+       (65,13)
+
+# Psy Exeggutor:
+pokemon: psy exeggutor
+mapa: ancient_meganium
+inicio: (32,9)
+spawns: (57,24) (2,12) (0,9) (55,22) (2,10) (57,22) (59,7) (0,11)
+       (59,20) (59,22) (61,6) (61,8) (65,6) (63,6) (0,13)
+
+# Psy Jynx:
+pokemon: psy jynx
+mapa: psy_jynx
+inicio: (16,33)
+spawns: (33,44) (33,46) (55,36) (35,6) (37,6) (3,0) (55,34) (1,2)
+       (37,4) (31,45) (1,0) (57,34)
+
+# Roll Donphan:
+pokemon: roll donphan
+mapa: roll_donphan
+inicio: (35,23)
+spawns: (2,26) (18,1) (57,15) (22,0) (58,13) (0,26) (20,0) (0,24)
+       (20,2) (59,15) (0,28) (57,17)
+
+# Taekwondo Hitmonchan:
+pokemon: taekwondo hitmonchan
+mapa: taekwondo_hitmonchan
+inicio: (66,8)
+spawns: (65,38) (23,4) (21,6) (77,21) (79,21) (45,0) (79,23) (69,38)
+       (47,0) (23,6) (43,0) (67,38)
+
+# Taekwondo Hitmonlee:
+pokemon: taekwondo hitmonlee
+mapa: taekwondo_hitmonlee
+inicio: (66,8)
+spawns: (43,0) (79,23) (79,21) (77,21) (65,38) (23,6) (45,0) (67,38)
+       (69,38) (47,0) (21,6) (23,4)
+
+# Taekwondo Hitmontop:
+pokemon: taekwondo hitmontop
+mapa: taekwondo_hitmontop
+inicio: (61,28)
+spawns: (50,11) (33,3) (79,29) (77,31) (50,13) (35,1) (79,31) (48,13)
+       (35,3)
+
+# Toxic Toxicroak:
+pokemon: toxic toxicroak
+mapa: brave_nidoqueen
+inicio: (56,9)
+spawns: (6,0) (34,15) (32,15) (8,0) (10,0) (26,42) (28,40) (34,17)
+       (28,42)
+
+
+# Tribal Feraligatr:
+pokemon: tribal feraligatr
+mapa: tribal_feraligatr
+inicio: (17,12)
+spawns: (39,0) (39,24) (2,0) (37,24) (0,26) (2,25) (41,0) (0,24)
+       (0,2) (0,0) (37,26) (37,0)
+
+# Trickmaster Gengar:
+pokemon: trickmaster gengar
+mapa: trickmaster_gengar
+inicio: (58,38)
+spawns: (57,5) (25,31) (27,31) (55,5) (57,3) (27,29) (77,17) (77,19)
+       (75,19)
+
+# War Heracross:
+pokemon: war heracross
+mapa: war_heracross
+inicio: (56,10)
+spawns: (36,3) (46,31) (63,29) (62,27) (36,5) (34,3) (46,29) (48,29)
+       (64,27)
+
+# War Scrafty:
+pokemon: war scrafty
+mapa: taekwondo_hitmonchan
+inicio: (66,8)
+spawns: (45,0) (79,21) (23,6) (47,0) (67,38) (23,4) (65,38) (21,6)
+       (77,21) (43,0) (69,38) (79,23)
+
+
+
+
+
+##################################################################################################
+# hOENN
+###################################################################################################
+
+# Anorith:
+pokemon: anorith
+mapa: gerado_pedra_04-cf93b893
+inicio: (33,20)
+spawns: (9,2) (54,3) (9,0) (56,4) (51,34) (37,2) (11,30) (39,2)
+       (11,2) (11,32) (56,2) (52,32) (53,34) (13,32) (39,0)
+
+# Aron:
+pokemon: aron
+mapa: gerado_aco_08-b4bc3fd5
+inicio: (46,10)
+spawns: (18,1) (18,3) (26,25) (54,29) (26,27) (24,27) (53,31) (16,1)
+       (56,30)
+
+# Azurill:
+pokemon: azurill
+mapa: gerado_normal_03-8cf5afcf
+inicio: (32,14)
+spawns: (59,17) (13,3) (46,2) (15,29) (13,1) (44,0) (57,19) (15,1)
+       (15,27) (13,29) (59,19) (44,2)
+
+# Bagon:
+pokemon: bagon
+mapa: gerado_dragao_14-e432f7be
+inicio: (29,19)
+spawns: (14,2) (57,23) (12,4) (44,2) (59,21) (12,2) (59,23) (44,0)
+       (46,0)
+
+# Baltoy:
+pokemon: baltoy
+mapa: gerado_terra_12-0440c3c3
+inicio: (47,22)
+spawns: (55,0) (53,0) (9,2) (20,30) (22,30) (7,2) (20,28) (55,2)
+       (7,4)
+
+# Barboach:
+pokemon: barboach
+mapa: spoink
+inicio: (26,16)
+spawns: (60,0) (1,29) (53,29) (64,2) (55,29) (62,0) (5,29) (64,0)
+       (3,29) (4,27) (55,27) (54,31)
+
+# Beldum:
+pokemon: beldum
+mapa: gerado_aco_09-884ea843
+inicio: (28,24)
+spawns: (58,33) (47,2) (56,31) (45,4) (13,0) (47,4) (58,31) (13,2)
+       (15,1)
+
+# Cacnea:
+pokemon: cacnea
+mapa: gerado_planta_08-62c02d53
+inicio: (29,13)
+spawns: (16,28) (50,2) (11,3) (48,2) (46,2) (44,28) (13,1) (14,28)
+       (44,26) (12,28) (11,1) (42,28)
+
+# Carvanha:
+pokemon: carvanha
+mapa: gerado_agua_01-54489f9d
+inicio: (15,19)
+spawns: (44,28) (44,30) (38,4) (40,2) (3,6) (42,30) (38,2) (3,4)
+       (5,5)
+
+# Cascoon:
+pokemon: cascoon
+mapa: caterpie
+inicio: (7,23)
+spawns: (25,29) (50,26) (51,28) (30,0) (25,31) (52,26) (24,33) (30,2)
+       (28,0)
+
+# Clamperl:
+pokemon: clamperl
+mapa: chinchou
+inicio: (29,20)
+spawns: (53,17) (73,27) (75,27) (77,27) (24,42) (54,19) (24,38) (26,42)
+       (75,29) (25,40) (53,15) (52,19)
+
+# Corphish:
+pokemon: corphish
+mapa: gerado_agua_28-61646812
+inicio: (20,22)
+spawns: (39,29) (37,9) (35,9) (37,7) (0,27) (0,29) (41,29) (12,3)
+       (14,2) (14,4) (2,29) (43,29)
+
+# Duskull:
+pokemon: duskull
+mapa: gerado_fantasma_13-46551633
+inicio: (12,11)
+spawns: (7,32) (33,23) (34,2) (31,23) (5,32) (32,0) (34,0) (5,30)
+       (33,21)
+
+# Electrike:
+pokemon: electrike
+mapa: mareep
+inicio: (44,15)
+spawns: (63,34) (63,32) (17,32) (16,34) (18,34) (3,0) (20,35) (65,34)
+       (61,34) (5,0) (5,2) (7,0)
+
+# Feebas:
+pokemon: feebas
+mapa: gerado_agua_21-f428e88d
+inicio: (47,21)
+spawns: (8,27) (22,1) (57,2) (24,1) (10,27) (55,2) (59,2) (8,29)
+       (20,1)
+
+# Gulpin:
+pokemon: gulpin
+mapa: gerado_veneno_11-f8ec8a18
+inicio: (29,25)
+spawns: (59,30) (4,3) (4,1) (22,2) (58,28) (2,31) (53,5) (53,3)
+       (20,0) (22,0) (3,29) (5,30) (2,1) (51,3) (57,30)
+
+# Lileep:
+pokemon: lileep
+mapa: gerado_pedra_07-bca5fb3e
+inicio: (25,20)
+spawns: (44,3) (11,0) (55,22) (9,0) (11,2) (53,24) (42,3) (42,5)
+       (55,24)
+
+# Lotad:
+pokemon: lotad
+mapa: gerado_agua_12-c51f23c0
+inicio: (25,23)
+spawns: (37,1) (5,2) (3,4) (11,33) (3,2) (1,16) (1,18) (3,17)
+       (55,31) (11,31) (55,29) (39,2) (37,3) (13,31) (53,31)
+
+# Luvdisc:
+pokemon: luvdisc
+mapa: dewgong
+inicio: (52,14)
+spawns: (50,40) (18,28) (4,14) (27,6) (25,6) (16,26) (49,42) (27,8)
+       (51,42) (18,26) (4,16) (6,14)
+
+# Meditite:
+pokemon: meditite
+mapa: gerado_lutador_14-67d1113d
+inicio: (51,13)
+spawns: (24,23) (51,34) (22,23) (24,3) (26,5) (49,34) (51,32) (26,3)
+       (24,21)
+
+# Mudkip:
+pokemon: mudkip
+mapa: gerado_agua_18-9cba177e
+inicio: (37,18)
+spawns: (9,2) (54,3) (11,0) (14,33) (56,3) (12,34) (9,0) (12,32)
+       (57,1) (55,5) (7,1) (10,34)
+
+# Nincada:
+pokemon: nincada
+mapa: scizor
+inicio: (57,24)
+spawns: (45,14) (26,17) (27,31) (64,2) (62,1) (34,1) (43,14) (29,32)
+       (64,0) (28,17) (38,1) (27,33) (24,17) (36,1) (44,16)
+
+# Nosepass:
+pokemon: nosepass
+mapa: gerado_pedra_14-9a2761ba
+inicio: (26,12)
+spawns: (6,31) (58,23) (6,0) (48,3) (8,33) (50,1) (57,21) (48,1)
+       (59,21) (6,2) (6,33) (8,0)
+
+# Numel:
+pokemon: numel
+mapa: magby
+inicio: (56,10)
+spawns: (38,33) (69,40) (67,38) (38,29) (69,38) (15,4) (15,8) (36,30)
+       (15,6) (17,5) (67,40) (38,31)
+
+# Poochyena:
+pokemon: poochyena
+mapa: gerado_sombrio_14-74f81b53
+inicio: (19,10)
+spawns: (57,16) (59,16) (59,14) (36,30) (0,32) (34,30) (36,28) (0,30)
+       (2,31)
+
+# Ralts:
+pokemon: ralts
+mapa: gerado_psiquico_14-89b95b47
+inicio: (33,19)
+spawns: (52,0) (13,6) (5,23) (17,5) (48,2) (7,20) (5,19) (15,5)
+       (50,2) (5,21) (50,0) (16,7)
+
+# Seedot:
+pokemon: seedot
+mapa: gerado_planta_16-2ace097e
+inicio: (42,16)
+spawns: (18,1) (57,0) (14,1) (19,30) (19,34) (59,0) (19,32) (21,34)
+       (16,3) (16,1) (57,2) (59,2)
+
+# Shedinja:
+pokemon: shedinja
+mapa: gerado_inseto_03-6ef90d13
+inicio: (41,12)
+spawns: (56,30) (22,29) (22,31) (56,28) (56,26) (10,4) (8,4) (24,31)
+       (10,6)
+
+# Shroomish:
+pokemon: shroomish
+mapa: seedot
+inicio: (33,14)
+spawns: (55,38) (52,22) (67,0) (51,20) (0,9) (69,0) (0,11) (57,40)
+       (57,38) (49,21) (16,1) (67,2) (15,3) (2,11) (14,1)
+
+# Shuppet:
+pokemon: shuppet
+mapa: gerado_fantasma_09-8be0c57c
+inicio: (30,21)
+spawns: (16,4) (55,27) (45,5) (14,3) (1,23) (53,29) (3,23) (45,3)
+       (16,2) (55,29) (47,3) (1,21)
+
+# Skitty:
+pokemon: skitty
+mapa: gerado_normal_01-035055b0
+inicio: (30,19)
+spawns: (40,2) (7,23) (40,0) (51,25) (15,3) (15,5) (13,5) (5,25)
+       (42,0) (7,25) (53,23) (53,25)
+
+# Slakoth:
+pokemon: slakoth
+mapa: igglybuff
+inicio: (28,7)
+spawns: (44,30) (62,0) (46,30) (40,30) (56,0) (42,30) (60,2) (45,32)
+       (58,0) (60,0)
+
+# Snorunt:
+pokemon: snorunt
+mapa: gerado_gelo_09-76881769
+inicio: (32,14)
+spawns: (52,3) (14,27) (17,0) (52,5) (54,2) (12,26) (46,31) (15,0)
+       (14,25) (46,29) (15,2) (44,30)
+
+# Spheal:
+pokemon: spheal
+mapa: corsola
+inicio: (67,11)
+spawns: (79,41) (30,12) (42,34) (79,39) (77,39) (40,34) (30,14) (77,41)
+       (28,12) (40,36) (38,34) (28,10)
+
+# Spinda:
+pokemon: spinda
+mapa: teddiursa
+inicio: (12,17)
+spawns: (44,3) (25,7) (37,38) (39,40) (39,38) (26,5) (18,40) (42,1)
+       (16,39) (15,37) (27,7) (44,1)
+
+# Spoink:
+pokemon: spoink
+mapa: kadabra
+inicio: (48,10)
+spawns: (15,32) (32,12) (15,34) (0,4) (13,34) (34,12) (0,6) (34,10)
+       (2,6)
+
+# Surskit:
+pokemon: surskit
+mapa: shuckle
+inicio: (10,20)
+spawns: (33,0) (35,0) (61,9) (65,37) (62,7) (65,35) (63,10) (63,35)
+       (35,2)
+
+# Swablu:
+pokemon: swablu
+mapa: enigmatic_girafarig
+inicio: (11,18)
+spawns: (4,0) (39,0) (35,33) (2,0) (6,0) (43,0) (35,35) (33,35)
+       (41,0)
+
+# Taillow:
+pokemon: taillow
+mapa: gerado_normal_02-d0fee253
+inicio: (14,23)
+spawns: (56,28) (42,4) (23,2) (44,4) (22,0) (58,28) (58,26) (24,0)
+       (44,6)
+
+# Torchic:
+pokemon: torchic
+mapa: gerado_fogo_03-ef3a79a8
+inicio: (14,11)
+spawns: (2,32) (54,4) (39,32) (1,34) (39,30) (52,2) (56,2) (5,34)
+       (41,34) (3,34) (39,34) (54,2)
+
+# Trapinch:
+pokemon: trapinch
+mapa: gerado_terra_05-f0260a9f
+inicio: (17,18)
+spawns: (9,3) (46,31) (42,2) (5,3) (40,2) (44,29) (7,3) (44,2)
+       (44,31)
+
+# Treecko:
+pokemon: treecko
+mapa: tangela
+inicio: (62,14)
+spawns: (44,2) (44,0) (42,21) (80,0) (78,0) (78,27) (78,29) (38,20)
+       (42,0) (40,20) (76,28) (80,2)
+
+# Wailmer:
+pokemon: wailmer
+mapa: wooper
+inicio: (60,27)
+spawns: (15,27) (74,6) (32,16) (74,4) (48,0) (46,0) (72,6) (31,18)
+       (33,18) (17,27) (50,0) (17,29)
+
+# Whismur:
+pokemon: whismur
+mapa: lickitung
+inicio: (40,27)
+spawns: (2,33) (60,3) (23,1) (0,33) (62,3) (0,31) (58,3) (21,0)
+       (20,2) (0,29) (19,0) (60,1)
+
+# Wingull:
+pokemon: wingull
+mapa: gerado_agua_27-639a57ff
+inicio: (21,9)
+spawns: (13,21) (41,3) (11,21) (39,3) (5,3) (3,3) (1,3) (9,21)
+       (37,3)
+
+# Wurmple:
+pokemon: wurmple
+mapa: venonat
+inicio: (9,19)
+spawns: (21,0) (23,0) (34,28) (0,5) (2,4) (0,3) (32,28) (34,26)
+       (25,0)
+
+# Wynaut:
+pokemon: wynaut
+mapa: gerado_psiquico_17-8be5fd07
+inicio: (31,22)
+spawns: (16,1) (41,0) (20,1) (4,25) (45,0) (2,25) (18,1) (2,23)
+       (43,0)
+
+# Zigzagoon:
+pokemon: zigzagoon
+mapa: gerado_normal_11-c2c70c3f
+inicio: (33,13)
+spawns: (58,24) (59,7) (19,34) (59,9) (19,32) (8,2) (57,22) (21,34)
+       (56,24) (57,7) (6,2) (8,4)
+
+# Castform:
+pokemon: castform
+mapa: gerado_normal_21-7622fae9
+inicio: (19,18)
+spawns: (29,2) (51,2) (33,1) (55,2) (39,23) (39,25) (53,2) (31,1)
+       (39,21)
+
+# Gorebyss:
+pokemon: gorebyss
+mapa: poliwrath
+inicio: (40,26)
+spawns: (56,28) (44,6) (7,10) (22,18) (3,11) (54,30) (56,30) (23,14)
+       (55,32) (6,8) (20,16) (22,16) (42,7) (5,10) (43,3) (42,5)
+
+# Illumise:
+pokemon: illumise
+mapa: beedrill
+inicio: (25,14)
+spawns: (49,2) (51,2) (45,28) (5,32) (38,21) (2,11) (40,21) (6,30)
+       (41,23) (2,9) (43,28) (45,26) (52,4) (4,8) (7,32)
+
+# Kecleon:
+pokemon: kecleon
+mapa: gerado_normal_30-927e5dae
+inicio: (14,9)
+spawns: (4,26) (2,26) (2,28) (50,3) (52,5) (24,17) (52,3) (22,19)
+       (24,19)
+
+# Lunatone:
+pokemon: lunatone
+mapa: gerado_pedra_08-b79aa275
+inicio: (28,18)
+spawns: (59,24) (13,1) (13,3) (45,0) (58,26) (6,33) (47,2) (15,2)
+       (47,0) (8,33) (57,24) (7,31)
+
+# Makuhita:
+pokemon: makuhita
+mapa: gerado_lutador_13-009cf9d6
+inicio: (28,14)
+spawns: (46,4) (5,5) (49,23) (48,10) (13,27) (50,11) (46,2) (50,9)
+       (13,29) (5,9) (11,29) (47,23) (49,21) (48,2) (5,7)
+
+# Minun:
+pokemon: minun
+mapa: gerado_eletrico_16-898a5a42
+inicio: (18,22)
+spawns: (38,1) (34,1) (1,0) (52,23) (36,1) (2,4) (1,2) (54,23)
+       (54,21)
+
+# Plusle:
+pokemon: plusle
+mapa: gerado_eletrico_01-32860fbc
+inicio: (35,22)
+spawns: (14,34) (5,2) (54,0) (12,32) (12,34) (7,0) (14,32) (57,2)
+       (56,0) (5,0) (3,0) (58,0)
+
+# Relicanth:
+pokemon: relicanth
+mapa: gerado_agua_31-3624f3e0
+inicio: (20,13)
+spawns: (2,29) (52,22) (57,8) (52,24) (54,22) (56,6) (58,6) (3,31)
+       (1,31) (50,23) (5,31) (58,4)
+
+# Solrock:
+pokemon: solrock
+mapa: gerado_pedra_09-8467b0d8
+inicio: (25,18)
+spawns: (48,32) (52,7) (6,4) (46,31) (7,33) (7,31) (54,8) (9,33)
+       (48,30) (4,4) (54,6) (4,6)
+
+# Volbeat:
+pokemon: volbeat
+mapa: gerado_inseto_13-0c88da9b
+inicio: (26,15)
+spawns: (40,30) (45,31) (40,28) (57,5) (47,27) (55,3) (41,26) (46,29)
+       (7,1) (4,29) (5,31) (5,1) (57,3) (3,31) (3,2)
+
+# Absol:
+pokemon: absol
+mapa: gerado_sombrio_11-3ac77bd1
+inicio: (41,21)
+spawns: (16,3) (14,3) (53,4) (55,4) (13,32) (15,34) (13,34) (55,6)
+       (12,3)
+
+# Mawile:
+pokemon: mawile
+mapa: gerado_aco_10-7bed8505
+inicio: (16,9)
+spawns: (40,31) (38,31) (39,23) (52,4) (50,1) (42,31) (39,25) (37,25)
+       (50,3)
+
+# Sableye:
+pokemon: sableye
+mapa: gerado_sombrio_06-dc8e6040
+inicio: (26,13)
+spawns: (11,34) (56,32) (9,34) (56,34) (58,34) (54,34) (13,33) (52,0)
+       (56,2) (11,32) (56,0) (54,0)
+
+# Seviper:
+pokemon: seviper
+mapa: nidoking
+inicio: (13,28)
+spawns: (8,2) (23,3) (6,2) (38,34) (36,34) (21,3) (40,34) (4,2)
+       (21,5)
+
+# Torkoal:
+pokemon: torkoal
+mapa: gerado_fogo_01-6480b668
+inicio: (15,19)
+spawns: (3,34) (4,32) (42,4) (5,34) (40,2) (42,2) (36,22) (36,24)
+       (38,24)
+
+# Tropius:
+pokemon: tropius
+mapa: weepinbell
+inicio: (21,24)
+spawns: (52,17) (39,0) (50,17) (2,5) (37,2) (52,15) (37,0) (2,3)
+       (4,3)
+
+# Vigoroth:
+pokemon: vigoroth
+mapa: gerado_normal_27-64c60511
+inicio: (13,10)
+spawns: (54,3) (37,30) (35,30) (22,32) (22,34) (54,1) (56,1) (33,30)
+       (24,34)
+
+# Zangoose:
+pokemon: zangoose
+mapa: tauros
+inicio: (32,25)
+spawns: (41,8) (9,2) (13,41) (11,2) (11,41) (7,2) (43,8) (51,43)
+       (44,6) (12,43) (10,43) (49,42) (42,5) (47,42) (48,40) (9,0)
+
+# Combusken:
+pokemon: combusken
+mapa: charmander
+inicio: (19,13)
+spawns: (37,20) (41,20) (1,11) (0,22) (1,7) (0,24) (1,9) (2,26)
+       (39,19) (0,26) (39,21) (3,9)
+
+# Dusclops:
+pokemon: dusclops
+mapa: haunter
+inicio: (33,13)
+spawns: (28,34) (56,19) (9,2) (60,19) (30,38) (58,21) (54,19) (9,4)
+       (7,4) (58,19) (9,6) (30,36) (28,36) (28,38) (7,2)
+
+# Grovyle:
+pokemon: grovyle
+mapa: gerado_planta_19-e435d855
+inicio: (34,18)
+spawns: (14,32) (22,6) (4,10) (52,0) (54,0) (55,34) (2,10) (54,2)
+       (2,8) (57,34) (14,34) (16,34) (57,32) (20,6) (18,6)
+
+# Kirlia:
+pokemon: kirlia
+mapa: natu
+inicio: (16,11)
+spawns: (0,40) (2,42) (45,39) (0,42) (41,39) (0,38) (62,0) (58,0)
+       (43,39) (60,2) (60,0) (43,37)
+
+# Lairon:
+pokemon: lairon
+mapa: gerado_aco_14-b318a6d7
+inicio: (24,14)
+spawns: (44,28) (46,2) (43,21) (46,28) (48,2) (43,25) (3,27) (42,28)
+       (43,23) (3,23) (3,25) (44,2)
+
+# Linoone:
+pokemon: linoone
+mapa: snorlax
+inicio: (21,20)
+spawns: (33,35) (35,33) (35,35) (45,17) (47,17) (10,2) (44,19) (3,30)
+       (2,32) (8,0) (1,30) (8,2)
+
+# Lombre:
+pokemon: lombre
+mapa: gerado_agua_24-51d4fa68
+inicio: (26,16)
+spawns: (43,20) (43,22) (46,5) (5,3) (9,2) (46,3) (7,2) (41,21)
+       (45,20) (7,4) (44,3) (48,3)
+
+# Loudred:
+pokemon: loudred
+mapa: gerado_normal_25-fe738f3c
+inicio: (25,14)
+spawns: (4,2) (4,29) (49,2) (2,31) (2,2) (57,27) (0,1) (47,2)
+       (51,2) (49,4) (57,29) (55,29) (6,30) (4,31) (0,3) (57,31)
+
+# Marshtomp:
+pokemon: marshtomp
+mapa: gerado_agua_02-e9576389
+inicio: (38,9)
+spawns: (56,23) (13,18) (15,18) (11,4) (11,2) (54,23) (9,2) (11,18)
+       (13,4) (58,25) (13,16) (58,23)
+
+# Metang:
+pokemon: metang
+mapa: brave_steelix
+inicio: (54,19)
+spawns: (25,12) (41,0) (23,14) (25,38) (39,0) (23,12) (86,31) (63,47)
+       (84,33) (61,47) (61,45) (41,2) (86,33) (27,38) (29,38)
+
+# Nuzleaf:
+pokemon: nuzleaf
+mapa: gerado_planta_17-411d5487
+inicio: (25,21)
+spawns: (57,23) (45,3) (43,3) (57,25) (6,2) (10,2) (43,5) (55,25)
+       (8,2)
+
+# Roselia:
+pokemon: roselia
+mapa: bayleef
+inicio: (32,14)
+spawns: (2,20) (6,23) (45,38) (44,36) (46,36) (47,38) (2,22) (4,22)
+       (42,37) (4,24)
+
+# Sealeo:
+pokemon: sealeo
+mapa: cloyster
+inicio: (60,21)
+spawns: (29,29) (29,31) (43,36) (27,29) (34,0) (43,38) (45,39) (34,2)
+       (32,2)
+
+# Silcoon:
+pokemon: silcoon
+mapa: gerado_inseto_14-7092fe0b
+inicio: (25,12)
+spawns: (43,0) (6,4) (10,24) (40,17) (4,3) (40,15) (41,0) (13,25)
+       (11,26) (43,2) (4,5) (38,16)
+
+# Vibrava:
+pokemon: vibrava
+mapa: gerado_terra_01-6182b547
+inicio: (29,15)
+spawns: (48,2) (52,2) (10,2) (2,20) (15,32) (6,2) (8,2) (47,26)
+       (0,18) (50,2) (43,28) (45,27) (17,30) (0,20) (17,32)
+
+# Altaria:
+pokemon: altaria
+mapa: dragonair
+inicio: (36,17)
+spawns: (16,39) (16,22) (46,25) (16,41) (41,3) (12,22) (38,36) (14,22)
+       (39,3) (46,21) (38,38) (46,23) (14,41) (36,37) (39,1)
+
+# Armaldo:
+pokemon: armaldo
+mapa: gerado_pedra_05-fb35a0b2
+inicio: (19,19)
+spawns: (46,3) (48,3) (56,25) (54,25) (2,3) (46,1) (0,3) (1,5)
+       (56,27)
+
+# Banette:
+pokemon: banette
+mapa: gengar
+inicio: (12,10)
+spawns: (50,28) (46,28) (47,30) (23,38) (38,0) (48,28) (21,38) (21,36)
+       (19,38) (36,2) (36,0) (38,2)
+
+# Breloom:
+pokemon: breloom
+mapa: gerado_planta_12-30d49e72
+inicio: (30,17)
+spawns: (49,2) (55,30) (47,1) (9,0) (0,21) (7,0) (0,19) (59,30)
+       (12,32) (10,30) (49,0) (57,30) (2,19) (10,32) (7,2)
+
+# Cacturne:
+pokemon: cacturne
+mapa: gerado_planta_14-66ca4698
+inicio: (28,19)
+spawns: (43,4) (58,19) (0,25) (43,2) (58,21) (13,2) (2,23) (15,3)
+       (13,4) (2,25) (41,2) (56,19)
+
+# Camerupt:
+pokemon: camerupt
+mapa: gerado_fogo_15-25d4ad08
+inicio: (37,18)
+spawns: (16,23) (6,3) (59,31) (56,5) (59,29) (56,3) (8,1) (8,3)
+       (16,25) (57,31) (18,24) (54,4)
+
+# Castform Rainy:
+pokemon: castform rainy
+mapa: gerado_agua_23-703674ed
+inicio: (43,15)
+spawns: (16,9) (2,3) (3,32) (3,30) (0,1) (0,3) (5,32) (57,34)
+       (56,32) (54,31) (14,8) (14,10)
+
+# Castform Snowy:
+pokemon: castform snowy
+mapa: gerado_gelo_05-0300da98
+inicio: (36,22)
+spawns: (57,30) (14,1) (55,31) (1,27) (0,29) (10,1) (57,32) (53,1)
+       (2,30) (51,2) (51,0) (12,1)
+
+# Castform Sunny:
+pokemon: castform sunny
+mapa: gerado_fogo_19-e38d6d8b
+inicio: (19,15)
+spawns: (7,2) (39,2) (36,27) (38,27) (40,27) (9,0) (3,30) (3,32)
+       (7,0) (35,3) (37,2) (5,30)
+
+# Chimecho:
+pokemon: chimecho
+mapa: ancient_xatu
+inicio: (63,19)
+spawns: (57,0) (33,35) (55,2) (71,39) (55,0) (69,39) (37,35) (35,35)
+       (71,37)
+
+# Claydol:
+pokemon: claydol
+mapa: gerado_terra_04-d7eab9fa
+inicio: (28,15)
+spawns: (5,4) (3,6) (5,8) (12,31) (47,0) (5,6) (49,0) (45,0)
+       (10,31) (14,31) (12,29) (45,2)
+
+# Cradily:
+pokemon: cradily
+mapa: gerado_pedra_06-c384da4f
+inicio: (21,20)
+spawns: (43,30) (43,28) (5,2) (41,30) (5,4) (45,5) (47,5) (7,2)
+       (45,3)
+
+# Crawdaunt:
+pokemon: crawdaunt
+mapa: gerado_agua_15-fa6761a3
+inicio: (18,18)
+spawns: (2,4) (35,1) (37,1) (54,16) (39,1) (2,6) (54,18) (52,18)
+       (4,4)
+
+# Delcatty:
+pokemon: delcatty
+mapa: gerado_normal_04-6a0a356e
+inicio: (27,23)
+spawns: (7,29) (6,5) (8,3) (47,4) (2,30) (46,2) (9,30) (58,30)
+       (6,3) (0,30) (0,28) (9,32) (48,2) (58,28) (56,30)
+
+# Dustox:
+pokemon: dustox
+mapa: weedle
+inicio: (29,23)
+spawns: (10,18) (18,2) (49,14) (18,0) (49,12) (8,18) (8,16) (51,13)
+       (20,1)
+
+# Glalie:
+pokemon: glalie
+mapa: gerado_gelo_08-2758e67f
+inicio: (19,19)
+spawns: (2,31) (5,2) (40,32) (4,4) (0,31) (42,30) (46,3) (1,29)
+       (42,32) (45,1) (5,0) (47,1)
+
+# Grumpig:
+pokemon: grumpig
+mapa: wobbuffet
+inicio: (55,17)
+spawns: (29,0) (25,0) (31,28) (63,0) (65,35) (63,35) (65,2) (31,26)
+       (65,33) (29,28) (65,0) (27,0)
+
+# Hariyama:
+pokemon: hariyama
+mapa: gerado_lutador_06-2033170b
+inicio: (26,10)
+spawns: (1,2) (3,5) (3,3) (22,24) (53,4) (20,26) (55,5) (18,24)
+       (57,3) (20,24) (55,3) (1,4)
+
+# Huntail:
+pokemon: huntail
+mapa: kingler
+inicio: (25,24)
+spawns: (54,29) (43,6) (15,0) (13,0) (11,0) (41,6) (43,4) (52,31)
+       (54,31)
+
+# Manectric:
+pokemon: manectric
+mapa: gerado_eletrico_04-3adbc6d3
+inicio: (40,16)
+spawns: (57,34) (59,34) (22,33) (10,6) (12,6) (55,34) (23,31) (14,6)
+       (24,33)
+
+# Masquerain:
+pokemon: masquerain
+mapa: gerado_inseto_12-c74fb6c4
+inicio: (10,10)
+spawns: (3,29) (24,30) (26,29) (1,31) (24,28) (3,31) (38,6) (36,6)
+       (38,4)
+
+# Medicham:
+pokemon: medicham
+mapa: gerado_lutador_10-e6e2a20b
+inicio: (41,13)
+spawns: (19,2) (23,28) (21,28) (55,30) (55,32) (19,0) (17,2) (23,26)
+       (53,32)
+
+# Mightyena:
+pokemon: mightyena
+mapa: gerado_sombrio_05-33aacafa
+inicio: (13,19)
+spawns: (37,3) (43,16) (30,34) (41,16) (35,3) (33,3) (43,14) (30,32)
+       (28,34)
+
+# Milotic:
+pokemon: milotic
+mapa: squirtle
+inicio: (20,18)
+spawns: (2,0) (40,32) (49,3) (2,31) (0,0) (0,2) (42,32) (51,3)
+       (47,3) (0,31) (42,30) (0,29)
+
+# Ninjask:
+pokemon: ninjask
+mapa: gerado_inseto_04-bc08d04a
+inicio: (21,24)
+spawns: (5,5) (54,31) (5,3) (1,30) (3,30) (44,3) (1,32) (45,1)
+       (55,29) (7,4) (56,31) (42,4)
+
+# Pelipper:
+pokemon: pelipper
+mapa: wartortle
+inicio: (17,16)
+spawns: (3,26) (37,0) (48,27) (1,26) (39,2) (3,28) (39,0) (41,1)
+       (50,27) (49,25) (52,27) (1,28)
+
+# Sharpedo:
+pokemon: sharpedo
+mapa: gerado_agua_25-5285e12e
+inicio: (23,20)
+spawns: (38,1) (5,2) (4,30) (58,21) (40,1) (3,32) (7,2) (54,21)
+       (56,21) (5,32) (42,1) (5,4)
+
+# Shelgon:
+pokemon: shelgon
+mapa: gerado_dragao_04-ab736b68
+inicio: (17,19)
+spawns: (38,34) (40,6) (40,4) (42,6) (3,4) (2,2) (36,34) (36,32)
+       (4,2)
+
+# Slaking:
+pokemon: slaking
+mapa: gerado_normal_06-2f387635
+inicio: (19,17)
+spawns: (2,10) (5,34) (53,5) (42,32) (57,5) (55,5) (0,8) (42,34)
+       (0,10) (40,34) (5,32) (7,34)
+
+# Swalot:
+pokemon: swalot
+mapa: gerado_veneno_09-2807e16b
+inicio: (24,11)
+spawns: (7,25) (47,1) (5,25) (2,0) (9,25) (45,3) (37,27) (35,29)
+       (4,2) (2,2) (45,1) (37,29)
+
+# Swellow:
+pokemon: swellow
+mapa: gerado_normal_09-19f21743
+inicio: (15,18)
+spawns: (38,26) (32,2) (32,4) (2,0) (0,0) (4,0) (36,26) (30,2)
+       (36,28)
+
+# Wailord:
+pokemon: wailord
+mapa: quagsire
+inicio: (46,21)
+spawns: (23,3) (70,36) (64,0) (77,21) (68,36) (23,41) (25,39) (21,5)
+       (79,21) (66,0) (25,41) (79,19) (68,0) (68,38) (23,5)
+
+# Whiscash:
+pokemon: whiscash
+mapa: gerado_agua_08-eae751f3
+inicio: (18,12)
+spawns: (3,27) (35,0) (35,32) (33,0) (1,27) (2,25) (34,34) (44,4)
+       (35,2) (42,4) (36,34) (46,4)
+
+# Aggron:
+pokemon: aggron
+mapa: gerado_aco_11-7abe4729
+inicio: (19,26)
+spawns: (26,2) (3,1) (55,3) (28,2) (55,5) (1,1) (57,2) (27,4)
+       (2,3)
+
+# Beautifly:
+pokemon: beautifly
+mapa: gerado_inseto_02-cc9935df
+inicio: (39,21)
+spawns: (56,3) (5,21) (20,0) (3,20) (54,2) (22,2) (22,0) (56,1)
+       (58,29) (57,31) (5,19) (59,31)
+
+# Blaziken:
+pokemon: blaziken
+mapa: gerado_fogo_06-c3d663b3
+inicio: (13,19)
+spawns: (1,5) (42,2) (34,31) (2,3) (40,2) (0,3) (42,0) (35,33)
+       (34,29)
+
+# Exploud:
+pokemon: exploud
+mapa: gerado_normal_29-f8c7a16a
+inicio: (32,17)
+spawns: (56,13) (52,0) (10,33) (55,30) (7,4) (8,33) (57,30) (54,13)
+       (50,0) (7,6) (9,4) (57,28) (56,11) (12,33) (52,2)
+
+# Flygon:
+pokemon: flygon
+mapa: brute_rhydon
+inicio: (32,28)
+spawns: (11,15) (44,6) (44,4) (42,4) (15,45) (17,47) (17,45) (9,15)
+       (46,4) (54,38) (11,13) (52,38) (11,17) (52,40) (50,38) (19,45)
+
+# Gardevoir:
+pokemon: gardevoir
+mapa: gerado_psiquico_06-eff43b68
+inicio: (13,14)
+spawns: (0,25) (35,31) (35,33) (0,27) (49,7) (47,8) (2,25) (51,7)
+       (37,33)
+
+# Ludicolo:
+pokemon: ludicolo
+mapa: gerado_agua_14-37ed3b76
+inicio: (42,23)
+spawns: (16,2) (7,33) (20,2) (5,32) (7,31) (9,33) (18,2) (58,5)
+       (56,3) (58,3) (18,4) (56,5)
+
+# Metagross:
+pokemon: metagross
+mapa: gerado_aco_06-7c571a1b
+inicio: (16,17)
+spawns: (46,28) (4,2) (42,0) (3,4) (44,30) (46,30) (40,0) (1,4)
+       (42,2)
+
+# Salamence:
+pokemon: salamence
+mapa: gerado_dragao_05-0a065053
+inicio: (39,22)
+spawns: (52,3) (20,3) (16,3) (54,3) (2,25) (0,25) (54,5) (4,25)
+       (18,3)
+
+# Salamence:
+pokemon: salamence
+mapa: gerado_dragao_05-0a065053
+inicio: (39,22)
+spawns: (18,3) (2,25) (52,3) (54,3) (16,3) (20,3) (4,25) (0,25)
+       (54,5)
+
+# Sceptile:
+pokemon: sceptile
+mapa: gerado_planta_10-a86c5292
+inicio: (17,11)
+spawns: (57,33) (57,31) (47,6) (2,30) (4,30) (45,4) (47,4) (56,29)
+       (3,28) (55,31) (43,4) (0,30)
+
+# Shiftry:
+pokemon: shiftry
+mapa: gerado_planta_22-2e24dea4
+inicio: (11,11)
+spawns: (2,29) (0,27) (41,2) (43,2) (23,33) (58,29) (43,4) (0,29)
+       (21,31) (56,27) (58,27) (21,33)
+
+# Swampert:
+pokemon: swampert
+mapa: tribal_feraligatr
+inicio: (17,12)
+spawns: (0,24) (2,25) (0,0) (2,0) (0,2) (37,0) (39,0) (39,24)
+       (37,24) (37,26) (41,0) (0,26)
+
+# Walrein:
+pokemon: walrein
+mapa: gerado_agua_32-b930e449
+inicio: (17,23)
+spawns: (37,14) (11,0) (37,33) (39,14) (9,0) (7,0) (35,31) (35,33)
+       (41,14)
+
+
+###################################################################################
+#SINNOH
+###################################################################################
+
+# Bidoof:
+pokemon: bidoof
+mapa: chansey
+inicio: (17,11)
+spawns: (3,28) (1,27) (43,34) (63,1) (0,25) (2,25) (43,32) (41,34)
+       (63,3) (63,7) (63,5) (45,34)
+
+# Bonsly:
+pokemon: bonsly
+mapa: gerado_pedra_05-fb35a0b2
+inicio: (19,19)
+spawns: (56,25) (54,25) (0,3) (46,1) (56,27) (48,3) (1,5) (2,3)
+       (46,3)
+
+# Bronzor:
+pokemon: bronzor
+mapa: gerado_aco_13-8d83c867
+inicio: (26,9)
+spawns: (7,31) (55,25) (21,32) (4,2) (52,1) (3,30) (19,32) (5,31)
+       (3,0) (57,25) (5,0) (48,1) (50,0) (17,32) (57,23)
+
+# Budew:
+pokemon: budew
+mapa: bellsprout
+inicio: (22,24)
+spawns: (4,0) (30,0) (0,0) (2,0) (54,15) (54,13) (52,14) (28,0)
+       (30,2)
+
+# Buizel:
+pokemon: buizel
+mapa: corsola
+inicio: (67,11)
+spawns: (28,12) (79,39) (30,12) (38,34) (40,36) (79,41) (40,34) (77,41)
+       (77,39) (28,10) (30,14) (42,34)
+
+# Buneary:
+pokemon: buneary
+mapa: gerado_normal_07-05b28a7b
+inicio: (37,11)
+spawns: (58,28) (0,2) (24,34) (56,30) (26,34) (1,31) (58,30) (3,29)
+       (0,0) (3,31) (2,0) (26,32)
+
+# Burmy:
+pokemon: burmy
+mapa: gerado_inseto_07-57acfb1b
+inicio: (47,18)
+spawns: (24,33) (16,4) (14,4) (53,0) (51,1) (53,2) (16,6) (26,32)
+       (22,33)
+
+# Cherubi:
+pokemon: cherubi
+mapa: gerado_planta_13-4d8abec9
+inicio: (40,24)
+spawns: (5,22) (56,4) (23,2) (3,22) (3,20) (56,6) (54,5) (21,2)
+       (23,4)
+
+# Chimchar:
+pokemon: chimchar
+mapa: gerado_fogo_09-39e47851
+inicio: (19,22)
+spawns: (2,2) (47,6) (19,3) (54,31) (17,1) (19,1) (4,3) (49,4)
+       (2,4) (56,31) (56,29) (47,4)
+
+# Chingling:
+pokemon: chingling
+mapa: gerado_psiquico_16-b42a8eb3
+inicio: (9,10)
+spawns: (3,30) (3,32) (43,3) (5,32) (32,28) (45,3) (34,30) (47,3)
+       (32,30)
+
+# Combee:
+pokemon: combee
+mapa: war_heracross
+inicio: (56,10)
+spawns: (48,29) (36,5) (62,27) (34,3) (64,27) (46,29) (46,31) (36,3)
+       (63,29)
+
+# Cranidos:
+pokemon: cranidos
+mapa: gerado_pedra_11-9afeb60c
+inicio: (15,20)
+spawns: (52,6) (56,6) (0,4) (43,32) (43,34) (2,4) (0,6) (54,6)
+       (45,33)
+
+# Croagunk:
+pokemon: croagunk
+mapa: dark_crobat
+inicio: (12,14)
+spawns: (22,29) (42,24) (44,24) (22,31) (27,0) (25,0) (22,33) (46,24)
+       (29,0)
+
+# Drifloon:
+pokemon: drifloon
+mapa: gerado_fantasma_17-182db883
+inicio: (43,21)
+spawns: (5,25) (22,4) (59,3) (9,25) (20,2) (22,2) (57,3) (59,5)
+       (7,25)
+
+# Finneon:
+pokemon: finneon
+mapa: gerado_agua_26-a05bb838
+inicio: (13,16)
+spawns: (43,28) (0,28) (39,2) (39,0) (37,1) (45,28) (0,26) (41,28)
+       (2,26)
+
+# Gible:
+pokemon: gible
+mapa: gerado_dragao_14-e432f7be
+inicio: (29,19)
+spawns: (46,0) (59,23) (12,2) (12,4) (44,0) (59,21) (57,23) (44,2)
+       (14,2)
+
+# Glameow:
+pokemon: glameow
+mapa: gerado_normal_01-035055b0
+inicio: (30,19)
+spawns: (7,23) (42,0) (40,2) (15,3) (13,5) (5,25) (53,23) (7,25)
+       (51,25) (40,0) (53,25) (15,5)
+
+# Happiny:
+pokemon: happiny
+mapa: stantler
+inicio: (64,29)
+spawns: (15,22) (42,22) (42,20) (72,17) (14,20) (74,18) (74,16) (13,22)
+       (44,21)
+
+# Hippopotas:
+pokemon: hippopotas
+mapa: marowak
+inicio: (18,17)
+spawns: (39,2) (2,32) (41,2) (2,30) (0,32) (0,30) (39,0) (30,41)
+       (32,41) (41,0) (26,41) (28,41)
+
+# Kricketot:
+pokemon: kricketot
+mapa: gerado_inseto_02-cc9935df
+inicio: (39,21)
+spawns: (56,1) (58,29) (56,3) (22,0) (59,31) (54,2) (5,19) (57,31)
+       (20,0) (5,21) (22,2) (3,20)
+
+# Mantyke:
+pokemon: mantyke
+mapa: feraligatr
+inicio: (43,32)
+spawns: (18,2) (19,0) (51,4) (79,42) (52,2) (75,42) (17,0) (77,42)
+       (52,0) (15,0) (50,2) (78,40)
+
+# Mime Jr.:
+pokemon: mime jr.
+mapa: wobbuffet
+inicio: (55,17)
+spawns: (25,0) (29,0) (65,33) (29,28) (63,0) (65,0) (63,35) (27,0)
+       (65,2) (31,26) (65,35) (31,28)
+
+# Munchlax:
+pokemon: munchlax
+mapa: gerado_normal_28-fd52eddf
+inicio: (19,14)
+spawns: (2,2) (40,27) (4,2) (44,2) (2,0) (46,0) (42,25) (44,0)
+       (42,27)
+
+# Piplup:
+pokemon: piplup
+mapa: psyduck
+inicio: (9,20)
+spawns: (25,0) (38,25) (0,2) (40,25) (0,0) (23,0) (42,25) (2,0)
+       (21,0)
+
+# Riolu:
+pokemon: riolu
+mapa: gerado_lutador_16-1150b3eb
+inicio: (13,12)
+spawns: (50,1) (37,30) (35,30) (37,28) (48,2) (2,30) (19,33) (16,32)
+       (18,31) (2,32) (50,3) (0,33)
+
+# Shellos:
+pokemon: shellos
+mapa: gerado_agua_07-f600de6c
+inicio: (34,23)
+spawns: (48,1) (19,2) (46,1) (10,25) (10,27) (8,25) (19,4) (17,4)
+       (46,3)
+
+# Shieldon:
+pokemon: shieldon
+mapa: gerado_pedra_02-3224d822
+inicio: (29,12)
+spawns: (13,2) (44,1) (46,1) (11,2) (46,21) (46,3) (11,4) (46,23)
+       (44,21)
+
+# Shinx:
+pokemon: shinx
+mapa: gerado_eletrico_03-02e43caa
+inicio: (49,20)
+spawns: (16,30) (20,30) (59,4) (28,2) (28,0) (57,2) (59,2) (30,1)
+       (18,30)
+
+# Skorupi:
+pokemon: skorupi
+mapa: gerado_veneno_02-975fbd9c
+inicio: (28,19)
+spawns: (6,32) (52,33) (53,5) (4,34) (49,4) (54,33) (4,5) (51,2)
+       (6,3) (51,4) (4,3) (2,3) (50,33) (52,31) (6,30) (6,34)
+
+# Snover:
+pokemon: snover
+mapa: gerado_planta_25-18207fd8
+inicio: (37,25)
+spawns: (7,19) (25,3) (59,14) (59,16) (57,14) (25,1) (23,1) (7,17)
+       (5,19)
+
+# Starly:
+pokemon: starly
+mapa: gerado_normal_17-bfb50c81
+inicio: (30,13)
+spawns: (54,3) (52,4) (5,1) (9,3) (16,30) (52,2) (14,30) (12,30)
+       (50,2) (14,32) (7,1) (9,1)
+
+# Stunky:
+pokemon: stunky
+mapa: gerado_veneno_01-09f4d3eb
+inicio: (36,21)
+spawns: (59,5) (3,26) (3,0) (1,24) (1,26) (1,0) (1,2) (59,7)
+       (3,24) (3,2) (55,5) (57,5)
+
+# Turtwig:
+pokemon: turtwig
+mapa: gerado_planta_15-87a5240a
+inicio: (18,15)
+spawns: (53,3) (4,31) (39,34) (37,34) (51,3) (39,32) (4,29) (6,31)
+       (51,5)
+
+# Ambipom:
+pokemon: ambipom
+mapa: kangaskhan
+inicio: (61,34)
+spawns: (43,4) (23,34) (23,30) (41,2) (68,15) (66,13) (45,2) (68,11)
+       (68,13) (23,32) (25,32) (43,2)
+
+# Carnivine:
+pokemon: carnivine
+mapa: gerado_planta_17-411d5487
+inicio: (25,21)
+spawns: (8,2) (57,25) (43,3) (55,25) (57,23) (10,2) (6,2) (43,5)
+       (45,3)
+
+# Chatot:
+pokemon: chatot
+mapa: gerado_normal_04-6a0a356e
+inicio: (27,23)
+spawns: (6,5) (0,30) (8,3) (6,3) (7,29) (9,30) (58,30) (48,2)
+       (46,2) (0,28) (47,4) (9,32) (56,30) (2,30) (58,28)
+
+# Fan Rotom:
+pokemon: fan rotom
+mapa: gerado_eletrico_08-1ef45c1a
+inicio: (45,19)
+spawns: (12,2) (3,27) (26,34) (3,25) (10,2) (56,0) (28,32) (56,2)
+       (5,27) (8,2) (54,0) (28,34)
+
+# Froslass:
+pokemon: froslass
+mapa: gerado_gelo_07-f3a614e2
+inicio: (29,21)
+spawns: (0,20) (14,4) (14,2) (45,3) (43,3) (16,2) (2,22) (47,3)
+       (0,22)
+
+# Frost Rotom:
+pokemon: frost rotom
+mapa: gerado_eletrico_11-fa094190
+inicio: (45,21)
+spawns: (59,2) (5,2) (11,32) (7,0) (59,4) (10,34) (3,0) (59,6)
+       (57,3) (12,34) (8,34) (5,0)
+
+# Heat Rotom:
+pokemon: heat rotom
+mapa: gerado_eletrico_18-b93a0be2
+inicio: (29,10)
+spawns: (55,3) (4,0) (10,28) (12,28) (2,2) (12,26) (59,3) (57,5)
+       (6,0) (14,28) (4,2) (57,3)
+
+# Mismagius:
+pokemon: mismagius
+mapa: gerado_fantasma_01-4d4f9cd7
+inicio: (12,21)
+spawns: (40,30) (4,4) (40,32) (33,2) (2,6) (35,2) (2,4) (33,4)
+       (38,32)
+
+# Mothim:
+pokemon: mothim
+mapa: gerado_inseto_03-6ef90d13
+inicio: (41,12)
+spawns: (24,31) (56,28) (56,26) (10,6) (22,31) (22,29) (10,4) (8,4)
+       (56,30)
+
+# Mow Rotom:
+pokemon: mow rotom
+mapa: gerado_eletrico_09-537bb541
+inicio: (38,19)
+spawns: (19,5) (19,3) (17,3) (4,18) (2,20) (56,0) (54,2) (54,0)
+       (4,20)
+
+# Rotom:
+pokemon: rotom
+mapa: beldum
+inicio: (35,31)
+spawns: (7,33) (34,47) (52,15) (51,48) (7,31) (53,47) (54,14) (9,31)
+       (35,49) (54,16) (33,49) (24,4) (22,5) (24,6) (53,49)
+
+# Spiritomb:
+pokemon: spiritomb
+mapa: misdreavus
+inicio: (16,15)
+spawns: (37,30) (7,40) (35,30) (37,28) (45,6) (43,6) (5,40) (43,4)
+       (5,38)
+
+# Wash Rotom:
+pokemon: wash rotom
+mapa: gerado_eletrico_01-32860fbc
+inicio: (35,22)
+spawns: (5,2) (12,32) (5,0) (3,0) (57,2) (54,0) (14,32) (56,0)
+       (12,34) (7,0) (58,0) (14,34)
+
+# Gallade:
+pokemon: gallade
+mapa: ancient_xatu
+inicio: (63,19)
+spawns: (71,37) (69,39) (71,39) (37,35) (55,2) (55,0) (33,35) (35,35)
+       (57,0)
+
+# Glaceon:
+pokemon: glaceon
+mapa: gerado_gelo_04-20533345
+inicio: (14,18)
+spawns: (44,30) (54,3) (27,2) (45,28) (29,3) (25,2) (55,1) (46,30)
+       (53,1)
+
+# Gliscor:
+pokemon: gliscor
+mapa: gerado_terra_10-5fd30c37
+inicio: (27,17)
+spawns: (32,32) (49,31) (6,2) (11,32) (46,0) (51,31) (30,34) (9,30)
+       (50,0) (6,4) (9,32) (8,2) (32,34) (51,29) (48,0)
+
+# Honchkrow:
+pokemon: honchkrow
+mapa: gerado_sombrio_17-c2e6107a
+inicio: (12,12)
+spawns: (35,30) (45,3) (3,34) (33,32) (35,32) (47,4) (1,34) (2,32)
+       (47,2)
+
+# Leafeon:
+pokemon: leafeon
+mapa: bellossom
+inicio: (61,34)
+spawns: (23,27) (23,23) (79,22) (39,7) (23,25) (41,5) (43,7) (75,20)
+       (79,20) (77,20) (23,29) (41,7)
+
+# Lickilicky:
+pokemon: lickilicky
+mapa: aipom
+inicio: (11,8)
+spawns: (36,25) (54,0) (37,23) (0,28) (54,2) (37,21) (0,30) (56,0)
+       (0,26) (0,24) (52,0) (38,25)
+
+# Magnezone:
+pokemon: magnezone
+mapa: gerado_eletrico_10-73167076
+inicio: (13,10)
+spawns: (1,2) (46,2) (1,0) (27,23) (50,2) (48,2) (31,23) (29,23)
+       (3,0)
+
+# Mamoswine:
+pokemon: mamoswine
+mapa: gerado_gelo_08-2758e67f
+inicio: (19,19)
+spawns: (0,31) (5,2) (2,31) (40,32) (5,0) (4,4) (46,3) (42,30)
+       (42,32) (45,1) (1,29) (47,1)
+
+# Pachirisu:
+pokemon: pachirisu
+mapa: gerado_eletrico_07-bd598121
+inicio: (35,11)
+spawns: (13,1) (11,0) (56,34) (11,16) (13,14) (54,34) (0,27) (11,2)
+       (56,32) (11,14) (1,25) (2,27)
+
+# Porygon-Z:
+pokemon: porygon-z
+mapa: gerado_normal_02-d0fee253
+inicio: (14,23)
+spawns: (42,4) (44,4) (56,28) (44,6) (24,0) (58,26) (23,2) (58,28)
+       (22,0)
+
+# Togekiss:
+pokemon: togekiss
+mapa: gerado_fada_07-a21e25de
+inicio: (23,22)
+spawns: (54,3) (54,1) (49,34) (47,34) (2,2) (56,1) (51,33) (2,0)
+       (4,2) (52,1) (0,0) (49,32)
+
+# Weavile:
+pokemon: weavile
+mapa: gerado_sombrio_07-839e84fc
+inicio: (41,11)
+spawns: (5,7) (17,31) (55,27) (19,29) (5,5) (3,6) (56,29) (54,29)
+       (19,31)
+
+# Yanmega:
+pokemon: yanmega
+mapa: chikorita
+inicio: (67,21)
+spawns: (64,2) (49,28) (50,9) (78,36) (76,36) (48,9) (51,28) (50,7)
+       (66,0) (64,0) (48,26) (78,34)
+
+# Gabite:
+pokemon: gabite
+mapa: gerado_dragao_12-a2ce4693
+agro: 34
+inicio: (39,10)
+spawns: (20,30) (56,28) (54,28) (8,2) (22,32) (20,32) (56,26) (6,3)
+       (8,4)
+
+# Grotle:
+pokemon: grotle
+mapa: gerado_planta_30-b7f56ee3
+inicio: (48,13)
+spawns: (19,2) (54,34) (27,32) (27,34) (17,4) (17,2) (25,34) (56,34)
+       (56,32)
+
+# Luxio:
+pokemon: luxio
+mapa: ampharos
+inicio: (73,22)
+spawns: (53,49) (48,1) (84,48) (86,47) (85,7) (82,48) (52,0) (85,9)
+       (53,47) (50,0) (55,47) (87,9) (50,2) (86,49) (85,5) (51,47)
+
+# Monferno:
+pokemon: monferno
+mapa: gerado_fogo_02-32182b08
+agro: 22x21
+inicio: (35,18)
+spawns: (22,21) (51,4) (18,5) (17,1) (53,2) (18,3) (20,21) (55,2)
+       (16,3) (51,2) (24,22) (22,23)
+
+# Prinplup:
+pokemon: prinplup
+mapa: gerado_agua_16-ebe2c166
+inicio: (48,14)
+spawns: (28,30) (30,32) (28,32) (58,31) (17,0) (19,2) (58,29) (19,0)
+       (56,31)
+
+# Staravia:
+pokemon: staravia
+mapa: wigglytuff
+inicio: (18,21)
+spawns: (36,0) (35,21) (33,22) (35,2) (4,15) (38,0) (6,14) (50,20)
+       (35,23) (4,13) (50,22) (48,22)
+
+
+
+
+# Rampardos: da gravação com Z-Move
+pokemon: Rampardos
+mapa: gerado_pedra_03-dcaf1df9
+inicio: (50,9)
+spawns: (26,29) (9,4) (55,34) (7,2) (53,33) (9,2) (55,32) (26,31) (24,31)
+
+# Gastrodon: da gravação de 1 h com o Victreebel (mesmo mapa e spawns do Horsea)
+pokemon: Gastrodon
+mapa: gerado_agua_06-6427c052
+inicio: (37,21)
+spawns: (21,2) (5,26) (19,2) (9,26) (52,3) (21,4) (52,1) (7,26)
+       (54,1)

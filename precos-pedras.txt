@@ -1,0 +1,23 @@
+# Preço (mediana do market) de cada pedra de evolução, em gold.
+# Edite os valores abaixo e, no app, clique em "Voltar ao precos-pedras.txt da pasta" (ou rebuilde).
+# Formato: nome = valor   (aceita 1500, 1.500, 1,5k, 2m). Linhas com # são comentários.
+# Itens exclusivos de Outland (shiny stones/fragmentos) são ignorados por enquanto.
+Ancient = 0
+Cocoon = 0
+Darkness = 0
+Earth = 0
+Enigma = 0
+Feather = 0
+Fire = 0
+Heart = 0
+Ice = 0
+Leaf = 0
+Metal = 0
+Punch = 0
+Rock = 0
+Sun = 0
+Thunder = 0
+Venom = 0
+Water = 0
+# Qualidade média dos pokémon capturados (usada no preço de venda ao NPC). Padrão: 1,177 (média da tabela do jogo)
+Qualidade = 1,177
