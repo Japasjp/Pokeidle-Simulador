@@ -3,6 +3,7 @@
 ## v1.0 · 2026-12-02 · Lançamento
 - Primeira versão pública do Laboratório de Hunts
 - Configurações novas começam sem pokémon, sem hunt e sem bônus de XP
+- Nova aba Ajudar: como copiar as mensagens de mapa e de spawns do jogo para enviar ao desenvolvedor
 - Abas Mapas e Calibrar, coluna Mapa das listas de hunts, card Mapa e ritmo e importação do jogo no Prey ocultos da interface
 
 ## v33 · 2026-12-02 · Torre com dados do jogo

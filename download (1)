@@ -1,0 +1,13 @@
+# gerados
+laboratorio-de-hunts.html
+standalone.html
+*.png
+__pycache__/
+# gravações do jogo (têm dados da conta)
+campo*
+*attachment*
+socket_*.json
+/collision.json
+/gerado_*.json
+_site/
+dist/
