@@ -1,0 +1,33 @@
+# Gera o app a cada envio. Em repositório público publica no GitHub Pages;
+# em repositório privado só publica se a variável PUBLICAR_SITE for "sim" (exige plano pago).
+name: Publicar app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 build.py && mkdir _site && cp standalone.html _site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  publicar:
+    needs: gerar
+    if: ${{ !github.event.repository.private || vars.PUBLICAR_SITE == 'sim' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
